@@ -19,12 +19,12 @@
 \newtheorem{mainthm}{Theorem}\renewcommand{\themainthm}{\Alph{mainthm}}\newtheorem{maincor}[mainthm]{Corollary}
 \title{\vspace{-14mm}Instability of five-dimensional anti-de Sitter space\\ in high Sobolev norms}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, 30 December 2026}
+\date{Preprint, version 1.0.1, 31 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We prove that five-dimensional anti-de Sitter space, as a solution of the vacuum Einstein equations with a reflecting boundary, is not stable in high Sobolev norms. For every $\sigma>8$ and $\nu\in(0,1)$ there are smooth data of biaxial Bianchi IX symmetry whose norm in a Sobolev space $\cX_\sigma$ (about $\sigma+1$ derivatives) is at most $\nu$ and whose solution is smooth up to a time at which this norm is at least $1/\nu$. The metric stays close to anti-de Sitter space, and any given weaker norm stays below $\nu$. The same growth occurs in a norm of $k\ge8$ derivatives of the Weyl curvature. A small smooth wave focuses some of its light rays. A packet of very short waves with a tiny part of the energy follows them and is blueshifted by any prescribed factor. For the proof we show that solutions with the data $\eps$ times a smooth profile follow the resonant system of Hunik-Kostyra and Rostworowski for times of order $\eps^{-2}$, as long as its solution is smooth, with an error of order $\eps^2$ in every Sobolev norm. The focusing comes from a stationary wave of this system, certified by interval arithmetic, with a ripple in resonance with the rotation of the rays. We do not show that trapped surfaces or black holes form; so the instability conjecture, which predicts this, is not proved here. Stability with a loss of derivatives is not excluded.
+We prove that five-dimensional anti-de Sitter space, as a solution of the vacuum Einstein equations with a reflecting boundary, is not stable in high Sobolev norms. For every $\sigma>8$ and $\nu\in(0,1)$ there are smooth data of biaxial Bianchi IX symmetry whose norm in a Sobolev space $\cX_\sigma$ (about $\sigma+1$ derivatives) is at most $\nu$ and whose solution is smooth up to a time at which this norm is at least $1/\nu$. The metric stays close to anti-de Sitter space, and any given weaker norm stays below $\nu$. The same growth occurs in a norm of $k\ge8$ derivatives of the Weyl curvature. A small smooth wave focuses some of its light rays. A packet of very short waves with a tiny part of the energy follows them and is blueshifted by any prescribed factor. For the proof we show that solutions with the data $\eps$ times a smooth profile follow the resonant system of Hunik-Kostyra and Rostworowski for times of order $\eps^{-2}$, as long as its solution is smooth, with an error of order $\eps^2$ in every Sobolev norm. The focusing comes from a stationary wave of this system, certified by interval arithmetic, with a ripple in resonance with the rotation of the rays. We do not show that trapped surfaces or black holes form; so the instability conjecture, which predicts this, is not proved here. In stronger norms the data are already large; stability with a loss of derivatives is not excluded.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -51,7 +51,7 @@ that is, $F$ in the Sobolev space $H^{\sigma+1}(S^{13})$ and $G$ in $H^\sigma(S^
 Let $\sigma>8$ and $\nu\in(0,1)$. There is a time $t_*>0$, and for every $\sigma'\in[0,\sigma)$ there is a smooth vacuum solution of the class \eqref{metric} on $[0,t_*]$ with $|1-A|+|\delta|\le\nu$ and
 \[ \norm{(F,G)(0)}_{\cX_\sigma}\le\nu,\qquad\norm{(F,G)(t_*)}_{\cX_\sigma}\ge\frac1\nu,\qquad\sup_{0\le t\le t_*}\norm{(F,G)(t)}_{\cX_{\sigma'}}\le\nu . \]
 \end{mainthm}
-The solution differs from a smooth wave, which stays small in all the norms that occur here, by a part of very high frequency. This part tends to zero in every weaker norm. Instability means here that the data and the solution are measured in the same norm; compare Section~\ref{sec:not}.
+The solution differs from a smooth wave, which stays small in all the norms that occur here, by a part of very high frequency. In any given weaker norm this part can be made as small as we like. Instability means here that the data and the solution are measured in the same norm; compare Section~\ref{sec:not}.
 
 \begin{maincor}\label{C6}
 Let $\sigma>8$. (a) For every $\nu>0$ the supremum of $\norm{(F,G)(t)}_{\cX_\sigma}$ over all smooth solutions of the class \eqref{metric} with $\norm{(F,G)(0)}_{\cX_\sigma}\le\nu$ and all times $t\ge0$ of their existence is infinite. So anti-de Sitter space is not stable in the sense of Lyapunov in the norm of $\cX_\sigma$. (b) If $\sigma$ is an even integer, the solution map is continuous at the data $(0,0)$ of anti-de Sitter space in the norm of $\cX_\sigma$ for every fixed time, but not uniformly in time. (c) Orbital stability fails as well: $F,G$ and the slices are determined by the geometry, the only symmetries of the equations that remain are the translations and the reflection of $t$, and the point $(0,0)$ is fixed by them. (d) For every $\nu\in(0,1)$ consider the smooth data with $\norm{(F,G)(0)}_{\cX_\sigma}<\nu$ for which there is a time $t$ such that the solution is smooth on $[0,t]$, $\sup_{[0,t]}\norm{(F,G)}_{\cX_8}<\half c_0$ and $\norm{(F,G)(t)}_{\cX_\sigma}>1/\nu$; here $c_0$ is the constant of Lemma~\ref{Lmet}. This set is not empty, and it is open in the topology of $C^\infty$.
@@ -110,7 +110,7 @@ In the full equations the same picture holds for a true solution $U^*$ of small 
 \subsection{What is not claimed}\label{sec:not}
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{No black hole and no trapped surface.} In Theorem~\ref{T4} $1-A$ stays as small as we like. The conjecture that arbitrarily small perturbations of anti-de Sitter space lead to trapped surfaces is not proved here. What is unstable is a high norm.
-\item \emph{Stability with a loss of derivatives is not excluded.} In Theorem~\ref{T4} the size of the data and the size of the solution are measured in the same norm. All weaker norms stay small, and in every stronger norm $\cX_{\sigma''}$, $\sigma''>\sigma$, the data are already large: the packet has there a norm of order $M^{\sigma''-\sigma}$. We do not know whether data that are small in $\cX_{\sigma''}$ have solutions that stay small in $\cX_\sigma$ for all times, for any $\sigma''>\sigma$. In particular we do not show instability in the topology of $C^\infty$.
+\item \emph{Stability with a loss of derivatives is not excluded.} In Theorem~\ref{T4} the size of the data and the size of the solution are measured in the same norm. Any given weaker norm stays small, and in every stronger norm $\cX_{\sigma''}$, $\sigma''>\sigma$, the data are already large: the packet has there a norm of order $M^{\sigma''-\sigma}$. We do not know whether data that are small in $\cX_{\sigma''}$ have solutions that stay small in $\cX_\sigma$ for all times, for any $\sigma''>\sigma$. In particular we do not show instability in the topology of $C^\infty$.
 \item \emph{No growth of low norms, and no cascade of the bulk of the energy.} The total mass is conserved. The part of the energy that moves to short waves is tiny, and in Theorem~\ref{T4} it tends to zero with the wave length of the packet. We do not use the word turbulence for this. Stability in norms with $\sigma\le8$ is neither proved nor disproved.
 \item \emph{No solution with an unbounded norm.} The data depend on $\nu$ (on $K$ in Theorem~\ref{T3}), and the solution is followed up to a finite time only.
 \item \emph{No upper bound} for $t_*$, $T(K)$ or $s_0$, no lower bound for $\eps_0(K)$, and no generic set of data.
@@ -1031,7 +1031,7 @@ By \eqref{metricfun} $|\delta|+|1-A|\le C\norm U_{\cX_8}^2\le C(C_m\eps+o(1))^2$
 
 (2) \emph{The time.} $t_*=T/\eps^2$, where $T$ and $\eps$ depend only on $\sigma$ and $\nu$. We did not compute them. The time does not depend on the mode number $M$ of the packet, which is chosen after it. For even $\sigma$ and small $\nu$ the proof of Corollary~\ref{C4}(b) with $m=\sigma$ shows $t_*\ge c_\sigma/\nu^2$.
 
-(3) \emph{What is unstable.} The solution is a small smooth wave that carries a packet of very high frequency. The energy of the packet is of order $M^{-2\sigma}$ at all times. It is multiplied by a number that does not depend on $M$, and it remains negligible. Every fixed norm $\cX_m$, $m<\sigma$, stays small, for $M$ large depending on $m$. Only the norms that weigh high frequencies more strongly see the compression. The growth is an effect of the nonlinear terms, namely of the bending of the light rays by the wave.
+(3) \emph{What is unstable.} The solution is a small smooth wave that carries a packet of very high frequency. The energy of the packet is of order $M^{-2\sigma}$ at all times. It is multiplied by a number that does not depend on $M$, and it remains negligible. Every fixed norm $\cX_m$, $m<\sigma$, stays small, for $M$ large depending on $m$. Only the norms that weigh high frequencies more strongly see the compression. The growth is an effect of the nonlinear terms, namely of the delay of the light rays by the wave.
 
 (4) \emph{Growth by a factor.} In Theorem~\ref{T3} the profile $U_*$ is fixed and $\eps\to0$; Theorem~\ref{T4} does not contain this statement. If the profile may depend on $\eps$, Propositions~\ref{Pblue} and~\ref{Ppack}, with a packet of the size of $U^*$, give growth from at most $\eps$ to at least $K\eps$ for every $\sigma>8$, every $K$ and every small $\eps$. So the number $s_0$ matters only for a fixed profile.
 
@@ -1074,7 +1074,7 @@ By \eqref{high} the first sum is at least $\frac14K\om_M(1-o(1))$. In the second
 
 \emph{End.} Given $\nu$, let $\eta=\nu/(4C_k)$, then $K$ so large that $c_k(K/4)^{k+3/2}\eta\ge2/\nu$, then $\eps$ small, then $M$ large. The bounds for $|1-A|$ and $|\delta|$ follow as in the proof of Theorem~\ref{T4}. Finally $|\hat W|\le C\norm{U^M}_{\cX_8}$ on every slice: in the frame components of $\hat W$ the only singular factors are powers of $s^{-1}$ at the centre. They multiply $B$, $B'$, $P$, $1-A$ and $A'$, and $B=s^2c^4F$, $P=s^2c^4G$, $1-A=O(s^4)$. So everything is bounded by the norms of $F$ in $C^2$ and of $G$ in $C^1$, and $H^9\subset C^2$, $H^8\subset C^1$ on $S^{13}$. A translation in $t$ gives the statement on $[0,t_1-t_0]$. \qed
 \section{Numerical illustrations}\label{sec:num}
-The computations of this section are in floating point and are not used in the proofs. They concern Theorem~\ref{T2} and the locked rays, not Theorem~\ref{T4}.
+The computations of this section are in floating point and are not used in the proofs. They concern Theorem~\ref{T2}, the locked rays, and packets in the resonant system. Theorem~\ref{T4} itself is not illustrated.
 
 \emph{Theorem \ref{T2}.} The equations \eqref{f1}, \eqref{f2} were integrated without averaging in the basis $e_0,\dots,e_{21}$, from the data $\eps\,U_1(0,0)$ with $a_0=1$, $a_1=0.3$, $a_3=0.1\,i$, up to $T/\eps^2$ with $T=0.0503$. Let $\mathsf D(\eps)$ be the largest distance to $\eps\,U_1(t,\eps^2t)$ in the norm of $\cX_2$ at twenty times. In the control all coefficients $G$ were divided by two.
 \begin{center}\small
@@ -1102,7 +1102,23 @@ $0.0025$ & $-4.161$ & $-4.184$ & $-8.310$ & $-8.369$\\
 \hline
 \end{tabular}
 \end{center}
-For $\epsilon=0.0025$ and $L=2$ the light rays, and with them a short wave, are compressed by a factor of about $4000$. The moduli $|c_n|$ deviate from $|\sA_n+\epsilon b_n|$ by less than $40\,\epsilon^2$ up to $t=800$, in agreement with Lemma~\ref{Llong}. For larger $\epsilon$ the terms of order $\epsilon^2$ detune the resonance.
+For $\epsilon=0.0025$ and $L=2$ the light rays, and with them a short wave, are compressed by a factor of about $4000$. The moduli $|c_n|$ deviate from $|\sA_n+\epsilon b_n|$ by less than $40\,\epsilon^2$ up to $t=800$, in agreement with Lemma~\ref{Llong}. For larger $\epsilon$ the terms of order $\epsilon^2$ change the compression and detune the resonance. They are not small, because $-2\rho=8.96$ is not far from the eigenvalue $9.53$ of class (1,2): the term $b^{(2)}$ of Lemma~\ref{Llong} has entries up to $20$.
+
+\emph{Packets in the resonant system.} The resonant system with the modes $0,\dots,127$ was integrated from $\sA+\epsilon b(0)$, and with it the linearised system along this solution for packets with the mode numbers $M=18$ and $M=40$ on the locked rays; $|\zeta|^2$ is proportional to $e^{-25(\theta-\pi/4)^2}$. The table gives the quotient of the norms of $\cX_4$ at the slow time $L/\epsilon$ and at the beginning. For a packet of vanishing wave length it is computed from the light rays of the same solution. The prediction uses the averaged equation $Y'=2c\cos Y$ in the proof of Lemma~\ref{Llock}. In the control the ripple is left out. The index $4$ is lower than in the theorems; it was chosen for the numerics.
+\begin{center}\small
+\begin{tabular}{rrcccccc}
+\hline
+$\epsilon$ & slow time & $L$ & wave alone & $M=18$ & $M=40$ & vanishing wave length & predicted\\
+\hline
+$0.01$ & $8$ & $0.08$ & $1.01$ & $4.97$ & $4.63$ & $4.49$ & $4.33$\\
+$0.01$ & $16$ & $0.16$ & $1.03$ & $20.2$ & $22.0$ & $21.8$ & $19.2$\\
+$0.005$ & $16$ & $0.08$ & $1.00$ & $4.28$ & $4.42$ & $4.37$ & $4.33$\\
+$0.005$ & $32$ & $0.16$ & $1.00$ & $13.4$ & $19.4$ & $19.2$ & $19.2$\\
+control & $16$ & & $1.00$ & $1.05$ & $0.98$ & $0.98$ & $1$\\
+\hline
+\end{tabular}
+\end{center}
+The wave with its ripple keeps its norm while the packets grow. The longer the time, the shorter a packet has to be to follow the rays; this is seen for $M=18$ in the fourth line.
 
 \section{Programs and status}\label{sec:prog}
 The programs are public:\\ \url{https://github.com/arhancanli/quantavane-ads5-instability-high-norms}, folder \texttt{programs}.\\ Each ends with the line \texttt{RESULT ALL CHECKS PASSED} if all its checks hold.
@@ -1110,7 +1126,7 @@ The programs are public:\\ \url{https://github.com/arhancanli/quantavane-ads5-in
 \item \texttt{certificate.py} with \texttt{coefficients\_a.py}: the certificate of Section~\ref{sec:cert}.
 \item \texttt{independent\_check.py} with \texttt{coefficients\_b.py}: the second program of Section~\ref{sec:c5}; it also tests Proposition~\ref{Pppp} and \eqref{ab} in exact fractions for all mode numbers up to $6$, and Lemma~\ref{Lasy} for six pairs $(j,k)$.
 \item \texttt{vanishing\_coefficients.py}: a third test, with the standard library only, of the metric part of Proposition~\ref{Pppp} from the equations \eqref{E}, for the types $(+++)$ and $(+--)$, and of \eqref{bz} and the linearised \eqref{f3}, with three controls that must give non-zero numbers. The other parts vanish by their degree.
-\item \texttt{approximation\_test.py}, \texttt{locked\_ray.py}: the tables of Section~\ref{sec:num}.
+\item \texttt{approximation\_test.py}, \texttt{locked\_ray.py}, \texttt{packet\_growth.py}: the tables of Section~\ref{sec:num}.
 \end{itemize}
 
 \smallskip\noindent\textbf{Status.} This is a preprint. It has not been peer reviewed. AI tools were used for assistance in all parts of this work: the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
