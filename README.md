@@ -1,6 +1,6 @@
 # Instability of five-dimensional anti-de Sitter space in high Sobolev norms
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 30 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.0.1, 31 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 ## The question
 Anti-de Sitter space with a reflecting boundary confines gravitational waves. Small waves cross it again and again, and small nonlinear effects can add up over long times. Is this space stable? The answer depends on how the size of a wave is measured. The paper measures it in Sobolev norms with many derivatives, for the vacuum Einstein equations in five dimensions with negative cosmological constant, in one symmetry class: the three-spheres around the centre are squashed along the Hopf fibres (biaxial Bianchi IX).
