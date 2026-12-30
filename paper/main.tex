@@ -1,0 +1,1169 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}\newcommand{\eps}{\varepsilon}\newcommand{\half}{\tfrac12}
+\newcommand{\av}[1]{\langle#1\rangle}\newcommand{\ip}[2]{\langle#1,#2\rangle}\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\bb}[1]{\langle#1\rangle}
+\newcommand{\cS}{\mathcal S}\newcommand{\cO}{\mathcal O}\newcommand{\cR}{\mathcal R}\newcommand{\cL}{\mathcal L}\newcommand{\cQ}{\mathcal Q}\newcommand{\cN}{\mathcal N}
+\newcommand{\cG}{\mathcal G}\newcommand{\cB}{\mathcal B}\newcommand{\cJ}{\mathcal J}\newcommand{\cT}{\mathcal T}\newcommand{\cV}{\mathcal V}\newcommand{\cE}{\mathcal E}\newcommand{\cM}{\mathcal M}
+\newcommand{\cX}{\mathcal X}\newcommand{\cA}{\mathcal A}
+\newcommand{\sA}{\mathsf A}\newcommand{\sM}{\mathsf M}\newcommand{\sP}{\mathsf P}\newcommand{\sQ}{\mathsf Q}\newcommand{\sJ}{\mathsf J}\newcommand{\sH}{\mathsf H}\newcommand{\sL}{\mathsf L}\newcommand{\sY}{\mathsf Y}
+\newcommand{\Th}{\Theta}\newcommand{\La}{\Lambda}\newcommand{\om}{\omega}\newcommand{\ka}{\kappa}\newcommand{\Dm}{\Delta_\mu}
+\newcommand{\Ph}{\Phi}\newcommand{\dd}{\partial}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}\newcommand{\supp}{\operatorname{supp}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\spann}{\operatorname{span}}
+\newcommand{\ju}{\bar\jmath}\newcommand{\Ka}{\mathcal K}
+\emergencystretch=2.5em\linespread{0.98}\allowdisplaybreaks[1]
+\newtheorem{mainthm}{Theorem}\renewcommand{\themainthm}{\Alph{mainthm}}\newtheorem{maincor}[mainthm]{Corollary}
+\title{\vspace{-14mm}Instability of five-dimensional anti-de Sitter space\\ in high Sobolev norms}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that five-dimensional anti-de Sitter space, as a solution of the vacuum Einstein equations with a reflecting boundary, is not stable in high Sobolev norms. For every $\sigma>8$ and $\nu\in(0,1)$ there are smooth data of biaxial Bianchi IX symmetry whose norm in a Sobolev space $\cX_\sigma$ (about $\sigma+1$ derivatives) is at most $\nu$ and whose solution is smooth up to a time at which this norm is at least $1/\nu$. The metric stays close to anti-de Sitter space, and any given weaker norm stays below $\nu$. The same growth occurs in a norm of $k\ge8$ derivatives of the Weyl curvature. A small smooth wave focuses some of its light rays. A packet of very short waves with a tiny part of the energy follows them and is blueshifted by any prescribed factor. For the proof we show that solutions with the data $\eps$ times a smooth profile follow the resonant system of Hunik-Kostyra and Rostworowski for times of order $\eps^{-2}$, as long as its solution is smooth, with an error of order $\eps^2$ in every Sobolev norm. The focusing comes from a stationary wave of this system, certified by interval arithmetic, with a ripple in resonance with the rotation of the rays. We do not show that trapped surfaces or black holes form; so the instability conjecture, which predicts this, is not proved here. Stability with a loss of derivatives is not excluded.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+Anti-de Sitter space with a reflecting boundary confines waves. In 2011 Bizo\'n and Rostworowski \cite{BR} found numerically, for a spherical scalar field in four dimensions, that ever smaller perturbations collapse to a black hole after times of order $\eps^{-2}$, where $\eps$ is the amplitude, and they conjectured that anti-de Sitter space is unstable. In five dimensions there are gravitational waves without matter that depend on one space variable only: the three-spheres around the centre are squashed along the Hopf fibres \cite{BCS}. In this class, called biaxial Bianchi IX, Bizo\'n and Rostworowski observed the same phenomenon for pure gravity \cite{BR5}.
+
+Whether a solution is stable depends on the norm. We ask whether anti-de Sitter space is stable in Sobolev norms with many derivatives, and we answer the question in this class: it is not. The instability that we find is of a different kind from the numerical one. High derivatives of a small part of the wave become large, while the bulk of the energy stays in long waves and the metric stays close to anti-de Sitter space.
+
+\subsection{The metrics and the norms}\label{sec:class}
+We write the metric as
+\begin{equation}\label{metric}
+g=\frac1{\cos^2x}\Bigl(-Ae^{-2\delta}dt^2+\frac{dx^2}A+\frac{\sin^2x}4\bigl(e^{2B}(\sigma_1^2+\sigma_2^2)+e^{-4B}\sigma_3^2\bigr)\Bigr),\qquad 0\le x<\tfrac\pi2,
+\end{equation}
+with the left invariant forms $\sigma_i$ of $SU(2)$ and functions $A,\delta,B$ of $(t,x)$; $\delta=0$ at $x=\pi/2$, so $t$ is the proper time of the boundary, which carries the round metric of $\R\times S^3$. The cosmological constant is $-6$. Anti-de Sitter space is $A=1$, $\delta=B=0$. The only dynamical function is $B$. Put
+\begin{equation}\label{FG}
+B=\sin^2x\cos^4x\;F,\qquad A^{-1}e^{\delta}\,\dd_tB=\sin^2x\cos^4x\;G .
+\end{equation}
+Functions of $z=\sin^2x$ are the same as $O(8)\times O(6)$-invariant functions on the unit sphere $S^{13}\subset\R^8\times\R^6$, with $z=|X|^2$ for the point $(X,Y)$. The metric \eqref{metric} is regular at the centre and at infinity if $F,G$ are smooth on $S^{13}$ (Section~\ref{sec:S13}). At $t=0$ the pair $(F,G)$ can be prescribed freely, and $A$, $\delta$ are integrals over it. We use the norm
+\[ \norm{(F,G)}_{\cX_\sigma}^2=\norm{\La^{\sigma+1}F}^2+\norm{\La^\sigma G}^2,\qquad \La=(36-\Delta_{S^{13}})^{1/2}, \]
+that is, $F$ in the Sobolev space $H^{\sigma+1}(S^{13})$ and $G$ in $H^\sigma(S^{13})$. The linear waves have the frequencies $\om_n=2n+6$, $n\ge0$, and these are the eigenvalues of $\La$ on the invariant functions. In linear theory all these norms are constant in time.
+
+\subsection{Main results}\label{sec:main}
+\begin{mainthm}[instability in high Sobolev norms]\label{T4}
+Let $\sigma>8$ and $\nu\in(0,1)$. There is a time $t_*>0$, and for every $\sigma'\in[0,\sigma)$ there is a smooth vacuum solution of the class \eqref{metric} on $[0,t_*]$ with $|1-A|+|\delta|\le\nu$ and
+\[ \norm{(F,G)(0)}_{\cX_\sigma}\le\nu,\qquad\norm{(F,G)(t_*)}_{\cX_\sigma}\ge\frac1\nu,\qquad\sup_{0\le t\le t_*}\norm{(F,G)(t)}_{\cX_{\sigma'}}\le\nu . \]
+\end{mainthm}
+The solution differs from a smooth wave, which stays small in all the norms that occur here, by a part of very high frequency. This part tends to zero in every weaker norm. Instability means here that the data and the solution are measured in the same norm; compare Section~\ref{sec:not}.
+
+\begin{maincor}\label{C6}
+Let $\sigma>8$. (a) For every $\nu>0$ the supremum of $\norm{(F,G)(t)}_{\cX_\sigma}$ over all smooth solutions of the class \eqref{metric} with $\norm{(F,G)(0)}_{\cX_\sigma}\le\nu$ and all times $t\ge0$ of their existence is infinite. So anti-de Sitter space is not stable in the sense of Lyapunov in the norm of $\cX_\sigma$. (b) If $\sigma$ is an even integer, the solution map is continuous at the data $(0,0)$ of anti-de Sitter space in the norm of $\cX_\sigma$ for every fixed time, but not uniformly in time. (c) Orbital stability fails as well: $F,G$ and the slices are determined by the geometry, the only symmetries of the equations that remain are the translations and the reflection of $t$, and the point $(0,0)$ is fixed by them. (d) For every $\nu\in(0,1)$ consider the smooth data with $\norm{(F,G)(0)}_{\cX_\sigma}<\nu$ for which there is a time $t$ such that the solution is smooth on $[0,t]$, $\sup_{[0,t]}\norm{(F,G)}_{\cX_8}<\half c_0$ and $\norm{(F,G)(t)}_{\cX_\sigma}>1/\nu$; here $c_0$ is the constant of Lemma~\ref{Lmet}. This set is not empty, and it is open in the topology of $C^\infty$.
+\end{maincor}
+
+The norms $\cX_\sigma$ refer to an auxiliary sphere. The next theorem uses only the geometry. The metric $\hat g=\cos^2\!x\,g$ is smooth up to the boundary, and its Weyl tensor $\hat W$ vanishes for anti-de Sitter space. Let $\hat n$ be the unit normal of the slices $\Sigma_t$ of constant $t$ with respect to $\hat g$, $\hat\nabla$ the space-time connection of $\hat g$, and
+\[ \mathcal W_k(t)^2=\sum_{j\le k}\int_{\Sigma_t}|\hat\nabla^j\hat W|^2\,d\mathrm{vol}_{\hat g},\qquad|\cdot|\ \text{ measured with }\ \hat g+2\hat n\otimes\hat n . \]
+\begin{mainthm}[curvature]\label{T5}
+For every integer $k\ge8$ and every $\nu\in(0,1)$ there is a smooth vacuum solution of the class \eqref{metric} on some interval $[0,t_*]$ with $\mathcal W_k(0)\le\nu$, $\mathcal W_k(t_*)\ge1/\nu$, and $|\hat W|\le\nu$, $|1-A|+|\delta|\le\nu$ for all $t\in[0,t_*]$.
+\end{mainthm}
+
+\subsection{The way to the main results: the resonant system}\label{sec:results}
+On the time scale $\eps^{-2}$ the evolution of waves of amplitude $\eps$ is expected to be governed by the \emph{resonant system}, the average of the equations over the periods of the linear waves. For the present class it was derived by Hunik-Kostyra and Rostworowski \cite{HKR}. It is an infinite system of ordinary differential equations for complex amplitudes $a_0,a_1,\dots$,
+\begin{equation}\label{RS}
+\frac{da_n}{d\tau}=2i\sum_{\substack{j,k,l\ge0\\ n+j=k+l}}G_{njkl}\,\bar a_j\,a_k\,a_l ,
+\end{equation}
+with explicit real coefficients (Section~\ref{sec:RS}). Here $a_n$ belongs to the linear wave of frequency $\om_n$, and $\tau=\eps^2t$. For sequences let $\norm a_\sigma^2=\sum_n\om_n^{2\sigma}|a_n|^2$, and let $h^\sigma$ be the space of the sequences for which this norm is finite. A sequence is \emph{smooth} if it lies in all these spaces. A solution is smooth on an interval if it is continuous there with values in every one of these spaces. The word ``smooth on $[0,T]$'' includes the end points.
+
+\begin{theorem}[growth in the resonant system]\label{T1}
+There are numbers $\sigma_0<s_0$ and, for every $s>s_0$, a constant $C_s$ such that for every $\delta\in(0,1)$ there are $T>0$ and a smooth solution $a$ of \eqref{RS} on $[0,T]$ with
+\[ \norm{a(0)}_s\le\delta,\qquad \norm{a(T)}_s\ge\frac1\delta,\qquad \sup_{0\le\tau\le T}\norm{a(\tau)}_{\sigma_0}\le C_s\,\delta .\]
+In particular $\norm{a(T)}_s\ge K\norm{a(0)}_s$ is possible for every $K$.
+\end{theorem}
+(This number $\delta$ has nothing to do with the function $\delta$ in \eqref{metric}.) The proof uses a finite list of numerical facts about one explicit stationary wave (Proposition~\ref{Pcert}), which are certified by a computer with interval arithmetic.
+
+Let $\Ph_n=\ka_nP_n(z)$ be the invariant eigenfunctions of $\La$, with $\ka_n$, $P_n$ from \eqref{en}. So $\sin^2x\cos^4x\,\Ph_n$ is the linear wave $e_n$ of Section~\ref{sec:RS}, and the measure on $S^{13}$ is scaled such that $\norm{\Ph_n}=1$ (Section~\ref{sec:S13}). To a solution $a$ of \eqref{RS} belongs the pair
+\begin{equation}\label{U1}
+U_1(t,\tau)=(F_1,\dd_tF_1),\qquad F_1(t,\tau)=\sum_n\bigl(a_n(\tau)e^{-i\om_nt}+\bar a_n(\tau)e^{i\om_nt}\bigr)\frac{\Ph_n}{\sqrt{2\om_n}},\qquad \norm{U_1}_{\cX_\sigma}=\sqrt2\,\norm a_{\sigma+1/2}.
+\end{equation}
+
+\begin{theorem}[approximation]\label{T2}
+Let $a$ be a smooth solution of \eqref{RS} on $[0,T]$. For every $m\ge0$ there are $\eps_0>0$ and $C$, depending on $a$, $T$ and $m$, such that for $0<\eps<\eps_0$ the vacuum solution with the free data $(F,G)(0)=\eps\,U_1(0,0)$ exists on $[0,T/\eps^2]$, is smooth, has $A>\frac12$ there, and satisfies
+\[ \sup_{0\le t\le T/\eps^2}\norm{(F,G)(t)-\eps\,U_1(t,\eps^2t)}_{\cX_m}\le C\,\eps^2 . \]
+\end{theorem}
+No computer is needed for Theorem~\ref{T2}. Its proof includes a proof that the resonances of the types $(+++)$ and $(+--)$ are absent (Proposition~\ref{Pppp}); for the gravitational part of the coefficients this had been observed numerically in \cite{HKR}. Together the two theorems give:
+
+\begin{theorem}[growth by a factor, for a fixed profile]\label{T3}
+Let $s_0$ be as in Theorem~\ref{T1} and $\sigma>s_0-\frac12$. For every $K$ there are $T,\eps_0>0$ and one smooth pair $U_*$ with $\norm{U_*}_{\cX_\sigma}=1$ such that for all $0<\eps<\eps_0$ the smooth vacuum solution with the free data $\eps\,U_*$ exists on $[0,T/\eps^2]$ without a horizon, and
+\[ \norm{(F,G)(0)}_{\cX_\sigma}=\eps,\qquad \norm{(F,G)(T/\eps^2)}_{\cX_\sigma}\ge K\eps . \]
+\end{theorem}
+Here the final size $K\eps$ is small. This is a consequence of the order of the limits: the short waves are a part of the profile, and $\eps\to0$ comes last. If they are put on the true solution instead, and their wave length tends to zero at the end, their norm in $\cX_\sigma$ need not be small compared with $\eps$. This gives Theorem~\ref{T4}. Its proof uses Theorem~\ref{T2} and the stationary wave behind Theorem~\ref{T1}, but not Theorem~\ref{T1} itself; so the number $s_0$, which we did not compute, does not enter.
+
+\begin{corollary}[life span]\label{C4}
+(a) If the solution of \eqref{RS} with the initial value $a(0)$ is smooth on $[0,T_0)$, the vacuum solutions with the data $\eps\,U_1(0,0)$ satisfy $\liminf_{\eps\to0}\eps^2T_{\max}(\eps)\ge T_0$, where $[0,T_{\max}(\eps))$ is the largest interval on which the solution is smooth. So if solutions from $\eps_kU_1(0,0)$, $\eps_k\to0$, lose smoothness before $T_c/\eps_k^2$, the solution of \eqref{RS} loses smoothness not later than $T_c$.
+
+(b) There is a number $c>0$ such that every vacuum solution of this class with smooth data and $\norm{(F,G)(0)}_{\cX_8}=\eta<c$ exists and is smooth at least up to the time $c/\eta^2$.
+\end{corollary}
+
+\subsection{The mechanism in plain words}\label{sec:mech}
+A wave of moderate amplitude delays the light rays that cross it. In the present symmetry class only radial rays matter; such a ray is labelled by the time $\theta$, modulo $\pi$, at which it passes the centre. In the slow time $\tau$ the label moves with a speed $V(\tau,\theta)$, the mean delay. A wave packet of very short waves follows the rays. Where neighbouring rays converge, the packet is compressed: its wave length shrinks, its mode number grows. This is a blueshift.
+
+In a wave that is stationary up to rotation the rays only rotate, with some frequency $\rho$, and are not compressed. We add to it a small free oscillation, a ripple of relative size $\epsilon$, whose own frequency $\chi$ equals $\rho$. Then each ray sees the ripple always in the same phase. The small effects add up, and in the slow time $L/\epsilon$ part of the rays is compressed by a factor $e^{2|c|L}$ with a number $c\ne0$. The equality $\chi=\rho$ is obtained by adjusting one parameter of the stationary wave. The factor is as large as we like. The big wave keeps its size meanwhile, in any norm that is fixed in advance, but only if the ripple is small enough, and how small depends on the factor and on the norm: the compression acts also on the short waves by which the solution deviates from the wave with its ripple, and in high norms these can grow by a power of the factor. A packet with mode number $M$ and amplitude $M^{-s}$ has a norm of order $1$ in $h^s$, and it contributes a norm of order $e^{2|c|Ls}$ at the end. Its energy tends to zero as $M\to\infty$.
+
+In the full equations the same picture holds for a true solution $U^*$ of small amplitude $\eps$: some of its light rays are compressed by a factor $K$ in the time $T/\eps^2$, where $K$ is as large as we like. The ripple and $\eps$ have to be small depending on $K$; then the norms of $U^*$ stay of order $\eps$. We put a packet with mode number $M$ on $U^*$. If its norm in $\cX_\sigma$ is $\eta$, its norm in $\cX_8$ is of order $\eta M^{8-\sigma}$, and this tends to zero for $M\to\infty$ even if $\eta$ is much larger than $\eps$. So in the limit the packet does not act back, neither on the wave nor on its own rays. It is a linear wave that follows the rays of $U^*$. The number of its quanta is conserved, its wave number grows by the factor $K$, and its norm in $\cX_\sigma$ by $K^{\sigma+1/2}$, up to a constant. Given $\nu$ we choose first $K$, then the size of the ripple, then $\eps$, and at last $M$.
+
+\subsection{What is not claimed}\label{sec:not}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{No black hole and no trapped surface.} In Theorem~\ref{T4} $1-A$ stays as small as we like. The conjecture that arbitrarily small perturbations of anti-de Sitter space lead to trapped surfaces is not proved here. What is unstable is a high norm.
+\item \emph{Stability with a loss of derivatives is not excluded.} In Theorem~\ref{T4} the size of the data and the size of the solution are measured in the same norm. All weaker norms stay small, and in every stronger norm $\cX_{\sigma''}$, $\sigma''>\sigma$, the data are already large: the packet has there a norm of order $M^{\sigma''-\sigma}$. We do not know whether data that are small in $\cX_{\sigma''}$ have solutions that stay small in $\cX_\sigma$ for all times, for any $\sigma''>\sigma$. In particular we do not show instability in the topology of $C^\infty$.
+\item \emph{No growth of low norms, and no cascade of the bulk of the energy.} The total mass is conserved. The part of the energy that moves to short waves is tiny, and in Theorem~\ref{T4} it tends to zero with the wave length of the packet. We do not use the word turbulence for this. Stability in norms with $\sigma\le8$ is neither proved nor disproved.
+\item \emph{No solution with an unbounded norm.} The data depend on $\nu$ (on $K$ in Theorem~\ref{T3}), and the solution is followed up to a finite time only.
+\item \emph{No upper bound} for $t_*$, $T(K)$ or $s_0$, no lower bound for $\eps_0(K)$, and no generic set of data.
+\item \emph{One symmetry class.} All solutions have biaxial Bianchi IX symmetry, in five dimensions.
+\end{itemize}
+
+\subsection{Relation to earlier work}\label{sec:earlier}
+\emph{Anti-de Sitter space.} Dafermos and Holzegel \cite{DH} conjectured in 2006 that there are arbitrarily small perturbations of anti-de Sitter space, with reflecting boundary conditions, which after a sufficiently long time lead to a trapped surface; we quote the conjecture from \cite[Section 1.4.1]{KM}. Its study by numerical evolution began with Bizo\'n and Rostworowski \cite{BR}. In the symmetry class of this paper, black hole formation from small vacuum data on times of order $\eps^{-2}$ was observed numerically by the same authors \cite{BR5}. Dold \cite{Do} studied the global dynamics in this class and proved an extension principle. The conjecture was proved for null dust with an inner mirror and for massless Vlasov matter, in spherical symmetry, by Moschidis \cite{Mo1,Mo2}, for data that are small in norms of relatively low regularity. For the vacuum equations it remains open \cite[Section 1.4.1]{KM}, and Theorem~\ref{T4} does not prove it. Theorem~\ref{T4} differs in three respects: there is no matter; the data are small in a high norm, and it is this high norm that becomes large; and nothing becomes large in a low norm, while $1-A$ stays small, so that no orbit of $SU(2)$ is close to being trapped. The theorem shows instability in the sense of Lyapunov with respect to $\cX_\sigma$, $\sigma>8$. This is one precise reading of the word, and not the one of the conjecture. The mechanism is also different from the one proposed in \cite{BR}, where the bulk of the energy moves to short waves.
+
+Dias, Horowitz and Santos \cite{DHS} and Dias and Santos \cite{DS} studied vacuum perturbations with other symmetries by expansions. Time-periodic vacuum solutions are known as formal series and numerically \cite{Ro,FF,MFGF,IM}, those with a scalar field since \cite{MR}; proofs exist for wave equations on fixed backgrounds \cite{CS1,CS2,BLS,Si}, in \cite{FM} with the help of exact computer arithmetic. They show the opposite, stable side of the same dynamics. The stationary wave used here is a solution of the resonant system, not of the Einstein equations.
+
+\emph{The resonant system.} For the spherical scalar field it was introduced by Balasubramanian, Buchel, Green, Lehner and Liebling \cite{BBGLL} and by Craps, Evnin and Vanhoof \cite{CEV1,CEV2}; a review is \cite{Ev}. Bizo\'n, Maliborski and Rostworowski \cite{BMR} gave strong numerical evidence that in five dimensions its solutions become singular in finite time. For the present class the system \eqref{RS}, its coefficients and recurrence relations for them are due to Hunik-Kostyra and Rostworowski \cite{HKR}. They also proved that the secular terms of the second order vanish, and that at the third order those parts of the terms of the types $(+++)$ and $(+--)$ vanish which come from the potential (Appendices A and B there). On the remaining part, which comes from the metric functions, they write after (3.39): ``Our numerical results show that both these expressions vanish''. Proposition~\ref{Pppp} proves this observation. For scalar fields the vanishing of such terms was proved in \cite{CEV1} with gravity and in \cite{Ya,EN} on a fixed background, where a related hidden symmetry of the modes was found in \cite{EKr}; in a box in Minkowski space such terms are present \cite{KuM}. Second order resonances of tensor perturbations in higher dimensions were studied by Menon and Suneeta \cite{MS}. For vacuum gravity in four dimensions a recent public text of Tianyu Chen \cite{Ch} gives a representation theoretic argument for the $(+++)$ terms when the three waves are maximally rotating modes, and points out that its parity argument does not apply in five dimensions. The proof below is of a different kind. The same text reports, from numerical integration of the resonant system of these modes, growth of the $H^2$ and $H^3$ norms by factors of about $17$ and $317$. Theorem~\ref{T1} concerns five dimensions and the biaxial class, and an arbitrary factor. Chatzikaleas and Smulevici \cite{CS3} derived rigorous asymptotics for the interaction coefficients of the scalar field in four dimensions; Lemma~\ref{Lasy} is of a similar kind.
+
+\emph{From the resonant system to the full equations.} That solutions follow a truncated system on the time scale $\eps^{-2}$ was discussed by Dimitrakopoulos and Yang \cite{DY}. They formulated a general condition under which this holds, and argued that solutions that do not collapse persist as the amplitude tends to zero. Theorem~\ref{T2} proves a statement of this kind for vacuum gravity in the present class. The method, a normal form for the quadratic term and an energy estimate, is a standard one for quasilinear equations; what makes it short here is that the metric functions gain a derivative (Section~\ref{sec:S13}). For the spherical Einstein-scalar system in four dimensions near the lowest mode, a public text of Huai-Ming Yu \cite{Yu} of 30 December 2026 gives lower bounds for the time of regular evolution on this scale and beyond; compare Corollary~\ref{C4}. General existence theorems for the initial boundary value problem are due to Friedrich \cite{Fr} and to Enciso and Kamran \cite{EK}.
+
+\emph{Growth of Sobolev norms.} Growth by an arbitrary factor from small data was proved by Colliander, Keel, Staffilani, Takaoka and Tao \cite{CKSTT} for the cubic Schr\"odinger equation on the two-torus. Theorems~\ref{T1} and~\ref{T4} have the form of their result. For a nonlinear wave equation in one dimension Pocovnicu \cite{Po} proved that solutions follow a resonant equation for long times, as G\'erard and Grellier had done on the circle, and obtained in this way small solutions whose high Sobolev norms grow by an arbitrary factor (see also \cite[p.~9]{KM}). Theorems~\ref{T2} and~\ref{T3} have the form of these results. For Schr\"odinger equations with a potential see \cite{BGL}. Coherent transfer of energy in model resonant systems was studied by Biasi and G\'erard \cite{BG} and by Biasi, Cownden, Evnin and Iturbe Jabaloyes \cite{BCEI}. In general relativity, numerical evidence for norm inflation was given by Marshall \cite{Mar} for the Einstein--Euler equations with positive cosmological constant.
+
+Kehle and Moschidis \cite{KM} proved growth from $\eps$ to $1/\eps$ in $H^s$, $s\ge4$, for a complex scalar field with a cubic quasilinear self-interaction on Schwarzschild--anti-de Sitter space, for an open and dense set of masses, and on a hemisphere with generic perturbations of the round metric. They chose the equation as a model of the vacuum equations, whose quadratic terms they left out on purpose. Their Conjecture~1.7 is the corresponding statement for the vacuum equations near Schwarzschild--anti-de Sitter space in four dimensions: for large $s$ and an open and dense set of masses there are smooth data whose deviation from the black hole is at most $\eps$ in $H^s\times H^{s-1}$ and at a later time at least $1/\eps$, while the metric stays close in $C^2$. Theorem~\ref{T4} is a statement of the same form, but for exact anti-de Sitter space in five dimensions and in one symmetry class; on the black hole we have no result. The mechanism differs as well. In their proof one low mode and two modes of higher frequency form a resonant triad that is linearly unstable. Here the stationary wave behind the background is linearly stable, there is no unstable triad, and the growth comes from the transport of a packet along focused light rays. The conservation laws allow this: the packet keeps the number of its quanta, and the small energy that it gains is taken from the wave with its ripple. Kehle and Moschidis also remark that a rigorous construction of perturbations of anti-de Sitter space which are small in a class of high regularity and show the weakly turbulent behaviour predicted in \cite{BR} is open in every matter model. In our solutions a high norm becomes as large as we like, but the bulk of the energy does not move. So we do not claim to settle that question.
+
+The principle that resonant interactions can produce a transport operator, and that this operator drives energy to high modes, is not ours. It was used by Maspero and Murgante \cite{MM} for a quasilinear Schr\"odinger equation and by Langella, Maspero, Murgante and Terracina \cite{LMMT} for gravity water waves with constant vorticity. In the latter work two resonant modes produce a transport coefficient that changes sign, a positive commutator estimate gives the growth, and high norms become arbitrarily large while low norms stay small, for the full equations, as in Theorem~\ref{T4}. In our case the transport coefficient is the delay of light rays. In the frame of the stationary wave it has no zeros, and the growth needs the exact resonance between the rotation of the rays and a free oscillation of the wave.
+
+\emph{Packets.} The last step of the proof of Theorem~\ref{T4}, in which a wave packet is transported along the characteristics of a small smooth solution and the growth of its frequency gives the lower bound for the norm, is a known method for quasilinear hyperbolic equations; a recent example is the work of Deng and Shao \cite{DeSh} on the irrotational Euler equations. In our case what has to be proved is that a small smooth vacuum solution compresses light rays by an arbitrary factor.
+
+We have not found an earlier proof that anti-de Sitter space is unstable, in some norm, as a solution of the vacuum Einstein equations, nor earlier proofs that high Sobolev norms grow in the resonant system of vacuum gravity in five dimensions, that solutions of the Einstein equations in anti-de Sitter space follow the resonant system on times of order $\eps^{-2}$, or of Proposition~\ref{Pppp}. The search, of 30 December 2026, was limited.
+
+\subsection{Plan}
+Section~\ref{sec:RS} derives \eqref{RS}. Section~\ref{sec:est} contains the asymptotics of the coefficients and the energy estimates, Section~\ref{sec:packet} the motion of packets, Section~\ref{sec:wave} the stationary wave, its ripple and the locked rays, Section~\ref{sec:pfT1} the proof of Theorem~\ref{T1}, Section~\ref{sec:cert} the certificate. Sections~\ref{sec:S13} to~\ref{sec:T3} treat the Einstein equations and prove Theorems~\ref{T2} and~\ref{T3}; they can be read independently of Sections~\ref{sec:packet} to~\ref{sec:cert}, and Theorem~\ref{T1} does not depend on them. Section~\ref{sec:T4} proves Theorem~\ref{T4} and Corollary~\ref{C6}. It uses Section~\ref{sec:wave}, Theorem~\ref{T2} and the estimates of Section~\ref{sec:S13est}. Section~\ref{sec:T5} treats the curvature. Section~\ref{sec:num} contains numerical illustrations. We write $C$ for constants that may change from line to line, and $s=\sin x$, $c=\cos x$ where no confusion with the Sobolev index $s$ and the number $c$ of Proposition~\ref{Pcert} can arise.
+
+\section{The resonant system}\label{sec:RS}
+\subsection{Field equations}
+Put $s=\sin x$, $c=\cos x$, $z=s^2$, $\mu=s^3/c^3$, $h=c^4/s^2$; so $\mu h=sc$. A prime is $\dd_x$. Let $P=A^{-1}e^\delta\dd_tB$ and
+\[ \cV(B)=\frac{3+e^{-8B}-4e^{-2B}}{3s^2}=\frac{8B^2}{s^2}+O(B^3). \]
+The vacuum equations for the metric \eqref{metric} with cosmological constant $-6$ are equivalent to \cite[eqs.~(2.3a--d)]{HKR}
+\begin{align}
+&\dd_tB=Ae^{-\delta}P,\qquad \dd_tP=\frac1\mu\bigl(\mu Ae^{-\delta}B'\bigr)'-\frac43\,e^{-\delta}\,\frac{e^{-2B}-e^{-8B}}{s^2},\label{f1}\\
+&\delta'=-2sc\,(B'^2+P^2),\qquad \Bigl(\frac{1-A}h\Bigr)'=2\mu\bigl(A(B'^2+P^2)+\cV(B)\bigr),\label{f2}\\
+&\dd_tA=-4sc\,A^2e^{-\delta}B'P.\label{f3}
+\end{align}
+We normalise $\delta(t,\pi/2)=0$. In \cite{HKR} the normalisation is $\delta(t,0)=0$. The slices $t=\,$const are the same, only their label changes. In the resonant system this replaces $a_n$ by $a_ne^{i\om_n\vartheta(\tau)}$ with a real function $\vartheta$, so all $|a_n|$ are unchanged, and the printed coefficients in \cite{HKR} contain an additional gauge term.
+
+\subsection{Linear waves}
+Let $\Dm f=\mu^{-1}(\mu f')'$ and $L=-\Dm+8/s^2$. For $f=f(z)$ one has $\Dm f=4z(1-z)f_{zz}+(8-4z)f_z$. The functions
+\begin{equation}\label{en}
+\begin{gathered}
+e_n=\ka_n\,z(1-z)^2P_n(z),\qquad P_n={}_2F_1(-n,n+6;4;z),\qquad \om_n=2n+6,\\
+\ka_n^2=\frac{\om_n(n+1)(n+2)(n+3)^2(n+4)(n+5)}{18},
+\end{gathered}
+\end{equation}
+satisfy $Le_n=\om_n^2e_n$ and form an orthonormal basis of $L^2(\mu\,dx)$. Here $\mu\,dx=z\,dz/(2(1-z)^2)$, so that
+\begin{equation}\label{orth}
+\int_0^{\pi/2}\mu\,e_n\,f\,dx=\frac{\ka_n}2\int_0^1z^3(1-z)^2\,P_n(z)\,\frac{f}{z(1-z)^2}\,dz .
+\end{equation}
+In particular this integral is zero if $f=z(1-z)^2\times$ a polynomial of degree less than $n$. $P_n$ is the Jacobi polynomial $P^{(3,2)}_n(1-2z)$ divided by its value at $z=0$. By \cite[Theorem 7.32.1]{Sz}, applied to $P_n$ and to its derivative, which is $-\frac{n(n+6)}4$ times a Jacobi polynomial with the parameters $(4,3)$ normalised at $z=0$,
+\begin{equation}\label{Pn}
+|P_n|\le1,\qquad |P_n'(z)|\le\tfrac14n(n+6)\qquad(0\le z\le1).
+\end{equation}
+
+\subsection{Expansion to third order}
+We use signed indices $u=(n,\pm)$ with $e_u=e_n$ and the signed frequency $\om_u=\pm\om_n$; $\bar u$ is the index with the other sign, and we write $n$ for $(n,+)$ and $\bar n$ for $(n,-)$. For signed $u,v$ let
+\begin{equation}\label{KW}
+\begin{gathered}
+\Ka_{uv}=e_u'e_v'-\om_u\om_v\,e_ue_v,\qquad W_{uv}(x)=\int_0^x\mu\Bigl(\Ka_{uv}+\frac{8e_ue_v}{s^2}\Bigr)dx,\\
+D_{uv}(x)=\int_x^{\pi/2}2sc\,\Ka_{uv}\,dx=\int_z^1\Ka_{uv}\,dz,\qquad Q_{uv}=2h\,W_{uv}+D_{uv}.
+\end{gathered}
+\end{equation}
+In $z$ these are polynomials: $e_u'e_v'=4z(1-z)\,\frac{de_u}{dz}\frac{de_v}{dz}$, the integrand of $W_{uv}$ in $z$ is a polynomial divisible by $z^2$, so $W_{uv}$ is a polynomial divisible by $z^3$ and $hW_{uv}=(1-z)^2W_{uv}/z$ is a polynomial divisible by $z^2$.
+
+\emph{Flux identity.} If $\om_u+\om_v\ne0$ then
+\begin{equation}\label{flux}
+W_{uv}=\mu\,\frac{\om_v\,e_u'e_v+\om_u\,e_ue_v'}{\om_u+\om_v}.
+\end{equation}
+Indeed, for $f=e_ue^{-i\om_ut}$ and $g=e_ve^{-i\om_vt}$ one has $f_{tt}+Lf=0=g_{tt}+Lg$, hence $\dd_t\bigl[\mu(f_tg_t+f'g'+8fg/s^2)\bigr]=\bigl[\mu(f_tg'+f'g_t)\bigr]'$. Integrate from $0$ to $x$ and compare the factors of $e^{-i(\om_u+\om_v)t}$.
+
+The function $e_ue_v/s^2$ is $z(1-z)^2$ times a polynomial of degree at most $n+k+2$, where $n,k$ are the mode numbers of $u,v$. So it is a combination $\sum_m\gamma_me_m$ with $m\le n+k+2$, and
+\begin{equation}\label{gap}
+\gamma_m=0\ \text{ if }\om_m=|\om_u+\om_v|,\qquad |\om_m^2-(\om_u+\om_v)^2|\ge20\ \text{ if }\om_m\ne|\om_u+\om_v| .
+\end{equation}
+For equal signs $\om_m=\om_n+\om_k$ means $m=n+k+3$, which does not occur. For opposite signs, say $n\ge k$, it means $n=m+k+3$; by \eqref{orth} $\gamma_m$ is proportional to $\int z^3(1-z)^2P_n\,(1-z)^2P_kP_m\,dz$, which is zero because $k+m+2<n$. For the gap: both numbers are even, $\om_m\ge6$, and $|\om_m^2-\nu^2|=|\om_m-\nu|(\om_m+\nu)\ge2\cdot10$ for even $\nu\ge0$, $\nu\ne\om_m$. Let
+\[ R_{uv}=\sum_{\om_m\ne|\om_u+\om_v|}\frac{\gamma_m}{\om_m^2-(\om_u+\om_v)^2}\,e_m . \]
+
+Now let $B=\eps B_1+\eps^2B_2+\eps^3B_3+\dots$ with $B_1=\sum_uc_ue^{-i\om_ut}e_u$, $c_{\bar u}=\bar c_u$. From \eqref{f2}, $Ae^{-\delta}=1-\eps^2q+O(\eps^3)$ with $q=\sum_{u,v}c_uc_ve^{-i(\om_u+\om_v)t}Q_{uv}$, and the part of $\delta$ in it is $\delta_2=\sum c_uc_ve^{-i(\om_u+\om_v)t}D_{uv}$. Since $\frac43(e^{-2B}-e^{-8B})=8B-40B^2+112B^3+O(B^4)$, \eqref{f1} gives
+\begin{align}
+\ddot B_2+LB_2&=\frac{40B_1^2}{s^2},\qquad\text{solved by } B_2=40\sum_{u,v}c_uc_v\,e^{-i(\om_u+\om_v)t}R_{uv},\label{B2}\\
+\ddot B_3+LB_3&=-\dd_t(q\,\dd_tB_1)-\frac1\mu(\mu qB_1')'+\frac{8\delta_2B_1}{s^2}+\frac{80B_1B_2}{s^2}-\frac{112B_1^3}{s^2}.\label{B3}
+\end{align}
+For signed $u,v,w$ and a mode $n$ with $\om_u+\om_v+\om_w=\om_n$ put
+\begin{equation}\label{Cdef}
+C(n;uv|w)=\int_0^{\pi/2}\!\!\mu\Bigl[Q_{uv}\,\Ka_{w\bar n}+\frac{8D_{uv}e_we_n}{s^2}\Bigr]dx+3200\int_0^{\pi/2}\!\!\mu\,\frac{e_we_n}{s^2}\,R_{uv}\,dx-112\int_0^{\pi/2}\!\!\mu\,\frac{e_ue_ve_we_n}{s^2}\,dx .
+\end{equation}
+Multiplying \eqref{B3} by $\mu e_n$ and integrating by parts, one finds that the part of the right side with the time factor $e^{-i\om_nt}$ has the coefficient $S_n=\sum c_uc_vc_w\,C(n;uv|w)$, summed over all ordered triples with $\om_u+\om_v+\om_w=\om_n$. (The first two terms of \eqref{B3} give $\om_n\om_wqe_we_n+qe_w'e_n'=q\Ka_{w\bar n}$.)
+
+These terms force $B_3$ in resonance. They are removed by letting the amplitudes depend on $\tau=\eps^2t$: with $c_n=a_n(\tau)/\sqrt{2\om_n}$ the term $2\eps^3\dd_t\dd_\tau B_1$ appears on the left side, and the condition is $-i\sqrt{2\om_n}\,\frac{da_n}{d\tau}=S_n$, or $\frac{da_n}{d\tau}=\frac{i}{\sqrt{2\om_n}}S_n$. Since $\om_n=2n+6$, the condition $\om_u+\om_v+\om_w=\om_n$ allows three types: one bar with $n+j=k+l$, called $(++-)$; no bar with $n=j+k+l+6$, called $(+++)$; two bars with $j=n+k+l+6$, called $(+--)$. The next proposition excludes the last two.
+
+\begin{proposition}\label{Pppp}
+(a) If $u,v,w$ carry no bar and $\om_u+\om_v+\om_w=\om_n$, then $C(n;uv|w)=0$. (b) If two of $u,v,w$ carry a bar and $\om_u+\om_v+\om_w=\om_n$, then $C(n;uv|w)+C(n;uw|v)+C(n;vw|u)=0$.
+\end{proposition}
+So only $(++-)$ is left. Collecting the orders of $\{\bar\jmath,k,l\}$ one obtains \eqref{RS} with
+\begin{equation}\label{Gdef}
+G_{njkl}=\frac{C(n;\bar\jmath k|l)+C(n;\bar\jmath l|k)+C(n;kl|\bar\jmath)}{8\sqrt{\om_n\om_j\om_k\om_l}}\qquad(n+j=k+l).
+\end{equation}
+
+\begin{lemma}[symmetric form]\label{Lsym}
+For signed $u_1,\dots,u_4$ with $\sum\om_{u_i}=0$ put
+\[ \Gamma(u_1,u_2,u_3,u_4)=168\int\mu\,\frac{e_{u_1}e_{u_2}e_{u_3}e_{u_4}}{s^2}dx-\sum\Bigl[\int\mu h\,\Ka_{uv}W_{wy}\,dx+800\int\mu\,\frac{e_ue_v}{s^2}R_{wy}\,dx\Bigr], \]
+where the sum runs over the six ordered splittings of the four indices into two pairs $(uv;wy)$. For $\om_u+\om_v+\om_w=\om_n$ one has $C(n;uv|w)+C(n;uw|v)+C(n;vw|u)=-2\Gamma(\bar n,u,v,w)$. Hence $G_{njkl}$ is real and
+\begin{equation}\label{Gsym}
+G_{njkl}=G_{jnkl}=G_{njlk}=G_{klnj}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $D_{uv}'=-2sc\,\Ka_{uv}$, $D_{uv}(\pi/2)=0$, $W_{w\bar n}'=\mu(\Ka_{w\bar n}+8e_we_n/s^2)$, $W_{w\bar n}(0)=0$. Integration by parts gives $\int\mu D_{uv}(\Ka_{w\bar n}+8e_we_n/s^2)=2\int\mu h\,\Ka_{uv}W_{w\bar n}$, so the first integral in \eqref{Cdef} is $2\int\mu h(\Ka_{w\bar n}W_{uv}+\Ka_{uv}W_{w\bar n})$. As $\om_w-\om_n=-(\om_u+\om_v)$, the second integral in \eqref{Cdef} is symmetric in the two pairs, and $3200\int\mu\frac{e_we_n}{s^2}R_{uv}=1600\int\mu\bigl(\frac{e_we_n}{s^2}R_{uv}+\frac{e_ue_v}{s^2}R_{w\bar n}\bigr)$. Add the three splittings. $\Gamma$ is invariant under permutations of its arguments and under the change of all signs; this is \eqref{Gsym}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{Pppp}]
+(b) follows from (a): for the mode $j$ with the plus sign the four indices $\bar n,j,\bar k,\bar l$ have the same $\Gamma$ as $n,\bar\jmath,k,l$, which belongs to a resonance of type $(+++)$ with the target $j$.
+
+(a) Let $u,v,w$ have the mode numbers $a,b,k$, so $n=a+b+k+6$. In the last integral of \eqref{Cdef} the product $e_ue_ve_w/s^2$ is $z(1-z)^2$ times a polynomial of degree $a+b+k+5<n$; in the second one $e_wR_{uv}/s^2$ is $z(1-z)^2$ times a polynomial of degree at most $k+2+(a+b+2)<n$. By \eqref{orth} both vanish, as in \cite[Appendix B]{HKR}. In the integral with $Q_{uv}$ we move the derivative from $e_n$ and use $\Dm e_w=(8/s^2-\om_w^2)e_w$ and $Q_{uv}-D_{uv}=2hW_{uv}$:
+\begin{equation}\label{Xdef}
+\int\mu\Bigl[Q_{uv}\Ka_{w\bar n}+\frac{8D_{uv}e_we_n}{s^2}\Bigr]dx=\int\mu\,e_nX\,dx,\quad X=(\om_n\om_w+\om_w^2)Q_{uv}e_w-Q_{uv}'e_w'-\frac{8(2hW_{uv})e_w}{s^2}.
+\end{equation}
+$X$ is $z(1-z)^2$ times a polynomial, whose degree turns out to be $n+1$. So only the two highest coefficients of $X$ matter. Normalise $e_a,e_b,e_k$ to have the highest coefficient $1$ as polynomials in $z$, and put $\mathsf a=a+3$, $\mathsf b=b+3$, $\mathsf k=k+3$, $\mathsf s=\mathsf a+\mathsf b$, $\mathsf n=\mathsf s+\mathsf k=n+3$; the frequencies are $2\mathsf a,2\mathsf b,2\mathsf k,2\mathsf n$. The coefficients of the hypergeometric series give
+\begin{equation}\label{monic}
+P_n\ \propto\ z^n-\frac{n(n+3)}{2n+5}z^{n-1}+\dots,\qquad e_a=z^{\mathsf a}-\beta_{\mathsf a}z^{\mathsf a-1}+\dots,\quad \beta_{\mathsf a}=\frac{(\mathsf a+2)(\mathsf a-1)}{2\mathsf a-1}.
+\end{equation}
+Since $\beta_{\mathsf a}(2\mathsf a-1)=\mathsf a^2+\mathsf a-2$, one finds from $\Ka_{uv}=4z(1-z)\frac{de_a}{dz}\frac{de_b}{dz}-4\mathsf a\mathsf b\,e_ae_b$ and from \eqref{flux}, that is $2hW_{uv}=\frac4{\mathsf s}z(1-z)\bigl(\mathsf b\frac{de_a}{dz}e_b+\mathsf a\,e_a\frac{de_b}{dz}\bigr)$,
+\begin{align*}
+\Ka_{uv}&=-8\mathsf a\mathsf b\,z^{\mathsf s}+4[\mathsf a\mathsf b(\mathsf s+3)-2\mathsf s]\,z^{\mathsf s-1}+\dots,\\
+2hW_{uv}&=-\frac{8\mathsf a\mathsf b}{\mathsf s}\,z^{\mathsf s+1}+\frac4{\mathsf s}[\mathsf a\mathsf b(\mathsf s+4)-2\mathsf s]\,z^{\mathsf s}+\dots,\qquad
+Q_{uv}=-\frac{8\mathsf a\mathsf b}{\mathsf s(\mathsf s+1)}z^{\mathsf s+1}+\frac{4\mathsf a\mathsf b}{\mathsf s}z^{\mathsf s}+\dots
+\end{align*}
+Insert this into $X=4\mathsf k(\mathsf n+\mathsf k)Q_{uv}e_k-4z(1-z)\frac{dQ_{uv}}{dz}\frac{de_k}{dz}-\frac{8(2hW_{uv})e_k}z$ and use $\mathsf k(\mathsf n+\mathsf k)+(\mathsf s+1)(\mathsf k-1)=(2\mathsf k-1)(\mathsf n+1)$. The result is $X=\xi_1z^{\mathsf n+1}+\xi_0z^{\mathsf n}+\dots$ with
+\begin{equation}\label{ab}
+\xi_1=-\frac{32\,\mathsf a\mathsf b\mathsf k(2\mathsf n+1)}{\mathsf s(\mathsf s+1)},\qquad
+\xi_0=\frac{32\,\mathsf a\mathsf b}{\mathsf s}\Bigl[\mathsf k\mathsf n+\mathsf k+2+\frac{(\mathsf n+1)(\mathsf k^2+\mathsf k-2)}{\mathsf s+1}\Bigr].
+\end{equation}
+So $X=z(1-z)^2\bigl(\xi_1z^{n+1}+(\xi_0+2\xi_1)z^n+\dots\bigr)$. By \eqref{monic}, orthogonality of $P_{n+1}$ and $P_n$ gives $\int z^3(1-z)^2P_nz^{n+1}=\frac{(n+1)(n+4)}{2n+7}\int z^3(1-z)^2P_nz^n$, and $\frac{(n+1)(n+4)}{2n+7}=\frac{(\mathsf n-2)(\mathsf n+1)}{2\mathsf n+1}$. Hence $\int\mu e_nX\,dx$ is a multiple of
+\[ \xi_1\Bigl[\frac{(\mathsf n-2)(\mathsf n+1)}{2\mathsf n+1}+2\Bigr]+\xi_0=\xi_1\frac{\mathsf n(\mathsf n+3)}{2\mathsf n+1}+\xi_0
+=\frac{32\,\mathsf a\mathsf b}{\mathsf s(\mathsf s+1)}\Bigl[(\mathsf k\mathsf n+\mathsf k+2)(\mathsf s+1)+(\mathsf n+1)(\mathsf k^2+\mathsf k-2)-\mathsf k\mathsf n(\mathsf n+3)\Bigr]. \]
+With $\mathsf s=\mathsf n-\mathsf k$ the bracket is zero identically.
+\end{proof}
+
+\begin{remark}\label{Rcheck}
+(1) For $a=b=k=0$ the two parts of the last bracket are $\pm\,\mathsf k\mathsf n(\mathsf n+3)=\pm324$. A program in exact fractions confirms (a) for all $a,b,k\le6$, each part separately, and the closed forms \eqref{ab}. (2) For $n+j=k+l$ the numbers $C$ agree exactly with the coefficients $T_l$ ($l\le3$), $R_{il}$ (five pairs) and $S_{ijkl}$ (seven quadruples) printed in \cite[(3.40)--(3.42)]{HKR}, after the gauge term there is removed: $T_l=\frac14C_{llll}$, $R_{il}=\frac12C_{liil}$, $S_{ijkl}=\frac14C_{lkij}$, where $C_{njkl}$ is the numerator in \eqref{Gdef}, without the normalisation of the $e_n$. For example $G_{0000}=88456/9009$.
+\end{remark}
+
+\subsection{Structure}
+Let $F(a)$ be the right side of \eqref{RS}. By \eqref{Gsym} the system is Hamiltonian, $\frac{da_n}{d\tau}=i\,\dd\mathcal H/\dd\bar a_n$ with $\mathcal H=\sum_{n+j=k+l}G_{njkl}\bar a_n\bar a_ja_ka_l$. The symmetries $a_n\mapsto e^{i(\gamma_1+n\gamma_2)}a_n$ and $a(\tau)\mapsto\ka\,a(\ka^2\tau)$ map solutions to solutions, and
+\begin{equation}\label{NE}
+N(a)=\sum_n|a_n|^2,\qquad N_1(a)=\sum_nn\,|a_n|^2
+\end{equation}
+are conserved. From here to Section~\ref{sec:cert} the slow time is denoted by $t$.
+
+\section{Coefficients with two large indices, and energy estimates}\label{sec:est}
+\subsection{Asymptotics of the coefficients}
+For a polynomial $q$ in $z=\sin^2x$ and $m\in\Z$ let
+\begin{equation}\label{br}
+[q]_m=\frac2\pi\int_0^{\pi/2}q\,\cos(2mx)\,dx,\qquad\text{and}\qquad v_{jk}=\frac{[Q_{\ju k}]_{j-k}}{\sqrt{\om_j\om_k}} .
+\end{equation}
+
+\begin{lemma}\label{Lasy}
+There are absolute constants $C,p\ge1$ and real numbers $g_{jk}$ such that for all $n,j,k\ge0$ with $l=n+j-k\ge0$ and with $J=1+j+k$
+\begin{align}
+&|v_{jk}|+|g_{jk}|\le CJ^p,\qquad |G_{njkl}|\le C(1+n)J^p,\label{as1}\\
+&\bigl|G_{njkl}-\tfrac18(\om_n+\om_l)v_{jk}-g_{jk}\bigr|\le\frac{CJ^p}{1+n},\qquad \bigl|G_{n+1,j,k,l+1}-G_{njkl}\bigr|\le CJ^p .\label{as2}
+\end{align}
+Moreover $v_{jk}=v_{kj}$ and $g_{jk}=g_{kj}$.
+\end{lemma}
+\begin{proof}
+In this proof $p$ may grow from line to line. All polynomials in $z$ below are built from the $e_j,e_k$; by \eqref{Pn} and Markov's inequality $\sup_{[0,1]}|q'|\le2d^2\sup_{[0,1]}|q|$ for polynomials of degree $d$, their degrees, their sup norms and those of their derivatives are at most $CJ^p$. Division by $z$ or $1-z$, where the quotient is a polynomial, costs a factor $2d^2$ only.
+
+\emph{Step 1: matrix elements.} Let $y=1-2z=\cos2x$. The three term recurrence of the orthonormal Jacobi polynomials with the weight $(1-y)^3(1+y)^2$ reads
+\begin{equation}\label{rec}
+y\,e_n=b_ne_{n+1}+a^{\!\circ}_ne_n+b_{n-1}e_{n-1},\qquad b_{n-1}=\tfrac12\Bigl(1-\frac{25}{(2n+5)^2}\Bigr)^{1/2},\quad a^{\!\circ}_n=\frac{-5}{(2n+5)(2n+7)} .
+\end{equation}
+Let $\sY$ be the Jacobi matrix, and $\sY_0$ the matrix with $b=\frac12$, $a^{\!\circ}=0$. The entries of $\sY-\sY_0$ are $O((1+n)^{-2})$. With the Chebyshev polynomials $T_m,U_m$, $U_{-1}=0$, the recursion $T_{m+1}=2yT_m-T_{m-1}$ gives
+\begin{equation}\label{tele}
+T_m(\sY)-T_m(\sY_0)=\sum_{i=0}^{m-1}c_i\,U_{m-1-i}(\sY)\,(\sY-\sY_0)\,T_i(\sY_0),\qquad c_0=1,\ c_i=2\ (i\ge1).
+\end{equation}
+Both matrices have norm at most $1$, so $\norm{U_i(\sY)}\le i+1$, $\norm{T_i(\sY_0)}\le1$. The matrix $U_{m-1-i}(\sY)$ connects the row $n$ only with rows $n'\ge n-m+1$. For $m\le n/2$ therefore $|(T_m(\sY)-T_m(\sY_0))_{nl}|\le Cm^2n^{-2}$. Further $T_m(\sY_0)_{nl}=\frac12\delta_{|n-l|,m}-\frac12\delta_{n+l+2,m}$ for $m\ge1$, and the second term is zero for $m\le n$. Write $q=\sum_{m\le d}q_mT_m(y)$; then $|q_m|\le2\sup|q|$, $q_0=[q]_0$ and $\frac12q_m=[q]_m$ for $m\ge1$. So for $n\ge1$
+\begin{equation}\label{mel}
+\bigl|\ip{e_n}{q\,e_l}-[q]_{n-l}\bigr|\le C(1+d)^3\sup|q|\;n^{-2},\qquad \ip fg:=\int_0^{\pi/2}\mu fg\,dx .
+\end{equation}
+For $d\le n/2$ this is the sum of the errors; for $d>n/2$ both terms are at most $\sup|q|$ in modulus, and $1\le4d^2/n^2$.
+
+\emph{Step 2: two identities.} For polynomials $q$ in $z$, by $\Dm(e_ne_l)=(16/s^2-\om_n^2-\om_l^2)e_ne_l+2e_n'e_l'$,
+\begin{equation}\label{id1}
+\int\mu\,q\,e_n'e_l'\,dx=\half(\om_n^2+\om_l^2)\ip{e_n}{qe_l}-8\ip{e_n}{\tfrac q{s^2}e_l}+\half\ip{e_n}{(\Dm q)e_l}.
+\end{equation}
+And with $\tilde q=\int_z^1q\,dz$, so $\tilde q'=-2sc\,q$,
+\begin{equation}\label{id2}
+\int\mu\,sc\,q\,e_n'e_l\,dx=-\half\ip{e_n}{\tfrac1\mu(\mu sc\,q)'e_l}+\tfrac14(\om_l^2-\om_n^2)\ip{e_n}{\tilde q\,e_l}.
+\end{equation}
+This follows by splitting $e_n'e_l$ into its symmetric and antisymmetric part and from $(\mu(e_n'e_l-e_ne_l'))'=(\om_l^2-\om_n^2)\mu e_ne_l$. All boundary terms vanish because $\mu=O(x^3)$ at the centre and $e_n=O(c^4)$, $e_n'=O(c^3)$, $\mu=O(c^{-3})$ at $x=\pi/2$. The function $\mu^{-1}(\mu sc\,q)'=(4-2z)q+2z(1-z)q_z$ is a polynomial.
+
+\emph{Step 3: $n\ge2(j+k)+10$.} Then $l\ge n/2$, $\om_l=\om_n+2(j-k)$. We go through the terms of \eqref{Gdef}.
+
+\emph{(i) Splitting $(\ju k|l)$, first integral.} By \eqref{id1} with $q=Q=Q_{\ju k}$, and $Q-D_{\ju k}=2hW_{\ju k}$,
+\begin{equation}\label{direct}
+\int\mu\Bigl[Q\,\Ka_{l\bar n}+\frac{8D_{\ju k}e_le_n}{s^2}\Bigr]dx=\half(\om_n+\om_l)^2\ip{e_n}{Qe_l}-16\ip{e_n}{\tfrac{hW_{\ju k}}{s^2}e_l}+\half\ip{e_n}{(\Dm Q)e_l}.
+\end{equation}
+Divide by $8\sqrt{\om_n\om_j\om_k\om_l}$. The last two terms contribute $O(J^p/n)$. In the first one we use \eqref{mel} and $(\om_n+\om_l)^2/\sqrt{\om_n\om_l}=2(\om_n+\om_l)(1+O(J^2/n^2))$, which follows from $4\om_n\om_l=(\om_n+\om_l)^2-4(j-k)^2$. As $n-l=k-j$, the result is $\frac18(\om_n+\om_l)v_{jk}+O(J^p/n)$.
+
+\emph{(ii) The same splitting, second integral.} $R_{\ju k}/s^2$ is a polynomial with sup norm $\le CJ^p$ by \eqref{gap}. After the division it contributes $O(J^p/n)$. The same holds for the quartic integral.
+
+\emph{(iii) The splittings $(\ju l|k)$ and $(kl|\ju)$, first integral.} By the proof of Lemma~\ref{Lsym} it equals $2\int\mu h(\Ka_{w\bar n}W_{uv}+\Ka_{uv}W_{w\bar n})$, with $w=k$, $(uv)=(\ju l)$ or $w=\ju$, $(uv)=(kl)$. The sums of frequencies are $\pm(\om_n-\om_k)=\pm2(n-k)$ and $\pm(\om_n+\om_j)$, not zero. Insert \eqref{flux} and $\mu h=sc$. One gets $(\om_n-\om_k)^{-1}$ or $(\om_n+\om_j)^{-1}$ times a sum of integrals $\int\mu\,sc\,f\,\cE_n\cE_l$, where $\cE_n\in\{e_n',\om_ne_n\}$, $\cE_l\in\{e_l',\om_le_l\}$, and $f$ is $\pm$ a product of one of $e_j',\om_je_j$ and one of $e_k',\om_ke_k$. A derivative $e_j'$ is $2sc$ times a polynomial. Counting the factors $sc$ one sees: if $\cE_n\cE_l=e_n'e_l'$ or $\om_n\om_le_ne_l$, then $sc\,f$ is a polynomial $q$, divisible by $z$; if $\cE_n\cE_l=\om_le_n'e_l$ or $\om_ne_ne_l'$, then $f=q$ is a polynomial. By \eqref{id1}, \eqref{id2} and \eqref{mel} each integral is a quadratic polynomial in $\om_n$ whose coefficients depend only on $j,k$, up to $O(J^pn)$; the leading term is $\om_n^2$ times $[q]_{k-j}$, or times $\pm\frac{\om_l-\om_n}2[\tilde q]_{k-j}$ with $\om_l-\om_n=2(j-k)$. After multiplication by $(\om_n-\om_k)^{-1}=\om_n^{-1}(1+O(J/n))$ and division by $8\sqrt{\om_n\om_j\om_k\om_l}$ we get a number $g_{jk}$ that depends only on $j,k$, plus $O(J^p/n)$.
+
+\emph{(iv) The same splittings, second integral.} By \eqref{gap} it is at most $3200\cdot\frac1{20}\sup|e_j/s^2|\sup|e_k/s^2|$, so $O(J^p/n)$ after the division.
+
+This proves the first estimate in \eqref{as2}, and $|v|+|g|\le CJ^p$, $|G|\le CnJ^p$, for $n\ge2(j+k)+10$. If $n<2(j+k)+10$, all indices are at most $3(j+k)+10$ and every factor in \eqref{Gdef} is at most $CJ^p$; then all the estimates hold, with a larger $p$, because $1+n\le CJ$. The estimate of the difference follows from the first one. By \eqref{Gsym} $G_{njkl}=G_{lkjn}$; let $n\to\infty$ to get the symmetry of $v$ and $g$.
+\end{proof}
+
+\begin{remark}[light rays]\label{Rray}
+$v_{jk}$ has a simple meaning, which is used only in Section~\ref{sec:T4}. Radial light rays satisfy $dx/dt=\pm Ae^{-\delta}=\pm(1-\eps^2q)$. Let a ray pass the centre at the time $\theta$; it returns after the time $\pi$, delayed by $\eps^2\int q(t,|t-\theta|)\,dt$ over one period. The terms of $q$ with $\bar c_jc_k$ give per unit of the slow time the delay
+\begin{equation}\label{Vdef}
+V(\theta)=\sum_{j,k}v_{jk}\,\bar a_ja_k\,e^{-2i(k-j)\theta},
+\end{equation}
+which is real. (Terms with two equal signs would give the frequencies $\om_j+\om_k$. They do not contribute; see Lemma~\ref{Ldelay}.) $v_{00}=593/128$. Moreover $g_{jk}=0$: in the sum of the two integrals in (iii) of the last proof the functions $e_n,e_l$ occur only in the combinations $e_n'e_l'-\om_n\om_le_ne_l$ and $\om_le_n'e_l+\om_ne_ne_l'$, and by \eqref{id1}, \eqref{id2} the integrals with these are $O(J^pn)$ and not of order $n^2$. This is not used.
+\end{remark}
+
+\subsection{Classes of matrices}
+We write $\bb m=1+|m|$, $\ip xy=\sum\bar x_ny_n$ for sequences, and $D=\diag(\om_n)$. For real $\ka$ let $\cO^\ka$ be the set of matrices $(K_{nl})_{n,l\ge0}$ with $|K_{nl}|\le C_R(1+n)^\ka\bb{n-l}^{-R}$ for every $R$, and $\cS^\ka\subset\cO^\ka$ the subset with $|K_{n+1,l+1}-K_{nl}|\le C_R(1+n)^{\ka-1}\bb{n-l}^{-R}$ for every $R$. Matrices in $\cO^\ka$ map $h^{\sigma+\ka}$ to $h^\sigma$ for every $\sigma$. We have $\cO^\ka\cO^{\ka'}\subset\cO^{\ka+\ka'}$ and $\cS^\ka\cS^{\ka'}\subset\cS^{\ka+\ka'}$. (Shift the summation index by one; the boundary term $K_{n+1,0}K'_{0,l+1}$ decays faster than any power of $n+l$.) Examples: $\diag(\om_n^\ka)\in\cS^\ka$, and Toeplitz matrices $(\hat f_{n-l})$ of smooth functions are in $\cS^0$.
+
+For a sequence $\varrho=(\varrho_m)_{m\in\Z}$ of non-negative numbers let $\cR(\varrho)$ be the set of matrices with
+\begin{equation}\label{rough}
+|S_{nl}|\le(1+n)\varrho_{n-l},\qquad|S_{n+1,l+1}-S_{nl}|\le\varrho_{n-l},\qquad S_{nl}=0\text{ unless }|n-l|\le\tfrac18(n+l).
+\end{equation}
+
+\begin{lemma}[commutators]\label{Lcom}
+Let $K\in\cS^\ka$, $\ka\ge0$, and $S\in\cR(\varrho)$. Then $|\ip x{(KS-SK)x}|\le C_K\bigl(\sum_m\bb m\varrho_m\bigr)\norm x_{\ka/2}^2$ for smooth $x$. The same holds for $S=\diag(n)$ with $1$ in place of the sum. Moreover $\norm{Sx}_\sigma\le C_\sigma\bigl(\sum\varrho_m\bigr)\norm x_{\sigma+1}$ for $S\in\cR(\varrho)$, $\sigma\ge0$.
+\end{lemma}
+\begin{proof}
+$[K,\diag(n)]_{nl}=(l-n)K_{nl}$ is in $\cO^\ka$, and a matrix in $\cO^\ka$ is bounded by $C\norm x^2_{\ka/2}$ as a form. The last claim follows from $\frac79n\le l\le\frac97n$ on the support of $S$ and Young's inequality. For the first one write $(SK)_{nl}=\sum_kS_{nk}K_{kl}$ and, for $k\le n+l$, replace $k$ by $n+l-k$. Then
+\[ [K,S]_{nl}=\sum_{0\le k\le n+l}\Bigl(K_{nk}\bigl(S_{kl}-S_{n,n+l-k}\bigr)+\bigl(K_{nk}-K_{n+l-k,l}\bigr)S_{n,n+l-k}\Bigr)+\sum_{k>n+l}\bigl(K_{nk}S_{kl}-S_{nk}K_{kl}\bigr). \]
+$S_{n,n+l-k}$ arises from $S_{kl}$ by the diagonal shift $n-k$, and $K_{n+l-k,l}$ from $K_{nk}$ by the shift $l-k$. If $S_{n,n+l-k}\ne0$, then $|k-l|\le\frac27n$, so all indices of $K$ along the second shift are comparable to $n$. If $S_{kl}\ne0$, then $k$ and $l$ are comparable. In both cases $1+n\le C(1+l)\bb{n-k}$. So the terms of the first sum are at most $C_R(1+n)^\ka\bb{n-k}^{-R}\bb{k-l}\varrho_{k-l}$, and powers of $n$ can be shared equally between $n$ and $l$ at the price of powers of $\bb{n-k}$. In the second sum $S_{kl}\ne0$ and $k>n+l$ imply $n<\frac29k$, so $K_{nk}$ is smaller than any power of $k$; likewise for the other term. Young's inequality gives the claim.
+\end{proof}
+
+\subsection{Energy estimates}
+Let $p$ be the exponent of Lemma~\ref{Lasy} and
+\begin{equation}\label{sig0}
+\sigma_0=p+3,\qquad s_0=2\sigma_0 .
+\end{equation}
+For smooth $b$ let $T_b$ be the matrix
+\begin{equation}\label{Tb}
+(T_b)_{nl}=4\sum_{\substack{j,k\ge0,\ n+j=k+l\\ j+k<(n+l)/8}}G_{njkl}\,\bar b_jb_k ,
+\end{equation}
+and let $F(x,y,z)_n=2i\sum G_{njkl}\bar x_jy_kz_l$, so $F(a)=F(a,a,a)$.
+
+\begin{lemma}\label{LTb}
+(i) $T_b$ is Hermitian, and $T_b-T_{b'}\in\cR(\varrho)$ with $\sum\bb m\varrho_m\le C\norm{b-b'}_{\sigma_0}(\norm b_{\sigma_0}+\norm{b'}_{\sigma_0})$.
+
+(ii) $F(a)=iT_aa+R(a,a,a)$ with a trilinear $R$ such that for $\sigma\ge0$
+\[ \norm{R(x,y,z)}_\sigma\le C_\sigma\bigl(\norm x_\sigma\norm y_{\sigma_0}\norm z_{\sigma_0}+\norm x_{\sigma_0}\norm y_\sigma\norm z_{\sigma_0}+\norm x_{\sigma_0}\norm y_{\sigma_0}\norm z_\sigma\bigr), \]
+and for $\sigma=0$ each single one of the three products on the right is a bound.
+
+(iii) $\norm{(T_b-T_{b'})x}_0\le C\norm{b-b'}_0(\norm b_{\sigma_0}+\norm{b'}_{\sigma_0})\norm x_{\sigma_0}$, and $\norm{F(x,y,z)}_0\le C\norm x_{\sigma_0}\norm y_{\sigma_0}\norm z_{\sigma_0}$.
+\end{lemma}
+\begin{proof}
+(i) By \eqref{Gsym} $G_{njkl}=G_{lkjn}$, and the condition $j+k<(n+l)/8$ is symmetric; so $\overline{(T_b)_{ln}}=(T_b)_{nl}$. On the support $|n-l|=|k-j|<(n+l)/8$. By \eqref{as1}, \eqref{as2} the entries and their diagonal differences are bounded by $(1+n)\varrho_{n-l}$ and $\varrho_{n-l}$ with $\varrho_m=C\sum_{k-j=m}J^{p+1}|\bar b_jb_k-\bar b'_jb'_k|$: when $n+l$ grows by $2$ the condition admits additional pairs, but for these $1+n\le CJ$. Now $\bb{k-j}J^{p+1}\le(1+j)^{p+2}(1+k)^{p+2}$ and $\sum_j(1+j)^{p+2}|x_j|\le C\norm x_{p+3}$.
+
+(ii) The two regions $j+k<\frac18(n+l)$ and $j+l<\frac18(n+k)$ are disjoint, because adding the inequalities and using $k+l=n+j$ gives $3j+n<\frac18(3n+j)$. By the symmetry in $k,l$ they give equal contributions to $F(a)$, together $iT_aa$. In the rest, let $M_1\ge M_2$ be the two largest of $j,k,l$. Then $n\le2M_1$ and $M_1\le16M_2$: if $l$ is the largest, $j+k\ge\frac18(n+l)$ gives $\max(j,k)\ge l/16$; if $k$ is, use the other inequality; if $j$ is, use $k+l\ge j$. So $|G_{njkl}|\le C(1+M_1)^{p+1}\le C(1+M_2)^{p+1}$ by \eqref{as1}. Put the weight $(1+n)^\sigma\le C(1+M_1)^\sigma$ on the factor with the index $M_1$ and $(1+M_2)^{p+1}$ on the one with $M_2$, and use Young's inequality $\ell^2*\ell^1*\ell^1\subset\ell^2$, with $\norm{(1+n)^{p+1}x_n}_{\ell^1}\le C\norm x_{p+2}$. For $\sigma=0$ the weight $(1+M_1)^{p+1}$ can be put on $M_1$ or on $M_2$, so that any one of the three factors can be the one taken in $\ell^2$ without a weight.
+
+(iii) In $T$ we have $(1+n)J^p\le C(1+l)^{p+1}$; put this weight on $x_l$. In general $|G_{njkl}|\le C[(1+j)(1+k)(1+l)]^{p+1}$.
+\end{proof}
+
+\begin{lemma}\label{Lwp}
+(a) For every smooth $a(0)$ there is a unique maximal smooth solution of \eqref{RS}. It satisfies $\frac d{dt}\norm a_\sigma\le C_\sigma\norm a_{\sigma_0}^2\norm a_\sigma$ for $\sigma\ge\sigma_0$ and can be continued as long as $\norm a_{\sigma_0}$ stays bounded.
+
+(b) Let $b$ be a smooth solution on $[0,T]$ and $\sigma\ge\sigma_0$. There is $C=C(b,\sigma)$ such that for every smooth solution $a$ on $[0,T']$, $T'\le T$, with $\norm{a-b}_{\sigma_0}\le1$ there, $\norm{(a-b)(t)}_\sigma\le e^{Ct}\norm{(a-b)(0)}_\sigma$. So if $\norm{(a-b)(0)}_{\sigma_0}$ is small enough, $a$ exists on $[0,T]$.
+
+(c) For smooth sequences $|\re\ip{a-b}{F(a)-F(b)}|\le C(\norm a_{\sigma_0}+\norm b_{\sigma_0})^2\norm{a-b}_0^2$.
+\end{lemma}
+\begin{proof}
+For smooth $a$, $\re\ip{D^{2\sigma}a}{iT_aa}=\half\ip a{i[D^{2\sigma},T_a]a}$, because $T_a$ is Hermitian. By Lemma~\ref{Lcom} with $K=D^{2\sigma}$, Lemma~\ref{LTb}(i) with $b'=0$, and Lemma~\ref{LTb}(ii), $|\re\ip{D^{2\sigma}a}{F(a)}|\le C_\sigma\norm a_{\sigma_0}^2\norm a_\sigma^2$. Let $\Pi_N$ be the projection to the modes $n\le N$. The finite system $\dot a=\Pi_NF(a)$, $a=\Pi_Na$, satisfies the same estimate, since $\Pi_N$ commutes with $D$. So its solutions with the data $\Pi_Na(0)$ exist on a time interval that depends only on $\norm{a(0)}_{\sigma_0}$ and are bounded there in every $h^\sigma$ uniformly in $N$. By compactness a subsequence converges in every $h^\sigma$ to a smooth solution. (c): $F(a)-F(b)=iT_a(a-b)+i(T_a-T_b)b+R(a)-R(b)$; the first term drops out, the others are bounded by Lemma~\ref{LTb}(ii) with $\sigma=0$ and (iii). It gives uniqueness, so (a) follows. (b): apply $\re\ip{D^{2\sigma}u}{\cdot}$, $u=a-b$, to the same decomposition. The commutator with $T_a$ gives $C\norm a_{\sigma_0}^2\norm u_\sigma^2$; $\norm{(T_a-T_b)b}_\sigma\le C\norm u_{\sigma_0}(\norm a_{\sigma_0}+\norm b_{\sigma_0})\norm b_{\sigma+1}$ by Lemma~\ref{Lcom}; and $\norm{R(a)-R(b)}_\sigma\le C(b)\norm u_\sigma$ by trilinearity, as long as $\norm u_{\sigma_0}\le1$.
+\end{proof}
+
+\section{Short wave packets}\label{sec:packet}
+Let $a$ be a smooth solution of \eqref{RS} on $[0,T]$. Besides $V(t,\theta)$ from \eqref{Vdef} let $g(t,\theta)=4\sum_{j,k}g_{jk}\bar a_ja_ke^{-2i(k-j)\theta}$. Both are real, smooth and $\pi$-periodic in $\theta$ by Lemma~\ref{Lasy}. Let $X_t$ be the flow of light rays, $\dd_tX_t(\theta)=V(t,X_t(\theta))$, $X_0(\theta)=\theta$, on the circle $\R/\pi\Z$.
+
+\begin{lemma}\label{Lpacket}
+Let $s>s_0$, let $\zeta$ be a smooth function on $\R/\pi\Z$ with $\frac1\pi\int_0^\pi|\zeta|^2d\theta=1$, and let $X_*=\sup_{\theta\in\supp\zeta}\dd_\theta X_T(\theta)$. For $M\in\N$ let $a^M$ be the solution of \eqref{RS} with
+\[ a^M_n(0)=a_n(0)+M^{-s}\,\frac1\pi\int_0^\pi\zeta(\theta)\,e^{-i\om_M\theta}e^{i\om_n\theta}\,d\theta\qquad(n\ge0). \]
+Then for $M\to\infty$: (i) $\norm{a^M(0)-a(0)}_s\to2^s$; (ii) $a^M$ exists and is smooth on $[0,T]$, and $\sup_{[0,T]}\norm{a^M-a}_{\sigma_0}\to0$; (iii) $\liminf\norm{a^M(T)-a(T)}_s\ge X_*^{-s}$.
+\end{lemma}
+\begin{proof}
+(i) holds because the integral is the Fourier coefficient of $\zeta$ with the number $M-n$ up to sign, it decays rapidly in $|n-M|$, and $\om_n^s/M^s\to2^s$ for $n-M$ bounded.
+
+\emph{Approximate packet.} Define $w(t,\theta)$ by
+\[ w(t,X_t(\theta))=(\dd_\theta X_t(\theta))^{-1/2}\,\zeta(\theta)\,\exp\Bigl(-i\om_M\theta+i\int_0^tg(t',X_{t'}(\theta))\,dt'\Bigr). \]
+Then $w_t+Vw_\theta+\half V_\theta w=igw$. On $\R/\pi\Z$ we expand $w=\sum_{n\in\Z}w_n(t)e^{-i\om_n\theta}$ with $\om_n=2n+6$, and similarly $V=\sum\hat V_me^{-2im\theta}$, $\hat V_m=\sum_{k-j=m}v_{jk}\bar a_ja_k$. With $i\dd_\theta e^{-i\om_n\theta}=\om_ne^{-i\om_n\theta}$ the equation becomes
+\begin{equation}\label{tr}
+\dot w_n=i\sum_{l\in\Z}\Bigl(\frac{\om_n+\om_l}2\,\hat V_{n-l}+\hat g_{n-l}\Bigr)w_l .
+\end{equation}
+The function $\frac1\pi\int|w|^2d\theta=\sum|w_n|^2$ is constant, equal to $1$. In terms of $\theta$ at the time $t$, $w=\mathfrak a_t(\theta)e^{-i\om_M\vartheta_t(\theta)}$, where $\vartheta_t$ is the inverse of $X_t$ and $\mathfrak a_t$ is smooth, uniformly in $t\in[0,T]$ and $M$. The phase in $w_n=\frac1\pi\int\mathfrak a_te^{i(\om_n\theta-\om_M\vartheta_t(\theta))}d\theta$ has the derivative $\om_n-\om_M\vartheta_t'$. On the support $\vartheta_t'$ lies in a fixed interval $[c_1,c_2]$, $c_1>0$. If $\om_n\le\half c_1\om_M$ or $\om_n\ge2c_2\om_M$, the derivative is at least $c(|\om_n|+\om_M)$ in modulus, and repeated integration by parts gives $|w_n(t)|\le C_R(|n|+M)^{-R}$ for every $R$. At $t=T$ we have $\vartheta_T'\ge1/X_*$ on the support, so
+\begin{equation}\label{loc}
+|w_n(T)|\le C_R(|n|+M)^{-R}\qquad\text{for }\om_n\le\frac{\om_M}{2X_*}.
+\end{equation}
+Let $\tilde w=(w_n)_{n\ge0}$. Then $\norm{\tilde w(t)}_\sigma\le C_\sigma M^\sigma$.
+
+\emph{It almost solves the linearised equation.} The linearisation of \eqref{RS} at $a$ is $DF(a)y=2i\sum G_{njkl}(2\bar a_ja_ky_l+\bar y_ja_ka_l)$. We claim that $\tilde w'=DF(a)\tilde w+r$ with $\norm{r(t)}_0\le CM^{-1}$. Up to errors $O(M^{-R})$ only components $w_l$ with $l$ between two positive multiples of $M$ count. For these $l$, $|a_ja_k|$ with $k-j=n-l$ is smaller than any power of $M$ unless $n$ is also comparable to $M$. For such $n$, \eqref{as2} replaces $4G_{njkl}$ by $\half(\om_n+\om_l)v_{jk}+4g_{jk}$ with an error $CJ^p/M$; the sum over $j,k$ converges since $a$ is smooth, and we obtain \eqref{tr} with an error matrix of norm $O(M^{-1})$. In the term with $\bar y_ja_ka_l$, $j$ is comparable to $M$ and $k+l\ge j$, so it is $O(M^{-R})$.
+
+\emph{Comparison.} $\norm{a^M(0)-a(0)}_{\sigma_0}\le CM^{\sigma_0-s}\to0$. By Lemma~\ref{Lwp}(b) $a^M$ exists on $[0,T]$, is smooth, and $\norm{a^M-a}_{\sigma_0}\le CM^{\sigma_0-s}$ there. This is (ii). Let $y=a^M-a-M^{-s}\tilde w$, so $y(0)=0$ and
+\[ \dot y=\bigl[F(a^M)-F(a+M^{-s}\tilde w)\bigr]+\bigl[F(a+M^{-s}\tilde w)-F(a)-M^{-s}DF(a)\tilde w\bigr]-M^{-s}r . \]
+The second bracket consists of terms with at least two factors $M^{-s}\tilde w$; by Lemma~\ref{LTb}(iii) its norm in $h^0$ is at most $CM^{2\sigma_0-2s}$. With Lemma~\ref{Lwp}(c) for the first bracket, $\frac d{dt}\norm y_0\le C\norm y_0+C(M^{2\sigma_0-2s}+M^{-1-s})$. Since $s>s_0=2\sigma_0$, $\norm{y(T)}_0=o(M^{-s})$. By \eqref{loc}, on the modes with $\om_n>\om_M/(2X_*)$ the sequence $a^M(T)-a(T)=M^{-s}\tilde w(T)+y(T)$ has an $\ell^2$ norm of at least $M^{-s}(1-o(1))$, so its norm in $h^s$ is at least $\bigl(\om_M/(2X_*)\bigr)^sM^{-s}(1-o(1))\ge X_*^{-s}(1-o(1))$.
+\end{proof}
+
+\section{A stationary wave, its ripple, and locked rays}\label{sec:wave}
+\subsection{Stationary waves}
+We look for solutions $a_n(t)=e^{i(\lambda+n\om)t}\sA_n$ with real $\lambda,\om$ and a real sequence $\sA$ that is zero unless $3$ divides $n$, normalised by $\sA_0=1$, with the parameter $r=\sA_3$. Inserting this into \eqref{RS} gives
+\begin{equation}\label{SW}
+2\sum_{n+j=k+l}G_{njkl}\sA_j\sA_k\sA_l=(\lambda+n\om)\sA_n .
+\end{equation}
+(From here on $\om$ without an index is this number.) The restriction to multiples of $3$ is consistent, because $n=k+l-j$.
+
+\emph{Rays.} Along this wave \eqref{Vdef} depends only on the angle $\varphi=2\theta-\om t$, $V=\sum_{jk}v_{jk}\sA_j\sA_k\cos((k-j)\varphi)$, and a ray obeys
+\begin{equation}\label{W}
+\dot\varphi=W(\varphi):=2V(\varphi)-\om .
+\end{equation}
+If $W$ has no zeros, all rays rotate with the frequency $\rho=2\pi\bigl(\int_0^{2\pi}\frac{d\varphi}{W}\bigr)^{-1}$.
+
+\emph{Linearisation.} Let $a_n=e^{i(\lambda+n\om)t}(\sA_n+b_n)$. To the first order in $b$
+\begin{equation}\label{lin}
+\dot b=\cL b:=i(\sH b+\sP\bar b),\qquad \sH=\sM-\Th,\quad\Th=\diag(\lambda+n\om),
+\end{equation}
+\[ \sM_{nl}=4\sum_{n+j=k+l}G_{njkl}\sA_j\sA_k,\qquad \sP_{nj}=2\sum_{k+l=n+j}G_{njkl}\sA_k\sA_l . \]
+By \eqref{Gsym} $\sM$ and $\sP$ are real and symmetric. $\sM_{nl}\ne0$ needs $n\equiv l$, and $\sP_{nj}\ne0$ needs $n+j\equiv0$ modulo $3$. So \eqref{lin} splits into
+
+\emph{class 0}: $b_n=f_n+ig_n$ with $3|n$; then $\dot f=-\sL_-g$, $\dot g=\sL_+f$ with $\sL_\pm=\sH\pm\sP$ on class 0;
+
+\emph{class (1,2)}: put $x_n=b_n$ for $n\equiv1$ and $x_n=\bar b_n$ for $n\equiv2$ modulo $3$; then
+\begin{equation}\label{JQ}
+\dot x=i\sJ\sQ x,\qquad\sQ=\sH+\sP\text{ on the modes with }3\nmid n,\qquad\sJ=\pm1\text{ for }n\equiv\pm1 .
+\end{equation}
+A real solution of $\sQ x=\chi\sJ x$ with real $\chi$ gives the oscillation $x(t)=e^{i\chi t}x$. We call such $\chi$ eigenvalues of class (1,2). The quadratic form
+\begin{equation}\label{Qf}
+\cQ(b)=\ip b{\sH b}+\re\ip b{\sP\bar b}=\ip f{\sL_+f}+\ip g{\sL_-g}+\ip x{\sQ x}
+\end{equation}
+is conserved by \eqref{lin}: on class 0, $\ip{\dot f}{\sL_+f}+\ip{\dot g}{\sL_-g}=0$, and on class (1,2), $\re\ip{i\sJ\sQ x}{\sQ x}=0$. From \eqref{SW} and the symmetries,
+\begin{equation}\label{ker}
+\sL_-\sA=0,\qquad\sL_-(n\sA)=0,\qquad\sL_+\sA=2\Th\sA,\qquad\sL_+\sA_r=(\lambda_r+n\om_r)\sA,
+\end{equation}
+where $(n\sA)_n=n\sA_n$ and the index $r$ is the derivative with respect to the parameter. Indeed $\sM\sA=2\Th\sA$ and $\sP\sA=\Th\sA$; $in\sA$ is the derivative of the symmetry $a_n\mapsto e^{in\gamma}a_n$; the last equation is the derivative of \eqref{SW}.
+
+\subsection{The certified facts}
+\begin{proposition}[computer-assisted]\label{Pcert}
+Let $r_0=0.0813071445495476\dots$ be the centre that the program \texttt{certificate.py} finds and prints, and $I=[r_0-10^{-7},r_0+10^{-7}]$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(S1)] For $r\in I$ there is a solution $(\sA,\lambda,\om)$ of \eqref{SW} with $\sA_0=1$, $\sA_3=r$. It is continuously differentiable in $r$, in the norm $|\lambda|+|\om|+\sum_{m}(1+m)^8(0.8)^{-m}|\sA_{3m}|$. In particular $\sA$ and $\sA_r$ decay exponentially.
+\item[(S2)] $W<0$ on the circle.
+\item[(S3)] On class 0: (a) $\sL_-$ is negative definite on the modes $n\ge6$; (b) $\ip y{\sL_+y}<0$ for all real $y\ne0$ in the form domain with $\ip\sA y=\ip{n\sA}y=0$; (c) $\sL_+$ has no kernel.
+\item[(S4)] $\sQ$ has exactly two positive eigenvalues and no kernel. There are two eigenvalues $\chi_1\ne\chi_2$ of class (1,2) with real eigenvectors $x^1,x^2$ such that $\ip{x^i}{\sQ x^i}>0$.
+\item[(S5)] There is $r_*\in I$ such that for the wave with $r=r_*$ the frequency $\rho(r_*)$ is an eigenvalue of class (1,2), with a real eigenvector $x^*$, $x^*_4=1$.
+\item[(S6)] For $r=r_*$ the number $-2\rho(r_*)$ is not an eigenvalue of class (1,2).
+\item[(S7)] For $r=r_*$ let $u_k=x^*_k$ for $k\equiv1$, $w_j=x^*_j$ for $j\equiv2$ modulo $3$, and
+\begin{equation}\label{S}
+S(\varphi)=\sum_{j\equiv0,\,k\equiv1}v_{jk}\sA_ju_k\,e^{-i(k-j)\varphi}+\sum_{j\equiv2,\,k\equiv0}v_{jk}w_j\sA_k\,e^{-i(k-j)\varphi},\qquad H(\varphi)=\int_0^\varphi\frac{\rho}{W}\,d\varphi'.
+\end{equation}
+The number $c=\frac1\pi\int_0^{2\pi}\bigl(\frac\rho W\bigr)^2S\,e^{iH}\,d\varphi$ is not zero.
+\end{itemize}
+\end{proposition}
+The proof is in Section~\ref{sec:cert}. Approximate values are $\lambda=20.0381$, $\om=14.1554$, $\sA_6=0.004033$, $\rho=-4.4798$, $-4.512<W<-4.453$, $c=2.092$; the eigenvalues of class (1,2) closest to zero are $-4.4798$, $-6.6187$, $9.5293$, $18.2305$, and $-2\rho=8.9596$. From now on $r=r_*$ and $\chi=\rho(r_*)$. The number $c$ is real, because $W$ is even, $H$ is odd and $S(-\varphi)=\overline{S(\varphi)}$.
+
+\subsection{The linear flow}
+\begin{lemma}\label{Lstruct}
+(i) $\sH\in\cS^1$, and $|\sP_{nj}|\le C_R(1+n+j)^{-R}$ for every $R$. (ii) With constants $c_0,C>0$, $\ip x{\sH x}\le-c_0\norm x_{1/2}^2+C\norm x_0^2$. (iii) $\norm x_{\sigma+1}\le C_\sigma(\norm{\cL x}_\sigma+\norm x_\sigma)$ for $\sigma\ge0$; the same holds with $\sQ-\nu\sJ$ or $\sL_\pm$ in place of $\cL$.
+\end{lemma}
+\begin{proof}
+Since $\sA$ decays exponentially, Lemma~\ref{Lasy} gives (i), and $\sH_{nl}=\half(n+l)\hat W_{n-l}$ up to a matrix in $\cO^0$, where $W=\sum\hat W_me^{-im\varphi}$. As $\half(n+l)+1=\sqrt{(1+n)(1+l)}+\half(\sqrt{1+n}-\sqrt{1+l})^2$ and the last term is at most $\half(n-l)^2$, up to $\cO^0$ the matrix $\sH$ is $N^{1/2}\hat WN^{1/2}$ with $N=\diag(1+n)$ and the Toeplitz matrix $\hat W=(\hat W_{n-l})$. For $x\in\ell^2$, $\ip x{\hat Wx}=\frac1{2\pi}\int W|\sum x_ne^{-in\varphi}|^2d\varphi\le\max W\,\norm x_0^2$. This is (ii). In the same way $\sH=\hat WN$ up to $\cO^0$. $-\hat W\ge\min|W|>0$, and $[N^\sigma,\hat W]\in\cO^{\sigma-1}$, so $\norm y_\sigma\le C(\norm{\hat Wy}_\sigma+\norm y_{\sigma-1})$ for $\sigma\ge0$. Take $y=Nx$. The remaining terms are of order $0$ or smoothing.
+\end{proof}
+So $\sQ$, $\sL_\pm$ are self-adjoint with form domain $h^{1/2}$ and compact resolvent, bounded above, and all eigenvectors above are smooth.
+
+Consider the real symplectic form $\im\ip xy$. $\cL$ is skew with respect to it. The space $Z=\spann_\R\{i\sA,in\sA,\sA,\sA_r\}$ is invariant under $\cL$ by \eqref{ker}. So is its symplectic complement
+\[ Z'=\{b:\ \ip\sA f=\ip{n\sA}f=0,\ \ip\sA g=\ip{\sA_r}g=0\}, \]
+with $f+ig$ the part of $b$ in class 0.
+
+\begin{lemma}\label{Lnorm}
+The space of smooth sequences is $Z\oplus Z'$. There are quadratic forms $q_m$ on $Z'$, $m=0,1,2,\dots$, conserved by $\dot b=\cL b$, with $C_m^{-1}\norm b_{m+1/2}^2\le q_m(b)\le C_m\norm b_{m+1/2}^2$. They have the form
+\begin{equation}\label{qm}
+q_m(b)=-\sum_{j=0}^m\ip b{\sH^{2j+1}b}+\varsigma_m(b),
+\end{equation}
+where $\varsigma_m$ is a real quadratic form in $b,\bar b$ with a kernel that decays faster than any power of the sum of its indices.
+\end{lemma}
+\begin{proof}
+\emph{Splitting.} We have to show that the matrix of the numbers $\ip\sA\sA,\ip\sA{\sA_r},\ip{n\sA}\sA,\ip{n\sA}{\sA_r}$ is invertible. If not, some $y=\alpha\sA+\beta\sA_r\ne0$ satisfies $\ip\sA y=\ip{n\sA}y=0$. By \eqref{ker} $\sL_+y$ is a combination of $\sA$ and $n\sA$, so $\ip y{\sL_+y}=0$. This contradicts (S3b). ($\sA$ and $\sA_r$ are independent, since $(\sA_r)_0=0$, $(\sA_r)_3=1$.)
+
+\emph{Signs.} On $Z'$ the form $\ip f{\sL_+f}$ is negative for $f\ne0$ by (S3b). By (S3a) and \eqref{ker}, $\sL_-$ has the two-dimensional kernel spanned by $\sA,n\sA$ and is negative on a subspace of codimension two; so $\sL_-\le0$ with this kernel. If $\ip g{\sL_-g}=0$ and $\ip\sA g=\ip{\sA_r}g=0$, then $g$ is a combination of $\sA$ and $n\sA$, and the invertibility above gives $g=0$. On class (1,2), $\ip{x^1}{\sQ x^2}=\chi_2\ip{x^1}{\sJ x^2}=\chi_1\ip{x^1}{\sJ x^2}$, so it is zero. Let $E'$ be the $\sQ$-orthogonal complement of $x^1,x^2$. It is invariant under $i\sJ\sQ$, and $\sQ<0$ on it: a vector $x\ne0$ in $E'$ with $\ip x{\sQ x}\ge0$ would give, with $x^1,x^2$, a three-dimensional space on which $\sQ\ge0$, against (S4).
+
+\emph{Coercivity.} Each of these negative forms satisfies $\cQ(b)\le-c\norm b_{1/2}^2$. Otherwise there are $b_k$ with $\norm{b_k}_{1/2}=1$ and $\liminf\cQ(b_k)\ge0$. A subsequence converges weakly in $h^{1/2}$ and strongly in $h^0$ to some $b$. By Lemma~\ref{Lstruct}(ii) $\cQ$ is upper semicontinuous under this convergence, so $\cQ(b)\ge0$, hence $b=0$; but then Lemma~\ref{Lstruct}(ii) gives $\limsup\cQ(b_k)\le-c_0$.
+
+\emph{The norms.} Write the part of $b$ in class (1,2) as $\alpha_1x^1+\alpha_2x^2+x'$, $x'\in E'$, $\alpha_i=\ip{x^i}{\sQ x}/\ip{x^i}{\sQ x^i}$. The form $q(b)=-\cQ(b)+2\sum_i|\alpha_i|^2\ip{x^i}{\sQ x^i}$ is conserved, positive, and equivalent to $\norm b_{1/2}^2$ on $Z'$. Put $q_m(b)=\sum_{j\le m}q(\cL^jb)$. Since $\cL$ commutes with the flow and maps $Z'$ to itself, $q_m$ is conserved; by Lemma~\ref{Lstruct}(iii) it is equivalent to $\norm b_{m+1/2}^2$. Up to terms with rapidly decaying kernels, which contain $\sP$ or some $x^i$, $\cL^jb$ is $i^j\sH^jb$ and $\cQ(\cL^jb)=\ip b{\sH^{2j+1}b}$.
+\end{proof}
+
+\subsection{The wave with a ripple, for long times}
+Let $x^*=(u,w)$ be the eigenvector of (S5) and
+\begin{equation}\label{ripple}
+b_n(t)=u_ne^{i\chi t}\ (n\equiv1),\qquad b_n(t)=w_ne^{-i\chi t}\ (n\equiv2),\qquad b_n=0\ (n\equiv0).
+\end{equation}
+This is a solution of $\dot b=\cL b$ and smooth.
+
+\begin{lemma}\label{Llong}
+For every $L>0$ and $\sigma$ there are $\epsilon_0>0$ and $C$ such that for $0<\epsilon<\epsilon_0$ there is a smooth solution $a^\epsilon$ of \eqref{RS} on $[0,L/\epsilon]$ of the form
+\[ a^\epsilon_n(t)=e^{i(\lambda+n\om)t+i\gamma_1(t)+in\gamma_2(t)}\bigl(\sA_n+\epsilon b_n(t)+\epsilon^2b^{(2)}_n(t)+y_n(t)\bigr) \]
+with $\gamma_1(0)=\gamma_2(0)=0$, $y(0)=0$, $\norm{b^{(2)}}_\sigma\le C$, $\norm y_\sigma\le C\epsilon^2$ and $|\dot\gamma_1|+|\dot\gamma_2|\le C\epsilon^3$ on $[0,L/\epsilon]$.
+\end{lemma}
+\begin{proof}
+Let $\cN(c)=F(c)-i\Th c$; then $\cN(\sA)=0$ and $\cN(\sA+v)=\cL v+\cN_2(v)+F(v)$ with the quadratic part $\cN_2(v)_n=2i\sum G_{njkl}(2\bar v_jv_k\sA_l+\sA_jv_kv_l)$. The amplitudes $c=\sA+\epsilon b+\epsilon^2b^{(2)}+y$ have to satisfy $\dot c=\cN(c)-i(\dot\gamma_1+n\dot\gamma_2)c$.
+
+\emph{Second order.} We solve $\dot b^{(2)}=\cL b^{(2)}+\cN_2(b)$. Looking at the indices modulo $3$ and the phases in $\cN_2(b)$ one finds: its part in class 0 is $i$ times a constant real sequence $m^0$; for $n\equiv1$ it is $i$ times a real sequence times $e^{-2i\chi t}$, and for $n\equiv2$ times $e^{2i\chi t}$. In class 0 take the constant real sequence $b^{(2)}=-\sL_+^{-1}m^0$, which exists by (S3c). In class (1,2) the variable $x$ of \eqref{JQ} satisfies $\dot x=i\sJ\sQ x+i\sJ m\,e^{-2i\chi t}$ with a real sequence $m$, solved by $x=e^{-2i\chi t}\tilde x$ with $(\sQ+2\chi\sJ)\tilde x=-m$; this is solvable by (S6). By Lemma~\ref{Lstruct}(iii) $b^{(2)}$ is smooth. It is bounded in $t$ in every norm.
+
+\emph{Equation for $y$.} With $v=\epsilon b+\epsilon^2b^{(2)}$,
+\begin{equation}\label{yeq}
+\dot y=\cL y+\cG-i(\dot\gamma_1+n\dot\gamma_2)(\sA+v+y),\qquad \cG=\cN_2(v+y)-\epsilon^2\cN_2(b)+F(v+y).
+\end{equation}
+Let $v+y$ be small in $h^{\sigma_0}$. By Lemma~\ref{LTb}, with $a=\sA+v+y$,
+\begin{equation}\label{Gdec}
+\cG=\cG_0+i(T_a-T_\sA)y+\cB(y),\qquad\norm{\cG_0}_\sigma\le C\epsilon^3,\qquad\norm{\cB(y)}_\sigma\le C(\epsilon+\norm y_\sigma)\norm y_\sigma\quad(\sigma\ge\sigma_0).
+\end{equation}
+Here $\cG_0=\cN_2(v)-\epsilon^2\cN_2(b)+F(v)$ is the part without $y$, and the rest is $F(a)-F(a-y)-DF(\sA)y$; one inserts $F(a)=iT_aa+R(a)$. Every term of $\cB(y)$ contains at least one $y$ and at least another factor $y$ or $v$, and where $T$ acts, it acts on the smooth sequence $\sA+v$.
+
+\emph{Choice of $\gamma_1,\gamma_2$.} We require that $y$ has no component along $i\sA,in\sA$ in $Z\oplus Z'$, that is
+\begin{equation}\label{gauge}
+y=\alpha\sA+\beta\sA_r+y',\quad y'\in Z',\quad\alpha,\beta\in\R;\qquad\text{equivalently }\ip\sA{\im y_{(0)}}=\ip{\sA_r}{\im y_{(0)}}=0,
+\end{equation}
+where $y_{(0)}$ is the part in class 0. Differentiating the two conditions and using \eqref{yeq} gives linear equations for $(\dot\gamma_1,\dot\gamma_2)$ with a matrix that differs by $O(\epsilon^2+\norm y_1)$ from the invertible matrix of Lemma~\ref{Lnorm}, and with the right sides $\ip\sA{\sL_+\re y_{(0)}+\im\cG_{(0)}}$ and $\ip{\sA_r}{\sL_+\re y_{(0)}+\im\cG_{(0)}}$. By \eqref{ker} and \eqref{gauge}, $\ip\sA{\sL_+\re y_{(0)}}$ and $\ip{\sA_r}{\sL_+\re y_{(0)}}$ depend only on $\ip\sA{\re y_{(0)}}$ and $\ip{n\sA}{\re y_{(0)}}$, which are linear in $\alpha,\beta$. So as long as $y$ is small these equations define $\gamma_1,\gamma_2$ and
+\begin{equation}\label{gd}
+|\dot\gamma_1|+|\dot\gamma_2|\le C(|\alpha|+|\beta|+\epsilon^3+\epsilon\norm y_{\sigma_0}+\norm y_{\sigma_0}^2).
+\end{equation}
+
+\emph{The components $\alpha,\beta$.} $N$ and $N_1$ from \eqref{NE} are conserved and do not depend on $\gamma_1,\gamma_2$. We have
+\[ N(c)=N(\sA)+2\epsilon^2\ip\sA{\re b^{(2)}_{(0)}}+2\ip\sA{\re y_{(0)}}+\epsilon^2\norm b_0^2+O(\epsilon^3+\epsilon\norm y_0+\norm y_0^2), \]
+because $b$ has no part in class 0. The terms of order $\epsilon^2$ do not depend on $t$: $b^{(2)}_{(0)}$ is constant and $\norm b_0^2=\sum|u_n|^2+\sum|w_n|^2$. As $y(0)=0$, $|\ip\sA{\re y_{(0)}}|\le C(\epsilon^3+\epsilon\norm y_0+\norm y_0^2)$. The same argument for $N_1$ gives, with Lemma~\ref{Lnorm},
+\begin{equation}\label{al}
+|\alpha|+|\beta|\le C(\epsilon^3+\epsilon\norm y_1+\norm y_1^2).
+\end{equation}
+
+\emph{The component $y'$.} Let $\Pi'$ be the projection to $Z'$ along $Z$; $1-\Pi'$ has finite rank and a rapidly decaying kernel. $\Pi'$ commutes with $\cL$, and $\Pi'i\sA=\Pi'in\sA=0$, so
+\[ \dot y'=\cL y'+\Pi'\bigl[\cG-i(\dot\gamma_1+n\dot\gamma_2)(v+y)\bigr]. \]
+Take $m$ with $m+\half\ge\max(\sigma,\sigma_0)$ and write $\norm\cdot$ for $\norm\cdot_{m+1/2}$. We estimate $\frac d{dt}q_m(y')$, to which the term $\cL y'$ does not contribute. The terms $\cG_0$, $\cB(y)$ and $(\dot\gamma_1+n\dot\gamma_2)v$ are smooth or bounded in $h^{m+1/2}$ and give at most $C\norm{y'}\bigl(\epsilon^3+(\epsilon+\norm y)\norm y+\epsilon(|\dot\gamma_1|+|\dot\gamma_2|)\bigr)$. The remaining ones, $iSy$ with $S=T_a-T_\sA$ and $i(\dot\gamma_1+n\dot\gamma_2)y$, lose one derivative. In them we replace $y$ by $y'$, the difference being smooth and of size $|\alpha|+|\beta|$, and drop $\Pi'$ with an error of the same type as before. By \eqref{qm} what is left is
+\[ -\sum_{j\le m}\ip{y'}{i[\sH^{2j+1},S]y'}+O\bigl((\epsilon+\norm y)\norm{y'}^2\bigr) \]
+and the same with $-(\dot\gamma_1+n\dot\gamma_2)$ in place of $S$. $\sH^{2j+1}\in\cS^{2j+1}$ by Lemma~\ref{Lstruct}(i). By Lemma~\ref{LTb}(i) $S\in\cR(\varrho)$ with $\sum\bb m\varrho_m\le C\norm{v+y}_{\sigma_0}$. So Lemma~\ref{Lcom} bounds this by $C(\epsilon+\norm y)\norm{y'}^2$. Altogether, with \eqref{gd}, \eqref{al},
+\[ \Bigl|\frac d{dt}q_m(y')\Bigr|\le C_1(\epsilon+\norm y)\,q_m(y')+C_1\epsilon^3q_m(y')^{1/2},\qquad\norm y\le C_1\bigl(q_m(y')^{1/2}+\epsilon^3\bigr), \]
+as long as $\norm y\le\epsilon$; $C_1$ does not depend on $L$. Hence $q_m(y')^{1/2}\le C_1\epsilon^3t\,e^{2C_1\epsilon t}\le C_1Le^{2C_1L}\epsilon^2$ for $t\le L/\epsilon$. For small $\epsilon$ this is much smaller than $\epsilon$, so the assumption $\norm y\le\epsilon$ is never violated, and the solution exists on $[0,L/\epsilon]$ by Lemma~\ref{Lwp}(a). \eqref{al} and \eqref{gd} give the bound for $\dot\gamma_1,\dot\gamma_2$.
+\end{proof}
+
+\subsection{Locked rays}
+\begin{lemma}\label{Llock}
+There is a constant $C_W$ and for every $L>0$ an $\epsilon_1(L)>0$ with the following property. For $0<\epsilon<\epsilon_1(L)$ let $T=L/\epsilon$ and let $X_t$ be the flow of rays on the solution $a^\epsilon$ of Lemma~\ref{Llong}. There is an open interval $I_L\subset\R/\pi\Z$ on which $\dd_\theta X_T\le C_We^{-2|c|L}$.
+\end{lemma}
+\begin{proof}
+Put $\varphi=2\theta-\om t-\gamma_2(t)$ along a ray $\dot\theta=V$. In \eqref{Vdef} $\bar a_ja_k=e^{i(k-j)(\om t+\gamma_2)}\bar c_jc_k$, so $\dot\varphi=2\sum v_{jk}\bar c_jc_ke^{-i(k-j)\varphi}-\om-\dot\gamma_2$. With $c=\sA+\epsilon b+O_L(\epsilon^2)$ from Lemma~\ref{Llong} (with $\sigma$ so large that the sum converges with three derivatives in $\varphi$) and \eqref{ripple}, \eqref{S},
+\[ \dot\varphi=W(\varphi)+2\epsilon\bigl(S(\varphi)e^{i\chi t}+\overline{S(\varphi)}e^{-i\chi t}\bigr)+O_L(\epsilon^2)\quad\text{in }C^2 . \]
+Since $\rho/W>0$ and $\int_0^{2\pi}\rho/W=2\pi$, $H$ is a diffeomorphism of the circle. Let $\eta=H(\varphi)-\chi t$. As $\chi=\rho$,
+\[ \dot\eta=\epsilon\,k(\eta,t)+O_L(\epsilon^2)\ \text{ in }C^2,\qquad k(\eta,t)=2\,\frac{\rho}{W}\bigl(Se^{i\chi t}+\bar Se^{-i\chi t}\bigr)\Big|_{\varphi=H^{-1}(\eta+\chi t)} . \]
+$k$ is periodic in $t$ with the period $2\pi/|\chi|$. With $\psi=\eta+\chi t$ as variable of integration its mean over a period is
+\[ \bar k(\eta)=e^{-i\eta}\frac1{2\pi}\int_0^{2\pi}2\frac\rho WS\,e^{i\psi}d\psi+\text{c.c.}=2c\cos\eta,\qquad d\psi=\frac\rho Wd\varphi . \]
+The substitution $\eta=y+\epsilon\int_0^t(k-\bar k)(y,t')dt'$ gives $\dot y=2c\epsilon\cos y+O_L(\epsilon^2)$ in $C^1$. So on $[0,L/\epsilon]$ the map $\eta(0)\mapsto\eta(T)$ and its derivative differ by $O_L(\epsilon)$ from the time-$L$ map of $Y'=2c\cos Y$. At the zero $y_*$ of the cosine with $c\sin y_*=|c|$ this map has the derivative $e^{-2|c|L}$. Hence for small $\epsilon$ there is an interval on which $\dd\eta(T)/\dd\eta(0)\le3e^{-2|c|L}$. Going back to $\varphi$ costs at most the factor $\max|W|/\min|W|$, and $\dd\theta(T)/\dd\theta(0)=\dd\varphi(T)/\dd\varphi(0)$.
+\end{proof}
+
+\section{Proof of Theorem \ref{T1}}\label{sec:pfT1}
+Let $s>s_0$, $\delta\in(0,1)$ and
+\[ C_0=2\norm\sA_s+2^{s+1},\qquad C_*=2\norm\sA_{\sigma_0}+1 . \]
+The constants are chosen in this order. First $L$ so large that $\half(C_We^{-2|c|L})^{-s}-2\norm\sA_s\ge C_0\delta^{-2}$. Then $\epsilon<\epsilon_1(L)$ so small that the solution $a^\epsilon$ of Lemma~\ref{Llong}, with $\max(s,\sigma_0)$ for $\sigma$, satisfies $\norm{a^\epsilon}_s\le2\norm\sA_s$ and $\norm{a^\epsilon}_{\sigma_0}\le2\norm\sA_{\sigma_0}$ on $[0,T_1]$, $T_1=L/\epsilon$. Then the interval $I_L$ of Lemma~\ref{Llock} and a smooth $\zeta$ supported in $I_L$, normalised as in Lemma~\ref{Lpacket}. At last $M$ so large that the solution $a^M$ of Lemma~\ref{Lpacket}, applied to $a^\epsilon$ on $[0,T_1]$, satisfies
+\[ \norm{a^M(0)}_s\le2\norm\sA_s+2^{s+1}=C_0,\quad \sup_{[0,T_1]}\norm{a^M}_{\sigma_0}\le C_*,\quad \norm{a^M(T_1)}_s\ge\half X_*^{-s}-2\norm\sA_s\ge C_0\delta^{-2}. \]
+Let $\ka=\delta/C_0$ and $a(t)=\ka\,a^M(\ka^2t)$, $T=T_1/\ka^2$. Then $\norm{a(0)}_s\le\delta$, $\norm{a(T)}_s\ge\delta^{-1}$ and $\norm{a(t)}_{\sigma_0}\le(C_*/C_0)\,\delta$. \qed
+
+\begin{remark}
+At the time $0$ the norm in $h^s$ is of order $1$ for the wave and for the packet, before the scaling; at the end the norm of the wave is still of order $1$, because $\epsilon$ was chosen small depending on $L$, and the packet carries the norm. The packet has $\ell^2$ norm $M^{-s}$; its norm in $h^\sigma$ tends to zero for every $\sigma<s$ as $M\to\infty$. The factor $K$ does not come from $M$ but from the compression $X_*$. The number $s_0=2p+6$ depends on the exponent $p$ of Lemma~\ref{Lasy}, which we did not compute; it is not meant to be optimal.
+\end{remark}
+
+\section{The certificate}\label{sec:cert}
+This section proves Proposition~\ref{Pcert}. The program \texttt{certificate.py} evaluates the inequalities below. Section~\ref{sec:c1} gives bounds for coefficients that are too many or too large to be computed, Sections~\ref{sec:c2} to \ref{sec:c4} the infinite dimensional arguments, Section~\ref{sec:c5} the numbers and the treatment of rounding.
+
+\subsection{Bounds for the coefficients}\label{sec:c1}
+Let $d_n=\frac{x_n}2(1+x_n)+\frac5{(2n+5)(2n+7)}$ with $x_n=\frac{25}{(2n+5)^2}$. By \eqref{rec} and $0\le1-\sqrt{1-x}\le\frac x2+\frac{x^2}2$ the rows $n'\ge n$ of $\sY-\sY_0$, as an operator, have norm at most $d_n$ (row and column sums), and $d_n$ decreases. For a polynomial $q=\sum_mq_mT_m(1-2z)$ and $\underline n=\min(n,l)$, \eqref{tele} and $\sum_{i<m}c_i(m-i)=m^2$ give
+\begin{equation}\label{b1}
+|\ip{e_n}{qe_l}|\le\sum_m|q_m|\,\min\bigl(1,\ \epsilon_{m,|n-l|}+m^2d_{\underline n-m}\bigr),\qquad \epsilon_{0,0}=1,\ \epsilon_{m,m}=\half\ (m\ge1),\ \epsilon=0\text{ otherwise}
+\end{equation}
+(the minimum is replaced by $1$ if $\underline n\le m$). For a polynomial $\psi\ge0$ let
+\[ \bb\psi_{\underline n}=\sum_m|\psi_m|\min(1,\epsilon_{m,0}+m^2d_{\underline n-m})+\frac{\sup|\Dm\psi|}{2\om_{\underline n}^2}. \]
+By \eqref{b1} and \eqref{id1} with $n=l$, $\bb\psi_{\underline n}$ is a bound for $\int\mu\psi e_m^2$ and for $\om_m^{-2}\int\mu\psi e_m'^2$ for all $m\ge\underline n$.
+
+\begin{lemma}\label{Lb}
+Let $n+j=k+l$, $n\ne k$, $\underline n=\min(n,l)$. (a) With $Q=Q_{\ju k}$, $W=W_{\ju k}$, $R=R_{\ju k}$, $t_j=\sup|e_j/s^2|$,
+\begin{multline}\label{b2}
+4\sqrt{\om_n\om_j\om_k\om_l}\;|G_{njkl}|\le\tfrac14(\om_n+\om_l)^2|\ip{e_n}{Qe_l}|+8\sup\Bigl|\frac{hW}{s^2}\Bigr|+\tfrac14\sup|\Dm Q|+1600\sup\Bigl|\frac R{s^2}\Bigr|\\
++\om_n\om_l\,\mathfrak S_{jk}\Bigl(\frac1{|n-k|}+\frac2{\om_n+\om_j}\Bigr)+168\sup\Bigl|\frac{e_je_k}{s^2}\Bigr|+160\,t_jt_k,
+\end{multline}
+where $\mathfrak S_{jk}=\min\bigl(\mathfrak a_j\mathfrak b_k,\mathfrak b_j\mathfrak a_k\bigr)$, $\mathfrak a_j=\bb{(sc\,e_j')^2}^{1/2}+\bb{(sc\,\om_je_j)^2}^{1/2}$, $\mathfrak b_j=\bb{e_j'^2}^{1/2}+\bb{\om_j^2e_j^2}^{1/2}$, all at $\underline n$.
+
+(b) Universal bound, also valid if $n=j=k=l$:
+\begin{equation}\label{b3}
+|G_{njkl}|\le1.5\cdot10^{-9}\,(\om_n\om_l)^{1/2}(\om_j\om_k)^{7.5} .
+\end{equation}
+(c) For $j\le k$: $|v_{jk}|\le\ka_j\,\om_j^{-1/2}\bigl[4(0.0321\,\om_j^2+0.0946\,\om_j)\,\om_k^{1/2}+2.48\bigr]$.
+\end{lemma}
+\begin{proof}
+(a) The left side is half the numerator of \eqref{Gdef}. The first four terms are \eqref{direct} and the second integral of the splitting $(\ju k|l)$. The quartic integral is bounded with $\norm{e_n}=1$. In the other two splittings the second integral is at most $3200\cdot\frac1{20}t_jt_k$ each, by \eqref{gap}. The first integral of these splittings is a sum of two integrals $2\int\mu h\,\Ka\,W$ each; by \eqref{flux} each of the four is at most $\frac2{|\nu|}\int\mu\,sc\,|\Ka_1||\om e'e+\om ee'|$ with $|\nu|=2|n-k|$ twice and $\om_n+\om_j$ twice. For instance $|\Ka_{k\bar n}|\le\om_n\bigl(\frac{|e_n'|}{\om_n}|e_k'|+|e_n|\,\om_k|e_k|\bigr)$ and the flux of the pair $(\ju l)$ is at most $\om_l\bigl(|e_l||e_j'|+\frac{|e_l'|}{\om_l}\om_j|e_j|\bigr)$. Expand and use the Cauchy--Schwarz inequality, with the factor $sc$ given to $j$ or to $k$. This gives $\om_n\om_l\mathfrak S_{jk}$ for each integral.
+
+(b) Let $x=\om_j\om_k\ge36$, $\Omega^2=\om_n\om_l\ge36$. By \eqref{en}, $\ka_j^2\le\om_j(\om_j/2)^6/18$, so $\ka_j\le\om_j^{3.5}/33.9$. By \eqref{Pn} $|e_j|\le\ka_js^2c^4$ and
+\[ |e_j'|=2sc\,\ka_j\bigl|(1-z)(1-3z)P_j+z(1-z)^2P_j'\bigr|\le\ka_jsc^3\Bigl(2|1-3z|+\frac{z(1-z)(\om_j^2-36)}8\Bigr)\le\frac{\om_j^2}9\,\ka_j\,sc^3 . \]
+Let $U=\ka_j\ka_k\om_j^2\om_k^2$. Then $|\Ka_{\ju k}|\le U\bigl(\frac{z(1-z)^3}{81}+\frac{z^2(1-z)^4}{36}\bigr)$ and $8|e_je_k|/s^2\le\frac U{162}z(1-z)^4$. Integration gives $\sup|D|\le0.0009\,U$, $\sup h|W|\le0.0004\,U$, $\sup|Q|\le0.0017\,U$. By $\norm{e_n'}\le\om_n$ and $8\int\mu e_n^2/s^2\le\om_n^2$ the first integral of the splitting $(\ju k|l)$ is at most $2\Omega^2\sup|Q|+\Omega^2\sup|D|\le0.0043\,U\Omega^2$. In the other two splittings we use the bound of (a), with sup norms in place of $\bb\cdot$: $\sup sc\,|e_j'|+\sup sc\,\om_j|e_j|\le0.0283\,\om_j^2\ka_j$, $\sup|e_k'|+\sup\om_k|e_k|\le0.0608\,\om_k^2\ka_k$, so $\mathfrak S_{jk}\le0.00173\,U$, and $\frac1{|n-k|}+\frac2{\om_n+\om_j}\le\frac76$. As $U\le x^{5.5}/1149$ and $x^{5}\le x^{7.5}/7776$, these terms contribute to $|G|$ at most
+\[ \frac{(0.00215+0.00202)\,U\Omega^2}{4\Omega\sqrt x}\le1.2\cdot10^{-10}\,\Omega\,x^{7.5} . \]
+Next, $\norm{e_je_k/s^2}^2\le\half\ka_j^2\ka_k^2\int_0^1z^3(1-z)^6dz$, so $\norm{e_je_k/s^2}\le0.0245\,\ka_j\ka_k$; with \eqref{gap}, $|e_m/s^2|\le\ka_m$ and the Cauchy--Schwarz inequality over $m\le j+k+2$,
+\[ 1600\sup\Bigl|\frac R{s^2}\Bigr|\le1600\cdot\frac{0.0245}{20}\,\ka_j\ka_k\,(j+k+3)^{1/2}\ka_{j+k+2} . \]
+Since $\om_j+\om_k\le\frac13\om_j\om_k$, we have $\om_{j+k+2}=\om_j+\om_k-2\le\frac x3$, $j+k+3\le\frac x6$, so the right side is at most $1.96\cdot\frac{x^{3.5}}{1149}\bigl(\frac x6\bigr)^{1/2}\frac1{33.9}\bigl(\frac x3\bigr)^{3.5}\le4.4\cdot10^{-7}x^{7.5}$. Divided by $4\Omega\sqrt x$ this is at most $5.1\cdot10^{-10}\,\Omega\,x^{7.5}$. Finally $160t_jt_k+168\sup|e_je_k/s^2|\le174\,\ka_j\ka_k\le0.152\,x^{3.5}$ contributes at most $1.1\cdot10^{-10}\,\Omega\,x^{7.5}$. The sum is less than $0.8\cdot10^{-9}\,\Omega\,x^{7.5}$. If $n=j=k=l$, two splittings are of the kind $(\ju k|l)$, with frequency difference zero, and one is of the other kind; doubling the estimates of the first integral and of $R$ gives a sum below $1.4\cdot10^{-9}\,\Omega\,x^{7.5}$.
+
+(c) $|[Q]_m|\le\frac2\pi\int|Q|\,dx$. Since $h$ decreases, $\int_x^{\pi/2}h\le(\frac\pi2-x)h$. Exchanging the order of integration and with $\mu h=sc$,
+\[ \frac2\pi\int|Q|\,dx\le\frac2\pi\int\Bigl[2\bigl(\tfrac\pi2-x\bigr)sc\Bigl(|\Ka_{\ju k}|+\frac{8|e_je_k|}{s^2}\Bigr)+2x\,sc\,|\Ka_{\ju k}|\Bigr]dx\le2\int\mu h|\Ka_{\ju k}|\,dx+16\int\mu h\,\frac{|e_je_k|}{s^2}\,dx . \]
+By the bounds in (b), $\norm{he_j'}\le\frac{\om_j^2}9\ka_j\bigl(\int sc^{11}\bigr)^{1/2}\le0.0321\,\om_j^2\ka_j$, $\norm{he_j}\le\ka_j\bigl(\int s^3c^{13}\bigr)^{1/2}\le0.0946\,\ka_j$, $\norm{he_j/s}\le\ka_j\bigl(\int sc^{13}\bigr)^{1/2}\le0.2673\,\ka_j$. Further $\norm{e_k'}\le\om_k$ and $\norm{e_k/s}^2=\om_k/3$. The last identity is the derivative with respect to $\ell$ at $\ell=2$ of the eigenvalue $(2k+\ell+4)^2$ of $-\Dm+\ell(\ell+2)/s^2$. This gives (c) with $2$ in place of $4$.
+\end{proof}
+Sup norms of polynomials of degree $d$ on $[0,1]$ are bounded by their values at $N>d$ Chebyshev points divided by $\cos(\pi d/2N)$ \cite{EZ}.
+
+\subsection{The stationary wave: (S1), (S2)}\label{sec:c2}
+We use the index $m=n/3$ in this subsection and write $w_m=(1+m)^8(0.8)^{-m}$. The unknown is $X=(\lambda,\om,\sA_6,\sA_9,\dots)$ with the norm $\norm X=|\lambda|+|\om|+\sum_{m\ge2}w_m|\sA_{3m}|$; $\sA_0=1$, $\sA_3=r_0+d$, $|d|\le10^{-7}$. The equation \eqref{SW} is $\mathcal F(X)=0$. A numerical solution $\bar X(d)$, a polynomial of degree two in $d$ with modes up to $72$, is improved by the Newton-like map $X\mapsto X-\mathcal A\mathcal F(X)$. Here $\mathcal A$ is the inverse, computed in floating point and then fixed, of the block of $D\mathcal F(\bar X)$ on the modes up to $120$, and beyond it the division by $4G_{n00n}-\bar\lambda-n\bar\om$. If
+\begin{equation}\label{NK}
+\norm{\mathcal A\mathcal F(\bar X)}\le Y_0,\quad\norm{1-\mathcal AD\mathcal F(\bar X)}\le Z_1,\quad\norm{\mathcal A(D\mathcal F(\bar X+h)-D\mathcal F(\bar X))}\le Z_2R\ \ (\norm h\le R),
+\end{equation}
+and $Y_0+(Z_1+Z_2R)R\le R$, $Z_1+Z_2R<1$, the map is a contraction of the ball of radius $R$ around $\bar X$, and $\mathcal F$ has exactly one zero there. The bounds hold for all $d$ at once; so the solution is continuously differentiable in $d$, and $D\mathcal F$ is invertible at it.
+
+\emph{$Z_2$.} We show $\sum_n\frac{w_n}{\om_{3n}}\bigl|2\sum G\,x_jy_kz_l\bigr|\le2\mathfrak G\norm x_w\norm y_w\norm z_w$ with $\mathfrak G=1.5\cdot10^{-9}\cdot6^{15}\cdot2^8$ and $\norm x_w=\sum w_m|x_m|$. We may take $l\ge k$. Suppose $n\ne k$. By \eqref{b3} and $\om_{3m}=6(1+m)$, $|G|/\om_{3n}\le1.5\cdot10^{-9}\cdot6^{15}\bigl(\frac{1+l}{1+n}\bigr)^{1/2}[(1+j)(1+k)]^{7.5}$. Since $n\le k+l\le2l$, $(1+n)^{7.5}(1+l)^{1/2}\le2^{7.5}(1+l)^8$, and $(0.8)^{-n}\le(0.8)^{-k-l}$. So $w_n\bigl(\frac{1+l}{1+n}\bigr)^{1/2}[(1+j)(1+k)]^{7.5}\le2^{7.5}w_jw_kw_l$. If $n=k$, then $j=l$, and \eqref{b3} with $k,l$ exchanged gives $|G|/\om_{3n}\le1.5\cdot10^{-9}\cdot6^{15}(1+j)^{15}$, which is enough. Hence one can take $Z_2=\norm{\mathcal A}_*\bigl(6\mathfrak G(2\norm{\bar\sA}_w+R)+2\bigr)$, where $\norm{\mathcal A}_*$ is the norm of $\mathcal A$ as a map from the sequences $f$ with the norm $\sum w_n|f_n|/\om_{3n}$; the last $2$ comes from the terms $(\lambda+n\om)\sA_n$.
+
+\emph{Tails.} The tail of $\mathcal F(\bar X)$ consists of the modes $75,\dots,144$ and is bounded with \eqref{b2}, \eqref{b3}. For the columns of $1-\mathcal AD\mathcal F(\bar X)$ beyond the block let $L_n$ be the lower bound $\bar\lambda+n\bar\om-4|G_{n00n}|$, with $G$ from \eqref{b2}. The columns with $123\le n\le198$ are bounded explicitly. For larger $n$ every term is smaller: for a fixed low pair and a fixed shift the right side of \eqref{b2} divided by $\om_n\om_l$ decreases in $n$; $\om_n/L_n$ decreases, because $(\lambda+n\om)/\om_n$ increases when $\lambda<3\om$; and the ratio $w_n/w_l$ of weights is replaced by its limit $(0.8)^{l-n}$ for $n<l$, which it approaches from below, while it decreases for $n>l$. Columns beyond $198$ do not reach the block.
+
+\emph{(S2).} The harmonics of $V$ are computed from exact coefficients $v_{jk}$ and from Lemma~\ref{Lb}(c) for the rest. With $W=W_0(1+\xi)$ and $|\xi|\le\bar\xi$, $\rho=W_0/\mathrm{mean}((1+\xi)^{-1})$; the mean is expanded to the sixth power of $\xi$ with a remainder.
+
+\subsection{Infinite matrices}\label{sec:c3}
+Let $\mathsf S$ be one of the real symmetric matrices $\sQ-\chi\sJ$ or $\sL_\pm$. Split the modes into a finite set and a tail $n>n_0$ ($n_0=113$ for class (1,2), $120$ for class 0). For a tail row let $L_n>0$ with $\mathsf S_{nn}\le-L_n$, and let
+\[ \theta=\sup_{n>n_0}\sum_{m>n_0,\,m\ne n}\frac{|\mathsf S_{nm}|}{\sqrt{L_nL_m}},\qquad\beta_n^2=\sum_{m>n_0}\frac{\mathsf S_{nm}^2}{L_m}\quad(n\le n_0). \]
+If $\theta<1$, the tail block is at most $-(1-\theta)\diag(L_n)$, by Schur's test. Eliminating the tail changes the entry $(n,l)$ of the finite block by at most $\beta_n\beta_l/(1-\theta)$. The program adds an interval of this size to each entry and then eliminates the finite modes one after the other in interval arithmetic. If all pivots are separated from zero, $\mathsf S$ has no kernel, and by Sylvester's law of inertia the number of its positive eigenvalues is the number of positive pivots. The entries $\mathsf S_{nm}$ in the tail are bounded by \eqref{b2} and \eqref{b3}, and the amplitudes $\sA_{3m}$ beyond the $72$nd mode by $R/w_m$. For $L_n$ the bound $|\chi|\le20$ is included. As before the first tail rows are the worst, because for each fixed shift the normalised bounds decrease with $n$; the bounds of the entries of $\sP$ in the tail contain only amplitudes with $n+m\ge230$, one of which is at most $R/w_{39}$, and decrease as well. Shifts of $26$ or more steps are summed in closed form.
+
+\subsection{(S3) to (S7)}\label{sec:c4}
+\emph{(S3).} (a) All pivots of $\sL_-$ on the modes $n\ge6$ are negative. (b) The two conditions give $y_0,y_3$ in terms of $y_6,y_9,\dots$; the resulting form in these variables has negative pivots only. (The amplitudes $\sA_n$ with $n>120$ in these conditions are below $10^{-30}$; the allowance for rounding in $\beta_n$ and $\theta$ covers them.) (c) Let $\sL_+y=0$ and split $y=\alpha\sA+\beta\sA_r+y'$ with $\ip\sA{y'}=\ip{n\sA}{y'}=0$. The kernel would give, by \eqref{ker}, $\sL_+y'=-(2\alpha\lambda+\beta\lambda_r)\sA-(2\alpha\om+\beta\om_r)n\sA$, so $\ip{y'}{\sL_+y'}=0$ and $y'=0$ by (b). As $\sA$ and $n\sA$ are independent, $\alpha=\beta=0$ unless $\lambda\om_r-\om\lambda_r=0$. The program shows that this number is not zero.
+
+\emph{(S4).} With the modes $2$ and $1$ eliminated last, all pivots of $\sQ$ are negative except the last two, which are positive. For the eigenvalue near $18.23$ the mode $1$ is eliminated last: on the interval $|\chi-18.2305|\le10^{-3}$ all other pivots of $\sQ-\chi\sJ$ are different from zero, and the last one changes its sign between the ends. So there is an eigenvalue in the interval. Its eigenvector is enclosed by the same elimination, and $\ip x{\sQ x}=\chi\ip x{\sJ x}>0$. For the eigenvalue near $-6.62$ use the mode $2$.
+
+\emph{(S5).} Let $\chi=\rho(r)$ and eliminate the mode $4$ last. For all $|r-r_0|\le10^{-7}$ at once, the other pivots are different from zero. So the last pivot, that is the number $\mathsf S_{44}-\mathsf S_{4\cdot}(\mathsf S_{\cdot\cdot})^{-1}\mathsf S_{\cdot4}$, with the inverse over all other modes, is a continuous function of $r$. It has opposite signs at the ends of $I$. At a zero $r_*$ the matrix $\sQ-\rho(r_*)\sJ$ has a kernel, and an element of it with $x_4=0$ would be zero. No statement on the derivative with respect to $r$ is needed.
+
+\emph{(S6).} All pivots of $\sQ+2\rho\sJ$ are different from zero for all $r\in I$, with the mode $5$ last.
+
+\emph{(S7).} Let $S_1$ be the coefficient of $e^{-i\varphi}$ in $S$, a sum over $k=j+1$. Then $\frac1\pi\int_0^{2\pi}Se^{i\varphi}d\varphi=2S_1$ and
+\begin{equation}\label{c7}
+|c-2S_1|\le2\Bigl(\frac1{2\pi}\int_0^{2\pi}|S|^2d\varphi\Bigr)^{1/2}\sup\Bigl|\Bigl(\frac\rho W\Bigr)^2e^{iH}-e^{i\varphi}\Bigr| .
+\end{equation}
+With $\bar\xi$ from above, $|(\rho/W)^2-1|\le\bigl(\frac{1+\bar\xi}{1-\bar\xi}\bigr)^2-1$. The function $\rho/W-1$ has mean zero and the period $2\pi/3$, because only multiples of $3$ occur; so $|H-\varphi|\le\frac12\cdot\frac{2\pi}3\sup|\rho/W-1|\le\frac\pi3\cdot\frac{2\bar\xi}{1-\bar\xi}\le4\bar\xi$ for $\bar\xi\le0.1$.
+
+\subsection{Numbers, rounding, and a second program}\label{sec:c5}
+The coefficients $G_{njkl}$ with moderate indices, about $13\,500$ of them, are integrals of polynomials of degree at most $459$. The program evaluates them by the Gauss--Legendre rule with $230$ nodes, which is exact, in interval arithmetic with $600$ bits (the library Arb through python-flint \cite{Jo}); thirteen of them are compared with exact fractions. The eliminations, the enclosures of $\rho$, of the eigenvectors and of $c$ are done in interval arithmetic. Bounds of tails are sums of non-negative numbers in double precision; each such sum is multiplied by $1+10^{-9}$, much more than the accumulated relative rounding error. The results:
+\begin{center}\small
+\begin{tabular}{l p{0.77\textwidth}}
+\hline
+(S1) & $R=4.8\cdot10^{-16}$, contraction constant $0.213$; $Y_0=1.9\cdot10^{-16}$, $Z_1=0.2125$, $Z_2=9.2\cdot10^9$\\
+(S2) & $W_0=-4.47991\pm4\cdot10^{-6}$, $\bar\xi\le0.0070$, $\rho=-4.47982\pm4.7\cdot10^{-6}$ for all $r\in I$\\
+tails & $\theta\le0.113$ for class (1,2), $\theta\le0.096$ for class 0\\
+(S3) & (a) 39 negative pivots; (b) 39 negative pivots, the last one $-14.678$; (c) $\lambda\om_r-\om\lambda_r=143.76$ with an error below $1$\\
+(S4) & 76 pivots, two positive: $8.0699$ and $19.243$; eigenvalues $18.2305$ and $-6.6187$ up to $10^{-3}$, with $\ip x{\sJ x}=1.006$ and $-0.946$\\
+(S5) & last pivot $-1.836\cdot10^{-6}$ and $+1.837\cdot10^{-6}$ at the ends of $I$, the other $75$ different from zero; $\ip{x^*}{\sJ x^*}=0.98394$, $x^*_1=-0.14921$, $x^*_2=-0.21258$\\
+(S6) & 76 pivots different from zero, the last one $-0.5830$\\
+(S7) & $2S_1=2.0952$, right side of \eqref{c7} below $0.31$, so $c\in[1.78,2.41]$\\
+\hline
+\end{tabular}
+\end{center}
+Two controls that must fail do fail: near $r=0.06$ the last pivot of (S5) has no sign change, and a wave with $\sA_6$ changed by $0.1$ per cent is rejected in (S1). The running time is about one minute.
+
+\emph{What the program takes from the text.} The formula for $G$ (Section~\ref{sec:RS}), the bounds of Lemma~\ref{Lb}, the set-up of Sections~\ref{sec:c2} to \ref{sec:c4} with the monotonicity statements for the tails, and the theorem on Chebyshev points. It tests the bounds of Lemma~\ref{Lb} on twenty quadruples, which is not a proof of them.
+
+\emph{Second program.} \texttt{independent\_check.py} was written from the equations \eqref{f1}, \eqref{f2} without use of the other one. It computes the numerators $C$ of \eqref{Gdef} as rational numbers, finds exact agreement with the coefficients printed in \cite{HKR} (Remark~\ref{Rcheck}), and computes the wave, the matrices with the modes up to $38$, all quantities of the table and $c$ without rigorous error bounds, with $260$ bits. It finds $r_*=0.081307144546386$, $\rho=-4.4798178182$, $c=2.0921459337$, and agrees with the table in all digits given.
+
+\section{The Einstein equations on a closed manifold}\label{sec:S13}
+In this and the next five sections $t$ is the time of the metric \eqref{metric}, $\tau=\eps^2t$, and $z=s^2$ as before.
+\subsection{The equations for the pair (F,G)}
+Let $z=|X|^2$ for the points $(X,Y)$ of $S^{13}\subset\R^8\times\R^6$. The metric of the unit sphere is $dx^2+s^2g_{S^7}+c^2g_{S^5}$, and functions of $z$ are identified with $O(8)\times O(6)$-invariant functions. For them $\ip fg:=\half\int_0^1z^3(1-z)^2fg\,dz=\int_0^{\pi/2}s^7c^5fg\,dx$ is a constant multiple of the product in $L^2(S^{13})$, and $\nabla f\cdot\nabla g=f'g'=4z(1-z)f_zg_z$. The polynomials $P_n$ are harmonics of degree $2n$, with $-\Delta P_n=2n(2n+12)P_n=(\om_n^2-36)P_n$. With $\mathsf w=s^2c^4=z(1-z)^2$ the map $F\mapsto\mathsf wF$ is unitary from this space to $L^2(\mu\,dx)$, $e_n=\mathsf w\Ph_n$, and $L(\mathsf wF)=\mathsf w\La^2F$ with $\La^2=36-\Delta$.
+
+By \eqref{FG}, $B=\mathsf wF$, $P=\mathsf wG$. Write $\cV(B)=B^2v(B)/s^2$ and $\frac43(e^{-2B}-e^{-8B})=8B-B^2\mathsf g(B)$ with entire functions $v,\mathsf g$, $v(0)=8$, $\mathsf g(0)=40$. From $B'=2sc(1-z)[z(1-z)F_z+(1-3z)F]$ one gets
+\begin{equation}\label{rr}
+\begin{gathered}
+B'^2+P^2=z(1-z)^3\,\mathsf r',\qquad B'^2+P^2+\cV=z(1-z)^3\,\mathsf r,\\
+\mathsf r'=4\bigl[z(1-z)F_z+(1-3z)F\bigr]^2+z(1-z)G^2,\qquad\mathsf r=\mathsf r'+(1-z)F^2v(\mathsf wF).
+\end{gathered}
+\end{equation}
+Since $z(1-z)F_z=\frac14\nabla z\cdot\nabla F$, these are smooth functions of the point, $F$, $\nabla F$ and $G$. The second equation \eqref{f2} is equivalent to $\bigl(\frac{1-A}he^{-\delta}\bigr)'=2\mu e^{-\delta}(B'^2+P^2+\cV)$, because $\delta'=-2\mu h(B'^2+P^2)$. Integration gives
+\begin{equation}\label{metricfun}
+\begin{gathered}
+\delta=\int_z^1y(1-y)^3\,\mathsf r'(y)\,dy,\qquad \cM=z^{-3}\int_0^zy^2(1-y)\,e^{-\delta}\,\mathsf r\,dy,\\
+1-A=z^2(1-z)^2e^\delta\cM,\qquad Ae^{-\delta}=:1+\beta,\qquad\beta=e^{-\delta}-1-z^2(1-z)^2\cM .
+\end{gathered}
+\end{equation}
+Divide \eqref{f1} by $\mathsf w$. With $\mathsf w'/\mathsf w=2c/s-4s/c$ and $\beta'\mathsf w'/\mathsf w=(4-12z)\beta_z$ the result is
+\begin{equation}\label{E}
+\begin{aligned}
+F_t&=(1+\beta)G,\\
+G_t&=\operatorname{div}\bigl((1+\beta)\nabla F\bigr)-36(1+\beta)F+(4-12z)\beta_zF-8z(1-z)^2\cM F+(1-z)^2e^{-\delta}\mathsf g(\mathsf wF)F^2 .
+\end{aligned}
+\end{equation}
+Two terms with $1/z$ have cancelled: $+8(1+\beta)F/z$ from $L$ and $-8e^{-\delta}F/z$ from the potential add up to $-8e^{-\delta}(1-A)F/z$. No singular point and no boundary is left. Moreover
+\begin{equation}\label{bz}
+\beta_z=z(1-z^2)\,\cM-z(1-z)^4e^{-\delta}F^2v(\mathsf wF),
+\end{equation}
+which contains no derivative of $F$. This follows from $z\cM_z=(1-z)e^{-\delta}\mathsf r-3\cM$ and $\delta_z=-z(1-z)^3\mathsf r'$: the terms with $\mathsf r'$ cancel, and $-2z(1-z)(1-2z)+3z(1-z)^2=z(1-z^2)$. So $\beta$ has one derivative more than its source $\mathsf r$. This is the reason for the short estimates below.
+
+\subsection{Back to the metric}
+Let $(F,G)$ be a smooth solution of \eqref{E} with $|\beta|,|A-1|<\half$, where $\beta,\cM,\delta,A$ are given by \eqref{metricfun}. Then \eqref{f1} and \eqref{f2} hold. We show that \eqref{f3} holds. Let $\mathsf m=(1-A)/h$ and $\mathsf q=4\mu A(1+\beta)B'P$; \eqref{f3} is $\mathsf m_t=\mathsf q$. Differentiate \eqref{f2} in $t$ and use \eqref{f1}. As $\dd_B\cV=2\cdot\frac43(e^{-2B}-e^{-8B})/s^2$, the terms with the potential cancel, and
+\begin{align*}
+(\mathsf m_t)'&=-2\mu h(B'^2+P^2)\,\mathsf m_t+4A\bigl[\mu B'((1+\beta)P)'+P(\mu(1+\beta)B')'\bigr],\\
+\mathsf q'&=-2\mu h(B'^2+P^2)\,\mathsf q+4A\bigl[\mu B'((1+\beta)P)'+P(\mu(1+\beta)B')'\bigr];
+\end{align*}
+the second line uses $A(1+\beta)'-A'(1+\beta)=-A(1+\beta)\delta'$. So $\mathsf d=\mathsf m_t-\mathsf q$ satisfies $\mathsf d'=\delta'\mathsf d$, $\mathsf d(0)=0$, hence $\mathsf d=0$. The metric is smooth at the centre: $s^2B\sigma_i^2=c^4F(s^2\sigma_i)^2$ with smooth forms $s^2\sigma_i$, $\delta$ is a smooth function of $z$ and $1-A=O(s^4)$. At $x=\pi/2$ the metric $\cos^2x\,g$ is smooth, with $B$ and $1-A$ of order $c^4$ and $\delta$ of order $c^8$; the boundary metric is $-dt^2$ plus that of the unit round $S^3$. $(F,G)$ at $t=0$ are free data; the constraints are solved by \eqref{metricfun}.
+
+\section{Estimates for the equation on the sphere}\label{sec:S13est}
+All functions are invariant. $H^k=H^k(S^{13})$, $U=(F,G)$. The norms $\cX_k$ are as in the introduction; $\ip\cdot\cdot_{\cX_k}$ is the scalar product. Since $8>\frac{13}2+1$, the functions $F,\nabla F,G$ are bounded, with their gradients, by $C\norm U_{\cX_8}$. Let $\La_1(F,G)=(G,-\La^2F)$. This operator is skew in every $\cX_k$, and $e^{t\La_1}$ is unitary and, since all $\om_n$ are even integers, periodic with the period $\pi$. Write \eqref{E} as
+\begin{equation}\label{E2}
+\begin{gathered}
+U_t=\La_1U+\cQ_2(U)+\cA(\beta(U))U+\cN_3(U),\qquad \cQ_2(U)=(0,40(1-z)^2F^2),\\
+\cA(\beta)U=\bigl(\beta G,\ \operatorname{div}(\beta\nabla F)-36\beta F\bigr),\\
+\cN_3(U)=\bigl(0,\ (4-12z)\beta_zF-8z(1-z)^2\cM F+(1-z)^2F^2(e^{-\delta}\mathsf g(\mathsf wF)-40)\bigr).
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{Lmet}
+(a) $f\mapsto z^{-3}\int_0^zy^2(1-y)f\,dy$ is bounded in $H^k$ for all integers $k\ge0$, and in $L^\infty$. (b) There is $c_0>0$ such that for $\norm U_{\cX_8}\le c_0$ one has $|\beta|,|A-1|<\half$ and, for $k\ge8$,
+\begin{equation}\label{beta}
+\norm{\beta}_{H^{k+1}}+\norm{\beta_z}_{H^k}+\norm\cM_{H^k}\le C_k\norm U_{\cX_8}\norm U_{\cX_k} .
+\end{equation}
+For $m\ge8$ and $U,U^*$ in a fixed ball of $\cX_m$ with $\norm U_{\cX_8},\norm{U^*}_{\cX_8}\le c_0$,
+\begin{equation}\label{betad}
+\norm{\beta(U)-\beta(U^*)}_{H^{m+1}}\le C\bigl(\norm U_{\cX_m}+\norm{U^*}_{\cX_m}\bigr)\norm{U-U^*}_{\cX_m},
+\end{equation}
+the same for $\beta_z,\cM$ in $H^m$, and $\norm{\cN_3(U)-\cN_3(U^*)}_{\cX_m}\le C(\norm U_{\cX_m}+\norm{U^*}_{\cX_m})^2\norm{U-U^*}_{\cX_m}$. Also $\norm{\beta(U)-\beta(U^*)}_{H^1}+\norm{\cN_3(U)-\cN_3(U^*)}_{\cX_0}\le C\norm{U-U^*}_{\cX_0}$.
+\end{lemma}
+\begin{proof}
+(a) On $\{z<\frac23\}$ an invariant function is a function of $X$ in a ball of $\R^8$. The operator is $f\mapsto2\int_0^1q^5(1-q^2|X|^2)f(qX)\,dq$. The dilation satisfies $\norm{D^k(f(q\,\cdot))}_{L^2}\le q^{k-4}\norm{D^kf}_{L^2}$, and $\int_0^1q^{5-4}dq<\infty$. On $\{z>\frac13\}$ write it as $z^{-3}\bigl(\int_0^1-\int_z^1\bigr)$. The number $\int_0^1y^2(1-y)f\,dy$ is bounded by $C\norm f_{L^2}$, by the Cauchy--Schwarz inequality with the weight $y^3(1-y)^2$. With $1-z=|Y|^2$, $\int_z^1y^2(1-y)f\,dy=2|Y|^4\int_0^1q^3(1-q^2|Y|^2)^2f(qY)\,dq$, and a dilation in $\R^6$ costs $q^{k-3}$.
+
+(b) By Moser estimates $\mathsf r,\mathsf r'$ are bounded in $H^k$ by $C\norm U_{\cX_8}\norm U_{\cX_k}$. $\nabla\delta=-z(1-z)^3\mathsf r'\nabla z\in H^k$, and $|\delta|\le C\sup|\mathsf r'|$; so $\delta$ is in $H^{k+1}$ with this bound. (a) gives $\cM$ in $H^k$, \eqref{bz} gives $\beta_z$ in $H^k$, and $\nabla\beta=\beta_z\nabla z$ gives $\beta$ in $H^{k+1}$. The differences are treated in the same way, because all expressions are analytic in $F,\nabla F,G,\delta,\cM$; the last claim uses (a) with $k=0$.
+\end{proof}
+
+\begin{lemma}\label{Lskew}
+Let $m$ be even and $U$, $\beta$ smooth. For $m\ge8$, $|\ip U{\cA(\beta)U}_{\cX_m}|\le C\bigl(\norm\beta_{C^1}\norm U_{\cX_m}+\norm\beta_{H^{m+1}}\norm U_{\cX_8}\bigr)\norm U_{\cX_m}$, so $C\norm\beta_{H^{m+1}}\norm U_{\cX_m}^2$ is a bound. For $m=0$, $C\sup|\nabla\beta|\,\norm U_{\cX_0}^2$ is a bound.
+\end{lemma}
+\begin{proof}
+$\La^m$ is a differential operator. Let $f=\La^mF$, $g=\La^mG$. We have $\operatorname{div}(\beta\nabla F)-36\beta F=-\beta\La^2F+\nabla\beta\cdot\nabla F$, so
+\begin{multline*}
+\ip U{\cA(\beta)U}_{\cX_m}=\ip{\La^2f}{\beta g}-\ip g{\beta\La^2f}+\ip{\La f}{\La[\La^m,\beta]G}\\-\ip g{[\La^m,\beta]\La^2F}+\ip g{\La^m(\nabla\beta\cdot\nabla F)} .
+\end{multline*}
+The first two terms cancel. In the others every product has the form $D^i(\nabla\beta)D^jG$ or $D^i(\nabla\beta)D^j(\nabla F)$ with $i+j\le m$, up to lower order. These are bounded in $L^2$ by Moser estimates. For $m=0$ only $\ip G{\nabla\beta\cdot\nabla F}$ remains.
+\end{proof}
+
+\begin{lemma}\label{Lex}
+For smooth data with $\norm{U(0)}_{\cX_8}<c_0$ there is a unique maximal smooth solution of \eqref{E}. It can be continued as long as $\norm U_{\cX_8}$ stays below $c_0$, and then $\bigl|\frac d{dt}\norm U_{\cX_k}\bigr|\le C_k\norm U_{\cX_8}\norm U_{\cX_k}$ for even $k\ge8$.
+\end{lemma}
+\begin{proof}
+Let $\Pi_N$ be the projection to the modes $n\le N$; it commutes with $\La$, $\La_1$ and is self-adjoint in every $\cX_k$. The finite system $U_t=\Pi_N(\text{right side of \eqref{E2}})$, $U=\Pi_NU$, satisfies the energy estimate by Lemmas~\ref{Lmet} and \ref{Lskew}, uniformly in $N$, on a time interval that depends only on $\norm{U(0)}_{\cX_8}$. Compactness gives a smooth solution; norms with odd $k$ follow by interpolation. Uniqueness: the difference $E$ of two smooth solutions satisfies $\frac d{dt}\norm E_{\cX_0}\le C\norm E_{\cX_0}$, by Lemma~\ref{Lskew} with $m=0$ and the last statement of Lemma~\ref{Lmet}.
+\end{proof}
+For this symmetry class an extension principle was proved in \cite{Do}.
+
+\subsection{The quadratic term}
+For even $m\ge8$ and smooth $v,u,u^*$ let $\cT(v;u,u^*)$ be the form, symmetric in $u,u^*$, with $\cT(v;u,u)=40\ip{\La^{2m}u_G}{(1-z)^2v_Fu_F}$, where $u=(u_F,u_G)$.
+
+\begin{lemma}\label{Lquad}
+(a) $\int_0^\pi\cT(e^{r\La_1}v;e^{r\La_1}u,e^{r\La_1}u^*)\,dr=0$, and $\int_0^\pi e^{-r\La_1}\cQ_2(e^{r\La_1}u)\,dr=0$, also for the symmetric bilinear form that belongs to $\cQ_2$. (b) Let
+\[ \cJ(v;u,u^*)=-\frac1\pi\int_0^\pi r\;\cT(e^{r\La_1}v;e^{r\La_1}u,e^{r\La_1}u^*)\,dr . \]
+Then $\cJ(\La_1v;u,u^*)+\cJ(v;\La_1u,u^*)+\cJ(v;u,\La_1u^*)=-\cT(v;u,u^*)$, and
+\begin{equation}\label{Jb}
+|\cJ(v;u,u^*)|\le C\norm v_{\cX_{m-1}}\norm u_{\cX_m}\norm{u^*}_{\cX_m},\qquad|\cJ(v;u,u^*)|\le C\norm v_{\cX_m}\norm u_{\cX_{m-1}}\norm{u^*}_{\cX_m} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+(a) On modes $n,j,l$ the integrand is a combination of $e^{i(\pm\om_n\pm\om_j\pm\om_l)r}$ times $\int_0^1z^3(1-z)^2\,(1-z)^2\Ph_n\Ph_j\Ph_l\,dz$. All frequencies are even, so only terms with $\pm\om_n\pm\om_j\pm\om_l=0$ contribute. Then one frequency is the sum of the other two, say $n=j+l+3$, and the integral vanishes because $(1-z)^2\Ph_j\Ph_l$ has degree $j+l+2<n$. (For $\cQ_2$ this is Appendix A of \cite{HKR}.)
+
+(b) $f(r)=\cT(e^{r\La_1}v;\dots)$ has the period $\pi$ and mean zero. The left side of the identity is $-\frac1\pi\int_0^\pi rf'(r)dr=-f(\pi)+\frac1\pi\int_0^\pi f=-f(0)$. For the bounds use that $e^{r\La_1}$ is unitary and that $H^m$ is an algebra. $\ip{\La^mu_G}{\La^m((1-z)^2v_Fu^*_F)}$ is bounded by the norms of $u_G,v_F,u_F^*$ in $H^m$; for $v_F$ and $u^*_F$ this is a bound in $\cX_{m-1}$. Moving one $\La$ gives $\ip{\La^{m-1}u_G}{\La^{m+1}(\cdots)}$, which is bounded by $\norm u_{\cX_{m-1}}\norm v_{\cX_m}\norm{u^*}_{\cX_m}$.
+\end{proof}
+So $\cJ$ replaces a normal form transformation. No small denominators occur, and it gains a derivative, because $\cQ_2$ contains $F$ and not $\nabla F$.
+
+\section{Proof of the approximation theorem}\label{sec:pfT2}
+\subsection{The averaged equation}
+For smooth $u$ let $U_1=e^{t\La_1}u$, and let $\mathsf Y_t(u)$ be the $\pi$-periodic primitive with mean zero of $e^{-t\La_1}\cQ_2(U_1)$, which exists by Lemma~\ref{Lquad}(a). Put $U_2=e^{t\La_1}\mathsf Y_t(u)$, so $\dd_tU_2=\La_1U_2+\cQ_2(U_1)$. Let $\beta_2$ be the quadratic part of $\beta$ and $\cN_{33}$ the cubic part of $\cN_3$, and
+\begin{equation}\label{V}
+\mathsf S_t(u)=D\cQ_2(U_1)U_2+\cA(\beta_2(U_1))U_1+\cN_{33}(U_1),\qquad\mathsf V(u)=\frac1\pi\int_0^\pi e^{-t\La_1}\mathsf S_t(u)\,dt .
+\end{equation}
+Another primitive changes $U_2$ by some $e^{t\La_1}u'$; this does not change $\mathsf V$, by the bilinear form of Lemma~\ref{Lquad}(a).
+
+\begin{lemma}\label{Lav}
+Let $u=(u_F,u_G)$ correspond to $a$ by $(u_F)_n=(a_n+\bar a_n)/\sqrt{2\om_n}$, $(u_G)_n=-i\sqrt{\om_n/2}\,(a_n-\bar a_n)$, where $(\cdot)_n$ are the coefficients with respect to $\Ph_n$. Then $\frac{du}{d\tau}=\mathsf V(u)$ is the resonant system \eqref{RS}.
+\end{lemma}
+\begin{proof}
+With this correspondence $U_1=e^{t\La_1}u$ is the pair \eqref{U1}. A $\pi$-periodic $U_3$ with $\dd_tU_3+e^{t\La_1}\frac{du}{d\tau}=\La_1U_3+\mathsf S_t(u)$ exists if and only if $\frac{du}{d\tau}=\mathsf V(u)$. Write $U_i=(F_i,G_i)$, $B_i=\mathsf wF_i$. If such a $U_3$ exists, eliminate $G_3$ with the equation $\dd_tF_3+\dd_\tau F_1=G_3+\beta_2G_1$, where $G_1=\dd_tF_1$. Then $B_3$ is a $\pi$-periodic solution of $\ddot B_3+LB_3=\mathfrak s-2\,\dd_t\dd_\tau B_1$, where $\mathfrak s$ is the right side of \eqref{B3}, because $\beta_2=-q$. Conversely a periodic solution $B_3$ of this equation gives $U_3$. By Section~\ref{sec:RS} a periodic solution exists if and only if for each $n$ the part of $\mathfrak s$ with the time factor $e^{-i\om_nt}$, projected to $e_n$, is $-i\sqrt{2\om_n}\frac{da_n}{d\tau}$. All resonant triples occur in it, also those of the types $(+++)$ and $(+--)$. By Proposition~\ref{Pppp} these do not contribute, and the condition is \eqref{RS}.
+\end{proof}
+
+\subsection{Approximate solution}
+Let $a$ be a smooth solution of \eqref{RS} on $[0,T]$ and $u(\tau)$ the corresponding function. Let $U_3=e^{t\La_1}\mathsf Z_t(u)$ with the $\pi$-periodic primitive $\mathsf Z_t$ with mean zero of $e^{-t\La_1}\mathsf S_t(u)-\mathsf V(u)$. Then
+\[ U_{\rm app}(t)=\eps U_1(t,\tau)+\eps^2U_2(t,\tau)+\eps^3U_3(t,\tau),\qquad\tau=\eps^2t, \]
+satisfies \eqref{E2} up to a remainder $\eps^4\varrho$ with $\sup_{[0,T/\eps^2]}\norm\varrho_{\cX_k}\le C_k$ for every $k$: the terms of order $\eps,\eps^2,\eps^3$ cancel by construction, everything is smooth in the point and in $\tau$ and periodic in $t$, and Taylor's formula applies to the right side of \eqref{E2}. The terms $\eps^4\dd_\tau U_2$ and $\eps^5\dd_\tau U_3$ belong to the remainder.
+
+\subsection{The error}
+Let $m\ge8$ be even and $U$ the solution of \eqref{E} with $U(0)=\eps U_1(0,0)$. The error $E=U-U_{\rm app}$ satisfies $\norm{E(0)}_{\cX_m}\le C\eps^2$. In this subsection $\norm\cdot$ is the norm of $\cX_m$. Suppose that
+\begin{equation}\label{boot}
+\norm{E(t)}\le\eps\qquad\text{on }[0,t_*],\ t_*\le T/\eps^2 .
+\end{equation}
+Then $\norm U,\norm{U_{\rm app}}\le C_0\eps$. With $Y=U+U_{\rm app}$ one has exactly
+\begin{equation}\label{eeq}
+\begin{aligned}
+E_t={}&\La_1E+40\bigl(0,(1-z)^2Y_FE_F\bigr)+\cA(\beta(U))E\\
+&+\cA\bigl(\beta(U)-\beta(U_{\rm app})\bigr)U_{\rm app}+\cN_3(U)-\cN_3(U_{\rm app})-\eps^4\varrho .
+\end{aligned}
+\end{equation}
+Consider $\cE=\half\norm E^2+\cJ(Y;E,E)$. By \eqref{eeq} and Lemma~\ref{Lquad}(b),
+\[ \frac{d\cE}{dt}=\ip E{\mathcal Z}_{\cX_m}+\cJ(Y_t-\La_1Y;E,E)+2\cJ(Y;E_t-\La_1E,E), \]
+where $\mathcal Z=\cA(\beta(U))E+\cA(\beta(U)-\beta(U_{\rm app}))U_{\rm app}+\cN_3(U)-\cN_3(U_{\rm app})-\eps^4\varrho$: the contribution $\cT(Y;E,E)$ of the quadratic term and $\cJ(\La_1Y;E,E)+2\cJ(Y;\La_1E,E)=-\cT(Y;E,E)$ cancel. The terms are estimated as follows.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $|\ip E{\cA(\beta(U))E}|\le C\eps^2\norm E^2$ by Lemmas~\ref{Lskew} and \ref{Lmet}.
+\item By \eqref{betad} $\beta(U)-\beta(U_{\rm app})$ is at most $C\eps\norm E$ in $H^{m+1}$, and $U_{\rm app}$ is of size $\eps$ in every norm. So $\cA(\beta(U)-\beta(U_{\rm app}))U_{\rm app}$ is at most $C\eps^2\norm E$ in $\cX_m$.
+\item $\norm{\cN_3(U)-\cN_3(U_{\rm app})}\le C\eps^2\norm E$, and the remainder is at most $C\eps^4$.
+\item $Y_t-\La_1Y$ is at least quadratic, and $\norm{Y_t-\La_1Y}_{\cX_{m-1}}\le C\eps^2$; one derivative is lost in $\cA(\beta(U))U$. By the first bound in \eqref{Jb} the term with $\cJ$ is at most $C\eps^2\norm E^2$.
+\item $\norm{E_t-\La_1E}_{\cX_{m-1}}\le C(\eps\norm E+\eps^4)$, again with the loss of one derivative. By the second bound in \eqref{Jb} the last term is at most $C\eps(\eps\norm E+\eps^4)\norm E$.
+\end{itemize}
+Hence $|\frac{d\cE}{dt}|\le C(\eps^2\norm E^2+\eps^4\norm E)$ with $C$ independent of $\eps$ and $t_*$. Since $|\cJ(Y;E,E)|\le C\eps\norm E^2$, we have $\frac14\norm E^2\le\cE\le\norm E^2$ for $\eps$ small depending on $C_0$ and $m$. Gronwall's inequality for $\cE^{1/2}$ gives on $[0,t_*]$
+\[ \norm{E(t)}\le Ce^{C\eps^2t}\bigl(\norm{E(0)}+\eps^4t\bigr)\le C_T\,\eps^2 . \]
+For small $\eps$ this is less than $\eps/2$. So \eqref{boot} holds up to $t_*=T/\eps^2$; the solution exists that long and is smooth by Lemma~\ref{Lex}, with $m=8$. Since $1-A=O(\eps^2)$, there is no horizon. $\norm{U-\eps U_1}\le\norm E+C\eps^2$ proves Theorem~\ref{T2} for even $m\ge8$, and thus for all $m\ge0$. \qed
+
+\begin{remark}
+The exact factor $Y=U+U_{\rm app}$ in \eqref{eeq} is needed. If one writes $2(U_{\rm app})_FE_F+E_F^2$ and estimates the last term by $\norm E=O(\eps^2)$, one gets a quadratic differential inequality, which need not reach a given $T$.
+\end{remark}
+
+\subsection{Life span}
+Corollary~\ref{C4}(a) is Theorem~\ref{T2} for every $T<T_0$. (b) Let $U$ be a smooth solution of \eqref{E} with small $\norm U:=\norm U_{\cX_8}$. Take $m=8$. $\ip U{\cQ_2(U)}_{\cX_8}=\cT(U;U,U)$, and as above $\bigl|\frac d{dt}\bigl(\half\norm U^2+\cJ(U;U,U)\bigr)\bigr|\le C\norm U^4$. So $\norm U$ stays below $2\eta$ up to the time $c/\eta^2$. With Lemma~\ref{Lex} this proves (b). \qed
+
+\section{Proof of Theorem \ref{T3}, and the meaning of the norm}\label{sec:T3}
+Let $\sigma>s_0-\half$, $s=\sigma+\half$, and $K\ge1$. By Theorem~\ref{T1} there is a smooth solution $a$ of \eqref{RS} on some interval $[0,T]$ with $\norm{a(T)}_s\ge2K\norm{a(0)}_s$. The rescaling $a(\tau)\mapsto\ka a(\ka^2\tau)$ does not change the quotient; so we may assume $\norm{a(0)}_s=2^{-1/2}$. Only this statement is used, and nothing from the proof of Theorem~\ref{T1}. Put $U_*=U_1(0,0)$. By \eqref{U1} $\norm{U_*}_{\cX_\sigma}=1$ and $\norm{U_1(t,T)}_{\cX_\sigma}=\sqrt2\norm{a(T)}_s\ge2K$ for every $t$. Only now $\eps\to0$: Theorem~\ref{T2} for this fixed solution and an integer $m\ge\sigma$ gives, at $t=T/\eps^2$,
+\[ \norm{(F,G)(t)}_{\cX_\sigma}\ge2K\eps-C\eps^2\ge K\eps\qquad\text{for }\eps<\eps_0 .\]
+All constants may depend on $K$ and on the solution $a$. No uniformity is claimed. \qed
+
+\smallskip
+\emph{Is the growth an effect of the coordinates?} No. The volume of the orbit of $SU(2)$ through a point is $2\pi^2\tan^3x$, which defines the function $x$. The orbit is a squashed sphere; $e^{6B}$ is the square of the quotient of the lengths in the directions of $\sigma_1,\sigma_2$ and of $\sigma_3$, which defines $B$. The slices $t=\,$const are orthogonal to the level sets of $x$ and are labelled by the proper time of the boundary. So $F$, $G$ and the slices are determined by the geometry. The norm itself is a Sobolev norm on an auxiliary sphere. Theorem~\ref{T5} is a version that uses the curvature only.
+
+\emph{Low norms.} The total mass is a multiple of $\int_0^{\pi/2}\mu e^{-\delta}(P^2+B'^2+\cV)\,dx$ and is conserved. So $\norm{(F,G)}_{\cX_0}\le C\eps$ on the whole time interval.
+
+\section{Proof of Theorem \ref{T4}: a packet on the true solution}\label{sec:T4}
+Now the limits are taken in another order than in Section~\ref{sec:T3}. First we fix a true solution $U^*$ of small amplitude $\eps$, without a packet, and a finite time interval on which some of its light rays are compressed by a factor $K$. Then we add a packet whose norm in $\cX_\sigma$ is a number $\eta$ that has nothing to do with $\eps$, and let its mode number $M$ tend to infinity.
+
+\subsection{Light rays of the true solution}
+Let $U^*$ be a smooth solution of \eqref{E} on $[0,t_*]$ and $\alpha(t,z)=1+\beta(U^*(t))(z)$, a smooth function on $[0,t_*]\times[0,1]$. Radial light rays satisfy $dx/dt=\pm\alpha$. We unfold them: $\varphi=x$ on the way out, $\varphi=\pi-x$ on the way in, so that $\varphi\in\R/\pi\Z$, the centre is $\varphi=0$, infinity is $\varphi=\frac\pi2$, and
+\begin{equation}\label{rayflow}
+\dd_t\Psi_t(\varphi)=\alpha\bigl(t,\sin^2\Psi_t(\varphi)\bigr),\qquad\Psi_0(\varphi)=\varphi .
+\end{equation}
+
+\begin{lemma}\label{Ldelay}
+Let $a$ be a smooth sequence, $U_1$ as in \eqref{U1}, and let $q(t,x)=-\beta_2(U_1(t))$ at $z=\sin^2x$. Then $\frac1\pi\int_0^\pi q(t,t-\theta)\,dt=V(\theta)$ with the function $V$ of \eqref{Vdef}.
+\end{lemma}
+\begin{proof}
+We have $q=\sum_{u,v}c_uc_ve^{-i(\om_u+\om_v)t}Q_{uv}(x)$ with $c_n=a_n/\sqrt{2\om_n}$, $c_{\bar n}=\bar c_n$. $Q_{uv}$ is a polynomial in $\sin^2x$, so it is even and $\pi$-periodic in $x$. With $x=t-\theta$
+\[ \frac1\pi\int_0^\pi e^{-i(\om_u+\om_v)t}\,Q_{uv}(t-\theta)\,dt=e^{-i(\om_u+\om_v)\theta}\,[Q_{uv}]_{(\om_u+\om_v)/2} . \]
+The pairs $(\ju,k)$ and $(k,\ju)$ together give $2\bar c_jc_k[Q_{\ju k}]_{k-j}\,e^{-2i(k-j)\theta}=v_{jk}\bar a_ja_k\,e^{-2i(k-j)\theta}$, which is \eqref{Vdef}. We show that pairs with equal signs contribute zero. Let $u,v$ carry no bar; the case of two bars is the complex conjugate. Let $\mathsf a,\mathsf b$, $\mathsf s=\mathsf a+\mathsf b=\frac12(\om_u+\om_v)$ be as in the proof of Proposition~\ref{Pppp}, with $e_u,e_v$ normalised to the highest coefficient $1$. There we found
+\[ Q_{uv}=-\frac{8\mathsf a\mathsf b}{\mathsf s(\mathsf s+1)}\,z^{\mathsf s+1}+\frac{4\mathsf a\mathsf b}{\mathsf s}\,z^{\mathsf s}+\text{lower powers}. \]
+From $\sin^{2N}x=4^{-N}\bigl[\binom{2N}N+2\sum_{m\ge1}(-1)^m\binom{2N}{N-m}\cos2mx\bigr]$ we get $[z^N]_m=(-1)^m4^{-N}\binom{2N}{N-m}$ for $m\ge1$. This is zero for $N<m$. Hence
+\[ [Q_{uv}]_{\mathsf s}=(-1)^{\mathsf s}4^{-\mathsf s}\Bigl(-\frac{8\mathsf a\mathsf b}{\mathsf s(\mathsf s+1)}\cdot\frac{2\mathsf s+2}4+\frac{4\mathsf a\mathsf b}{\mathsf s}\Bigr)=0 . \qedhere \]
+\end{proof}
+
+\begin{proposition}[blueshift on true solutions]\label{Pblue}
+For every $m\ge0$ there is a constant $C_m$, and for every $K\ge1$ and $m$ there are $T,\eps_0>0$, such that for $0<\eps<\eps_0$ there are a smooth solution $U^*$ of \eqref{E} on $[0,t_*]$, $t_*=T/\eps^2$, with $\sup_{[0,t_*]}\norm{U^*}_{\cX_m}\le C_m\eps$, and an open interval $J$ on which $\Psi_{t_*}'\le1/K$. The constant $C_m$ does not depend on $K$, but $T$ and $\eps_0$ do.
+\end{proposition}
+\begin{proof}
+Choose $L$ with $2C_We^{-2|c|L}\le1/K$, with $c$ from (S7) and $C_W$ from Lemma~\ref{Llock}. For one sufficiently small $\epsilon$, which depends on $L$ and $m$, Lemmas~\ref{Llong} and~\ref{Llock}, in which the slow time is called $t$, give a smooth solution $a=a^\epsilon$ of \eqref{RS} on $[0,T]$, $T=L/\epsilon$, with $\norm{a(\tau)}_{m+1/2}\le2\norm\sA_{m+1/2}$, and an open interval $I_L$ on which $\dd_\theta X_T\le C_We^{-2|c|L}$. (The constant that we get in Lemma~\ref{Llong} grows exponentially with $L$, and it depends on $m$; this is why $\epsilon$ has to be small depending on both. For a larger ripple the high norms of the wave itself may grow with the compression of the rays.) From now on $a$ and $T$ are fixed. Let $U^*$ be the solution of \eqref{E} with the data $\eps U_1(0,0)$. By Theorem~\ref{T2} it is smooth on $[0,T/\eps^2]$ and $\norm{U^*-\eps U_1}_{\cX_k}\le C\eps^2$ with $k=\max(m,8)$. By \eqref{U1} $\norm{U^*}_{\cX_m}\le(2\sqrt2\norm\sA_{m+1/2}+1)\eps$ for small $\eps$.
+
+\emph{Averaging.} By \eqref{betad}, and since $\beta$ has no linear part, $\norm{\beta(U^*(t))-\eps^2\beta_2(U_1(t,\eps^2t))}_{H^9}\le C\eps^3$, and $H^9(S^{13})\subset C^1$. Along a ray put $\theta=t-\varphi$. Then
+\[ \dot\theta=-\beta(U^*(t))(\sin^2(t-\theta))=\eps^2q(t,\tau,t-\theta)+\eps^3\varrho(t,\theta),\qquad\tau=\eps^2t, \]
+where $\varrho$ is bounded in $C^1$ as a function of $\theta$, uniformly in $t\le t_*$ and $\eps$. For fixed $\tau,\theta$ the function $q(t,\tau,t-\theta)$ is $\pi$-periodic in $t$, with the mean value $V(\tau,\theta)$ by Lemma~\ref{Ldelay}. Let $\mathfrak p(t,\tau,\theta)$ be the primitive in $t$, with mean zero, of $q(t,\tau,t-\theta)-V(\tau,\theta)$; it is smooth and bounded with its derivatives. The variable $y=\theta-\eps^2\mathfrak p(t,\eps^2t,\theta)$ is $O(\eps^2)$-close to $\theta$ in $C^2$ and satisfies
+\[ \frac{dy}{d\tau}=V(\tau,y)+\eps\,\varrho_1(\tau,y) \]
+with $\varrho_1$ bounded in $C^1$ as a function of $y$. Let $X$ be the solution of $dX/d\tau=V(\tau,X)$ with $X(0)=y(0)$. Then $|y-X|\le C_T\eps$, and since $\dd y(T)/\dd y(0)=\exp\int_0^T(V_\theta+\eps\,\dd_y\varrho_1)(\tau,y(\tau))\,d\tau$,
+\[ \frac{\dd y(T)}{\dd y(0)}=\dd_\theta X_T(y(0))\,\bigl(1+O_T(\eps)\bigr). \]
+Since $\varphi=t-\theta$, we have $\dd\varphi(t_*)/\dd\varphi(0)=\dd\theta(t_*)/\dd\theta(0)$, which differs from the last quantity by a factor $1+O(\eps^2)$. For small $\eps$ it is at most $2C_We^{-2|c|L}\le1/K$ if $\theta(0)=-\varphi(0)$ is in an interval slightly smaller than $I_L$.
+\end{proof}
+
+\subsection{The principal part is a transport equation}
+For a real pair $r=(f,g)$ with the coefficients $f_n,g_n$ with respect to $\Ph_n$ let $v_n=(\om_nf_n+ig_n)/\sqrt{2\om_n}$, $n\ge0$. Then $f_n=\sqrt{2/\om_n}\,\re v_n$, $g_n=\sqrt{2\om_n}\,\im v_n$, and $\norm r_{\cX_k}=\sqrt2\,\norm v_{k+1/2}$ for all real $k$. We use the class $\cO^{-1}$ of matrices of Section~\ref{sec:est}, with bounds that are uniform in $t$; they map $h^{k-1}$ to $h^k$. For a smooth function $\alpha(z)$ let $\hat\alpha_m=[\alpha]_m$ be defined by \eqref{br}. So $\alpha(\sin^2\varphi)=\sum_{m\in\Z}\hat\alpha_me^{2im\varphi}$, and $\hat\alpha_m=\hat\alpha_{-m}$ decays faster than any power.
+
+\begin{lemma}\label{Lprin}
+Let $\alpha(t,z)$ be smooth on $[0,t_*]\times[0,1]$. (a) The system $r_t=\cL_\alpha r:=\bigl(\alpha g,\ \operatorname{div}(\alpha\nabla f)\bigr)$ is equivalent to
+\begin{equation}\label{prin}
+\dot v_n=-\frac i2\sum_{l\ge0}(\om_n+\om_l)\,\hat\alpha_{n-l}\,v_l+\sum_{l\ge0}\bigl(E_{nl}v_l+E'_{nl}\bar v_l\bigr),\qquad E,E'\in\cO^{-1} .
+\end{equation}
+(b) If $\chi(z)$ is smooth, the pair $\chi r=(\chi f,\chi g)$ has the coefficients $\sum_l\hat\chi_{n-l}v_l+\sum_l(E_{nl}v_l+E'_{nl}\bar v_l)$ with other matrices $E,E'\in\cO^{-1}$.
+\end{lemma}
+\begin{proof}
+Let $\alpha_{nl}=\ip{\Ph_n}{\alpha\Ph_l}$. We first show
+\begin{equation}\label{alnl}
+|\alpha_{nl}-\hat\alpha_{n-l}|\le C_R(1+n)^{-2}\bb{n-l}^{-R}\qquad\text{for every }R.
+\end{equation}
+Write $\alpha=\sum_{j\ge0}\alpha_jT_j(1-2z)$; the coefficients decay faster than any power. In the notation of the proof of Lemma~\ref{Lasy}, $\alpha_{nl}=\sum\alpha_jT_j(\sY)_{nl}$, and $T_j(\sY_0)_{nl}=\half\delta_{|n-l|,j}-\half\delta_{n+l+2,j}$ for $j\ge1$. $T_j(\sY)$ and $T_j(\sY_0)$ have the band width $j$, and by \eqref{tele} the entries of their difference are at most $C(1+j)^2(1+n)^{-2}$; for $j>n/2$ this is trivial. So the left side of \eqref{alnl} is at most $C(1+n)^{-2}\sum_{j\ge|n-l|}(1+j)^2|\alpha_j|+|\alpha_{n+l+2}|$.
+
+(a) From $\Delta\Ph_n=(36-\om_n^2)\Ph_n$ we get $\nabla\Ph_n\cdot\nabla\Ph_l=\half\Delta(\Ph_n\Ph_l)+\half(\om_n^2+\om_l^2-72)\Ph_n\Ph_l$. Hence
+\begin{gather*}
+\dot f_n=\sum_l\alpha_{nl}g_l,\qquad\dot g_n=-\sum_l\bigl[\half(\om_n^2+\om_l^2)\alpha_{nl}+\gamma_{nl}\bigr]f_l,\\
+\gamma_{nl}=\ip{\Ph_n}{(\half\Delta\alpha-36\alpha)\Ph_l},\qquad|\gamma_{nl}|\le C_R\bb{n-l}^{-R}.
+\end{gather*}
+Insert $f_l=(v_l+\bar v_l)/\sqrt{2\om_l}$ and $g_l=-i\sqrt{\om_l/2}\,(v_l-\bar v_l)$:
+\[ \dot v_n=-\frac i4\sum_l\frac{(\om_n+\om_l)^2}{\sqrt{\om_n\om_l}}\,\alpha_{nl}v_l-\frac i4\sum_l\frac{(\om_n-\om_l)^2}{\sqrt{\om_n\om_l}}\,\alpha_{nl}\bar v_l-\frac i2\sum_l\frac{\gamma_{nl}}{\sqrt{\om_n\om_l}}\,(v_l+\bar v_l) . \]
+The last two sums have matrices in $\cO^{-1}$, since $\om_n-\om_l=2(n-l)$. In the first one $\frac{\om_n+\om_l}{2\sqrt{\om_n\om_l}}=\bigl(1+\frac{(n-l)^2}{\om_n\om_l}\bigr)^{1/2}$, so replacing $\frac14(\om_n+\om_l)^2(\om_n\om_l)^{-1/2}$ by $\half(\om_n+\om_l)$ costs at most $C(n-l)^2(\om_n^{-1}+\om_l^{-1})$, and replacing $\alpha_{nl}$ by $\hat\alpha_{n-l}$ costs, by \eqref{alnl}, a matrix in $\cO^{-1}$.
+
+(b) The coefficients are $\half\sum_l\chi_{nl}\bigl[\bigl(\sqrt{\om_n/\om_l}+\sqrt{\om_l/\om_n}\bigr)v_l+\bigl(\sqrt{\om_n/\om_l}-\sqrt{\om_l/\om_n}\bigr)\bar v_l\bigr]$. The first bracket is $2+O(\bb{n-l}^2/(\om_n\om_l))$, the second one $2(n-l)/\sqrt{\om_n\om_l}$. Use \eqref{alnl} for $\chi$.
+\end{proof}
+The function $w=\sum_{n\in\Z}w_ne^{i\om_n\varphi}$ on $\R/\pi\Z$ satisfies
+\begin{equation}\label{wt}
+w_t+\alpha w_\varphi+\half\alpha_\varphi w=0,\qquad\alpha=\alpha(t,\sin^2\varphi),
+\end{equation}
+if and only if $\dot w_n=-\frac i2\sum_{l\in\Z}(\om_n+\om_l)\hat\alpha_{n-l}w_l$. (Here $\om_n=2n+6$ for all $n\in\Z$, and $\om_l+\half(\om_n-\om_l)=\half(\om_n+\om_l)$.) So \eqref{prin} is a transport along the rays, up to order $-1$.
+
+\subsection{The terms in which the packet changes the metric}
+The packet also changes the functions $\beta,\cM,\delta$ that multiply the big solution. These terms are of the same order in derivatives as the packet itself, but they are integrals over an oscillating function.
+
+\begin{lemma}\label{Lexch}
+Let $U^*$ be smooth on $[0,t_*]$, $\norm{U^*}_{\cX_8}<c_0$, and let $r_M$, $M\in\N$, be smooth pairs, continuous in $t\in[0,t_*]$, with
+\[ \sup_{t,M}M^\sigma\norm{r_M(t)}_{\cX_0}<\infty,\qquad\sup_t\norm{r_M(t)}_{\cX_8}\to0,\qquad M^\sigma r_M(t)\to0\ \text{ weakly in }\cX_0\text{ for every }t. \]
+Let $D_M$ be the sum of the norms of $\beta(U^*+r_M)-\beta(U^*)$ in $H^1$ and of $\beta_z,\cM,\delta$, each at $U^*+r_M$ minus the same at $U^*$, in $L^2$. Then $\int_0^{t_*}D_M\,dt=o(M^{-\sigma})$.
+\end{lemma}
+\begin{proof}
+Write $r=(f,g)$ for $r_M(t)$, $\nu_0=\norm r_{\cX_0}$, $\ka=\norm r_{\cX_8}\le1$, and $N(F)=z(1-z)F_z+(1-3z)F$. The norm of $L^2(S^{13})$ is that of $L^2(z^3(1-z)^2dz)$ up to a constant, and $z(1-z)|f_z|=\half\sqrt{z(1-z)}\,|\nabla f|$. Put
+\[ \mathsf p=\sqrt{z(1-z)}\,|\nabla f|+z(1-z)|g| . \]
+By \eqref{rr} the difference of $\mathsf r'$ is $\ell_1+\ell_2$ with $\ell_1=8N(F^*)N(f)+2z(1-z)G^*g$ and $\ell_2=4N(f)^2+z(1-z)g^2$. So $|\ell_1|\le C(\mathsf p+|f|)$, and $|\ell_2|\le C\ka(\mathsf p+|f|)$ because $f,\nabla f,g$ are bounded by $C\ka$.
+
+\emph{Two integrals.} Let $\mathfrak I\rho(z)=\int_z^1y(1-y)^3|\rho|\,dy$ and $\mathfrak J\rho(z)=z^{-3}\int_0^zy^2(1-y)|\rho|\,dy$. The Cauchy--Schwarz inequality with the measure $y^3(1-y)^2dy$ gives
+\begin{equation}\label{IJ}
+\mathfrak I\mathsf p(z)\le C\nu_0,\qquad\mathfrak If(z)\le C(1+|\log z|)^{1/2}\norm f_{L^2},\qquad\mathfrak J\mathsf p(z)\le Cz^{-3/2}\nu_0,
+\end{equation}
+and $\norm{\mathfrak J\rho}_{L^2}\le C\norm\rho_{L^2}$ by Lemma~\ref{Lmet}(a). For instance $y^2(1-y)\sqrt{y(1-y)}=y^{3/2}(1-y)\cdot y(1-y)^{1/2}$ and $\int_0^zy^2dy=\frac{z^3}3$. The functions $z^{-3/2}$ and $|\log z|^{1/2}$ are in $L^2(z^3(1-z)^2dz)$.
+
+\emph{Linear parts.} By \eqref{metricfun} the difference of $\delta$ is $\dot\delta+O(\ka)(\mathfrak I\mathsf p+\mathfrak If)$ with $\dot\delta(z)=\int_z^1y(1-y)^3\ell_1dy$, and it is bounded by $C\ka$. The difference of $e^{-\delta}\mathsf r$ is
+\[ \ell_3+O(\ka)\bigl(\mathsf p+|f|+\mathfrak I\mathsf p+\mathfrak If\bigr),\qquad\ell_3=e^{-\delta^*}\bigl(\ell_1+\mathsf k^*f-\mathsf r^*\dot\delta\bigr), \]
+with a smooth function $\mathsf k^*$. So the difference of $\cM$ is $\dot\cM$ up to an error of norm $C\ka\nu_0$ in $L^2$, where $\dot\cM=z^{-3}\int_0^zy^2(1-y)\ell_3dy$. By \eqref{metricfun} and \eqref{bz} the differences of $\beta$ and $\beta_z$ are, up to errors $O(\ka\nu_0)$ in $L^2$, combinations of $\dot\delta,\dot\cM,f$ with bounded coefficients. Since $\nabla\beta=\beta_z\nabla z$, we get
+\[ D_M\le C\bigl(\norm{\dot\delta}_{L^2}+\norm{\dot\cM}_{L^2}+\norm f_{L^2}\bigr)+C\ka\nu_0 . \]
+$\ka\to0$ uniformly in $t$, so the last term is $o(M^{-\sigma})$.
+
+\emph{Weak convergence.} Fix $t$ and let $(\hat f,\hat g)=M^\sigma r_M(t)$, a sequence that is bounded in $\cX_0$, that is in $H^1\times L^2$, and tends weakly to zero. By Rellich's theorem $\hat f\to0$ in $L^2$. For fixed $z\in(0,1)$ the number $\dot\delta(z)$ is, by \eqref{IJ}, a bounded linear functional on $\cX_0$; so it tends to zero, and by \eqref{IJ} and dominated convergence $\dot\delta\to0$ in $L^2$. In $\dot\cM$ the terms with $\hat f$ and with $\dot\delta$ tend to zero in $L^2$ because $\mathfrak J$ is bounded in $L^2$. The terms with $z(1-z)\hat f_z$ and with $\hat g$ are for fixed $z$ bounded linear functionals, dominated by $Cz^{-3/2}$; so they tend to zero in $L^2$ as well. Hence $M^\sigma D_M(t)\to0$ for every $t$. These numbers are bounded uniformly in $t$ and $M$, and dominated convergence in $t$ gives the claim.
+\end{proof}
+
+\begin{remark}[a second proof, with a rate]\label{Rrate}
+The compactness argument can be replaced by an estimate. For smooth $r=(f,g)$ with small $\norm r_{\cX_8}$ let $D$ be defined for $r$ as $D_M$ for $r_M$. Then
+\[ D\le C\bigl(\norm f_{L^2}+\norm g_{H^{-1}}+\norm r_{\cX_8}\norm r_{\cX_0}\bigr), \]
+and for the packets of Proposition~\ref{Ppack} this gives $D_M\le C(M^{-\sigma-1}+M^{8-2\sigma})$.
+Indeed, in $\dot\delta$ and $\dot\cM$ we integrate the terms with $z(1-z)f_z$ by parts; what remains is $f$ times a bounded function, and $\mathfrak If$, $\mathfrak Jf$. The terms with $g$ are $\int_z^12y^2(1-y)^4G^*g\,dy$ in $\dot\delta$ and $z^{-3}\int_0^z2y^3(1-y)^2e^{-\delta^*}G^*g\,dy$ in $\dot\cM$. For $h\in L^2(S^{13})$ their scalar products with $h$ are $\ip g{k_1}$ and $\ip g{k_2}$ with
+\[ k_1(y)=\frac{2(1-y)^2}y\,G^*\int_0^yz^3(1-z)^2h\,dz,\qquad k_2(y)=2e^{-\delta^*}G^*\int_y^1(1-z)^2h\,dz . \]
+By the Cauchy--Schwarz inequality the two integrals are at most $Cy^2\norm h$ and $Cy^{-1}\norm h$, and their derivatives are $y^3(1-y)^2h$ and $-(1-y)^2h$. Hence $\norm{k_1}_{H^1}+\norm{k_2}_{H^1}\le C\norm h$, and the two terms are at most $C\norm g_{H^{-1}}$ in $L^2$. With this estimate Step~3 below gives $\sup\norm y_{\cX_0}=O(M^{-\sigma-1}+M^{8-2\sigma})$.
+\end{remark}
+
+\subsection{Packets on a given solution}
+\begin{proposition}\label{Ppack}
+Let $U^*$ be a smooth solution of \eqref{E} on $[0,t_*]$ with $\norm{U^*}_{\cX_8}<\half c_0$, let $J$ be an open interval on which $\Psi_{t_*}'\le1/K$, and let $\sigma>8$, $\eta>0$. For all large $M\in\N$ there are smooth solutions $U^M$ of \eqref{E} on $[0,t_*]$ such that for $M\to\infty$
+
+(i) $\norm{U^M(0)-U^*(0)}_{\cX_\sigma}\to\eta$;
+
+(ii) $\sup_{[0,t_*]}\norm{U^M-U^*}_{\cX_m}\le CM^{m-\sigma}$ for every real $m\ge8$, with $C=C(U^*,t_*,\eta,m)$. In particular this difference tends to zero in $\cX_m$ for every $m<\sigma$;
+
+(iii) $\liminf\norm{U^M(t_*)-U^*(t_*)}_{\cX_\sigma}\ge(K/2)^{\sigma+1/2}\,\eta$.
+
+\noindent$\eta$ need not be small. (i) to (iii) also hold if the data $U^*(0)+r_M(0)$ of the proof are replaced by $U^*(0)+\chi r_M(0)$ with a smooth function $\chi(z)$ such that $\chi(\sin^2\varphi)=1$ on $J$.
+\end{proposition}
+\begin{proof}
+The constants $C$ may depend on $U^*,t_*,\eta$ and $\zeta$, but not on $M$.
+
+\emph{Step 1: the packet.} Let $\zeta$ be smooth with support in $J$ and $\frac1\pi\int_0^\pi|\zeta|^2d\varphi=1$. Put
+\begin{equation}\label{wdef}
+w(t,\Psi_t(\varphi))=\Psi_t'(\varphi)^{-1/2}\,\zeta(\varphi)\,e^{i\om_M\varphi} .
+\end{equation}
+Since $\dd_t\Psi_t'=\alpha_\varphi\Psi_t'$, this is a solution of \eqref{wt}, and $\frac1\pi\int|w|^2d\varphi=\sum_n|w_n|^2=1$ for all $t$. With $\vartheta_t=\Psi_t^{-1}$ the phase of the integrand of $w_n=\frac1\pi\int w\,e^{-i\om_n\varphi}d\varphi$ is $\om_M\vartheta_t(\varphi)-\om_n\varphi$, with the derivative $\om_M\vartheta_t'-\om_n$. As in the proof of Lemma~\ref{Lpacket} repeated integration by parts gives $|w_n(t)|\le C_R(|n|+M)^{-R}$ for every $R$, unless $\om_n$ lies between two fixed positive multiples of $\om_M$. At $t=t_*$ we have $\vartheta_{t_*}'\ge K$ on the support, so
+\begin{equation}\label{high}
+\sum_{\om_n\le K\om_M/2}|w_n(t_*)|^2\to0,\qquad\sum_{\om_n>K\om_M/2}|w_n(t_*)|^2\to1 .
+\end{equation}
+Let $r_M=(f_M,g_M)$ be the pair that belongs to $v_n=\mathsf c_Mw_n$, $n\ge0$, with $\mathsf c_M=\eta\,\om_M^{-\sigma-1/2}/\sqrt2$. Then
+\begin{equation}\label{P1}
+\begin{gathered}
+\norm{r_M(t)}_{\cX_k}\le C_kM^{k-\sigma}\ \text{ for every real }k,\qquad\norm{r_M(0)}_{\cX_\sigma}\to\eta,\\
+\dd_tr_M=\cL_\alpha r_M+\varrho_M,\qquad\norm{\varrho_M}_{\cX_0}\le CM^{-\sigma-1} .
+\end{gathered}
+\end{equation}
+The second statement holds because $w_n(0)$ is concentrated at bounded $|n-M|$; the third one is Lemma~\ref{Lprin}(a) (the terms with $l<0$ in the equation for $w_n$, $n\ge0$, are $O(M^{-R})$ for every $R$), since $\norm{Ev}_{1/2}+\norm{E'\bar v}_{1/2}\le C\norm v_{-1/2}$. For fixed $n$ and $t$ the coefficients $M^\sigma w_n(t)\mathsf c_M$ tend to zero, so $M^\sigma r_M(t)\to0$ weakly in $\cX_0$. Thus $r_M$ satisfies the assumptions of Lemma~\ref{Lexch}.
+
+\emph{Step 2: the solution $U^M$ exists on $[0,t_*]$.} Let $U=U^M$ be the solution with the data $U^*(0)+r_M(0)$ and $E=U-U^*$. As in \eqref{eeq}
+\begin{equation}\label{Eeq2}
+\begin{aligned}
+E_t={}&\La_1E+40\bigl(0,(1-z)^2(U+U^*)_FE_F\bigr)+\cA(\beta(U))E\\
+&+\cA\bigl(\beta(U)-\beta(U^*)\bigr)U^*+\cN_3(U)-\cN_3(U^*) .
+\end{aligned}
+\end{equation}
+As long as $\norm E_{\cX_8}<\half c_0$, Lemmas~\ref{Lmet} and~\ref{Lskew} with $m=8$ give $\frac d{dt}\norm E_{\cX_8}\le C\norm E_{\cX_8}$; here the term with the factor $U^*$ is bounded in $\cX_8$ by $C\norm{\beta(U)-\beta(U^*)}_{H^9}$, because $U^*$ is smooth. So $\norm{E(t)}_{\cX_8}\le e^{Ct_*}CM^{8-\sigma}$, which tends to zero. By Lemma~\ref{Lex} $U$ exists and is smooth on $[0,t_*]$, and for even $k\ge8$ $\norm U_{\cX_k}\le C_k\norm{U(0)}_{\cX_k}\le C_k(1+M^{k-\sigma})$. So $\norm E_{\cX_k}\le C_kM^{k-\sigma}$ for even $k\ge\sigma$, and for $k=8$. Interpolation between $8$ and a large $k$ gives (ii). (i) is contained in \eqref{P1}.
+
+\emph{Step 3: comparison in $\cX_0$.} Let $y=U-U^*-r_M$, so $y(0)=0$. We have $\cL_\alpha r=\La_1r+\cA(\beta(U^*))r+(0,36\alpha f)$. From \eqref{Eeq2} and \eqref{P1}
+\begin{equation}\label{yeq2}
+\begin{aligned}
+y_t={}&\La_1y+\cA(\beta(U))y+\cA(\mathfrak d)(r_M+U^*)+40\bigl(0,(1-z)^2(U+U^*)_F(y+r_M)_F\bigr)\\
+&+\cN_3(U)-\cN_3(U^*)-(0,36\alpha f_M)-\varrho_M,\qquad\mathfrak d=\beta(U)-\beta(U^*) .
+\end{aligned}
+\end{equation}
+Take the scalar product with $y$ in $\cX_0$. $\La_1$ is skew, and the second term gives at most $C\norm y_{\cX_0}^2$ by Lemma~\ref{Lskew} with $m=0$. Let $D_M$ be as in Lemma~\ref{Lexch}. Comparing first $U$ with $U^*+r_M$, by the last statement of Lemma~\ref{Lmet}, and then $U^*+r_M$ with $U^*$, we have $\norm{\mathfrak d}_{H^1}\le C\norm y_{\cX_0}+D_M$. For the third term
+\[ \norm{\cA(\mathfrak d)(r_M+U^*)}_{\cX_0}\le C\norm{\mathfrak d}_{H^1}\bigl(\norm{(r_M+U^*)_F}_{C^2}+\norm{(r_M+U^*)_G}_{C^1}\bigr)\le C\norm{\mathfrak d}_{H^1}, \]
+because $H^9\subset C^2$, $H^8\subset C^1$ on $S^{13}$ and $\norm{r_M}_{\cX_8}\to0$. In the same way $\norm{\cN_3(U)-\cN_3(U^*)}_{\cX_0}\le C(\norm y_{\cX_0}+D_M+\norm{f_M}_{L^2})$: compare again with $U^*+r_M$ and look at the three terms of $\cN_3$ in \eqref{E2}. The remaining terms are at most $C(\norm y_{\cX_0}+\norm{f_M}_{L^2}+M^{-\sigma-1})$, and $\norm{f_M}_{L^2}\le\norm{r_M}_{\cX_{-1}}\le CM^{-\sigma-1}$. Altogether
+\[ \frac d{dt}\norm y_{\cX_0}\le C\norm y_{\cX_0}+C\bigl(D_M(t)+M^{-\sigma-1}\bigr),\qquad\text{so}\qquad\sup_{[0,t_*]}\norm y_{\cX_0}=o(M^{-\sigma}) \]
+by Lemma~\ref{Lexch} and Gronwall's inequality.
+
+\emph{Step 4: from $\cX_0$ to $\cX_\sigma$.} Let $v^y$ be the sequence that belongs to $y(t_*)$. $\norm{v^y}_{1/2}=o(M^{-\sigma})$, so on the modes with $\om_n>\half K\om_M$ the $\ell^2$ norm of $v^y$ is $o(M^{-\sigma-1/2})=o(\mathsf c_M)$. By \eqref{high} the $\ell^2$ norm of $\mathsf c_Mw(t_*)+v^y$ on these modes is $\mathsf c_M(1+o(1))$. Hence
+\[ \norm{U^M(t_*)-U^*(t_*)}_{\cX_\sigma}\ge\sqrt2\,\bigl(\half K\om_M\bigr)^{\sigma+1/2}\mathsf c_M\,(1-o(1))=(K/2)^{\sigma+1/2}\,\eta\,(1-o(1)) . \]
+This is (iii).
+
+\emph{The last statement.} $(1-\chi(\sin^2\varphi))w(0,\varphi)=0$. By Lemma~\ref{Lprin}(b) the pair $(1-\chi)r_M(0)$ has a norm of at most $C_kM^{k-\sigma-1}$ in every $\cX_k$. So nothing changes in Step 2, and in Step 3 $\norm{y(0)}_{\cX_0}\le CM^{-\sigma-1}$.
+\end{proof}
+
+\subsection{End of the proof}
+\begin{proof}[Proof of Theorem \ref{T4}]
+The norm of $\cX_\sigma$ increases with $\sigma$, since $\om_n\ge6$. So we may assume $8\le\sigma'<\sigma$. Let $K=2(8/\nu^2)^{2/(2\sigma+1)}$, so that $(K/2)^{\sigma+1/2}=8/\nu^2$. Take $U^*$ from Proposition~\ref{Pblue} with an integer $m\ge\sigma$ and with $\eps$ so small, depending on $K$, that $C_m\eps\le\nu/8$ and $C_m\eps<\half c_0$. This fixes $t_*$, which depends on $\sigma$ and $\nu$ only. Take $U=U^M$ from Proposition~\ref{Ppack} with $\eta=\nu/2$. For large $M$, depending on $\sigma'$,
+\begin{gather*}
+\norm{U(0)}_{\cX_\sigma}\le\tfrac\nu8+\tfrac\nu2+o(1)\le\nu,\qquad\sup_{[0,t_*]}\norm U_{\cX_{\sigma'}}\le\tfrac\nu8+o(1)\le\nu,\\
+\norm{U(t_*)}_{\cX_\sigma}\ge\frac8{\nu^2}\cdot\frac\nu2\,(1-o(1))-\frac\nu8\ge\frac1\nu .
+\end{gather*}
+By \eqref{metricfun} $|\delta|+|1-A|\le C\norm U_{\cX_8}^2\le C(C_m\eps+o(1))^2$, which is less than $\nu$ if $\eps$ was chosen small enough.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{C6}]
+(a) Apply Theorem~\ref{T4} with $\nu'\le\nu$ and let $\nu'\to0$. (b) For even $\sigma\ge8$ Lemma~\ref{Lex} gives $\norm{U(t)}_{\cX_\sigma}\le e^{Ct}\norm{U(0)}_{\cX_\sigma}$ as long as $\norm U_{\cX_8}<c_0$; this is the continuity at $0$ for a fixed time. By (a) it is not uniform in time. (c) is explained in the statement; see also Section~\ref{sec:T3}. (d) Let $\nu'<\nu$ be so small that $\nu'<\half c_0$. The data of Theorem~\ref{T4} for $\nu'$ and some $\sigma'\in[8,\sigma)$ belong to the set. Let $U$ be the solution for an arbitrary element of the set, $t$ the time that belongs to it, and $m\ge\sigma$ even. The argument of Step~2 above, with $U$ in place of $U^*$, on $[0,t]$ and in $\cX_m$, shows that solutions whose data are close to $U(0)$ in $\cX_m$ stay close to $U$ in $\cX_m$ on $[0,t]$. All inequalities in the definition of the set are strict, so they persist.
+\end{proof}
+
+\begin{remark}\label{Rfeed}
+(1) \emph{Feedback of the packet on its own rays.} The equation contains the term $\cA(\mathfrak d)r_M$, in which $\mathfrak d$ has a part that is quadratic in the packet and multiplies its second derivatives. In the upper bounds (ii) it does no harm, because it is skew up to terms of lower order (Lemma~\ref{Lskew}). We do not estimate its effect in $\cX_\sigma$, and this is not necessary: the lower bound (iii) needs only the norm of $\cX_0$, where the term is at most $C\norm{\mathfrak d}_{H^1}\norm{r_M}_{\cX_8}=o(M^{-\sigma})$, and the fact that the linear packet sits at frequencies above $\half K\om_M$. This is where $\sigma>8$ is used: the packet has to be small in the norm that controls the solution.
+
+(2) \emph{The time.} $t_*=T/\eps^2$, where $T$ and $\eps$ depend only on $\sigma$ and $\nu$. We did not compute them. The time does not depend on the mode number $M$ of the packet, which is chosen after it. For even $\sigma$ and small $\nu$ the proof of Corollary~\ref{C4}(b) with $m=\sigma$ shows $t_*\ge c_\sigma/\nu^2$.
+
+(3) \emph{What is unstable.} The solution is a small smooth wave that carries a packet of very high frequency. The energy of the packet is of order $M^{-2\sigma}$ at all times. It is multiplied by a number that does not depend on $M$, and it remains negligible. Every fixed norm $\cX_m$, $m<\sigma$, stays small, for $M$ large depending on $m$. Only the norms that weigh high frequencies more strongly see the compression. The growth is an effect of the nonlinear terms, namely of the bending of the light rays by the wave.
+
+(4) \emph{Growth by a factor.} In Theorem~\ref{T3} the profile $U_*$ is fixed and $\eps\to0$; Theorem~\ref{T4} does not contain this statement. If the profile may depend on $\eps$, Propositions~\ref{Pblue} and~\ref{Ppack}, with a packet of the size of $U^*$, give growth from at most $\eps$ to at least $K\eps$ for every $\sigma>8$, every $K$ and every small $\eps$. So the number $s_0$ matters only for a fixed profile.
+
+(5) \emph{What is special here.} Proposition~\ref{Ppack} is not special to gravity: in every quasilinear wave equation of this kind a short packet is amplified by the compression of the rays of the solution that carries it. The point is that small smooth solutions with an arbitrarily large compression exist. Since $\Psi_t'=\exp\int_0^t\alpha_\varphi\,dt'$ along a ray, nothing would follow if the waves dispersed so fast that $\int\sup|\alpha_\varphi|\,dt$ stayed small. In an equation with shocks the compression would become infinite, but the solution itself would cease to be smooth. Here $\beta$ has one derivative more than its source, and the solution stays smooth on the times considered; all rays and all linear waves return after the same time $\pi$, so that delays of order $\eps^2$ add up over the time $\eps^{-2}$; and the exact resonance of Lemma~\ref{Llock} makes them add up to a compression by any factor, while the wave stays small in every fixed norm, if the ripple and $\eps$ are small depending on this factor and on the norm.
+\end{remark}
+
+\section{Proof of Theorem \ref{T5}: the curvature}\label{sec:T5}
+\emph{Frame components are local.} We use the frame $\hat e_0=A^{-1/2}e^\delta\dd_t$, $\hat e_x=A^{1/2}\dd_x$, $\hat e_i=\hat a_i^{-1}\xi_i$ of $\hat g$, where $\xi_i$ is dual to $\sigma_i$ and $\hat a_1=\hat a_2=\half\sin x\,e^B$, $\hat a_3=\half\sin x\,e^{-2B}$. By \eqref{f1} to \eqref{f3}
+\begin{equation}\label{localW}
+\begin{gathered}
+\hat e_0B=A^{1/2}P,\qquad e^\delta\dd_tA=-4sc\,A^2B'P,\\
+e^\delta\dd_tP=\frac1\mu(\mu AB')'-\delta'AB'-\frac43\,\frac{e^{-2B}-e^{-8B}}{s^2},
+\end{gathered}
+\end{equation}
+and $\delta'$, $A'$ are polynomials in $A,B',P,\cV(B)$ with coefficients depending on $x$. If $e^\delta\dd_tY=Y_1$, then $e^\delta\dd_tY'=Y_1'-\delta'Y_1$. The connection coefficients of the frame contain the lapse only through $\dd_x\log(A^{1/2}e^{-\delta})$. So on a slice all frame components of $\hat\nabla^j\hat W$ are functions of $x$, $A^{\pm1/2}$, $\dd_x^iB$ ($i\le j+2$) and $\dd_x^iP$ ($i\le j+1$) at the same point; $\delta$ itself and time derivatives do not appear. They vanish for $B=P=0$, $A=1$. Give $A$, $B$, $B'$ and $P$ the weight $0$ and every further derivative the weight $1$. Then $\dd_x$ and $e^\delta\dd_t$ raise the weight by at most $1$ ($A'$ has the weight $0$), $\hat W$ has a weight of at most $1$, and $\hat\nabla^j\hat W$ has a weight of at most $j+1$. So $\dd_x^{j+2}B$ and $\dd_x^{j+1}P$ occur only linearly, with coefficients of weight $0$.
+
+\emph{One component.} Let $a_3=\hat a_3/\cos x$ and $e_x=\cos x\,\hat e_x$. Since $g$ is an Einstein metric, its Weyl tensor has the component
+\[ W(e_x,e_3,e_x,e_3)=1-\frac{(\nabla^2a_3)(e_x,e_x)}{a_3}=2\cos^2\!x\,A\,B''+\dots, \]
+where $\nabla^2$ is the Hessian of the metric in the $(t,x)$ plane and the dots contain only $x,A,B$ and first derivatives of $B$, and $P$. The component of $\hat W$ in the frame of $\hat g$ is $\cos^{-2}x$ times this. Hence on a compact part $\mathsf R$ of $(0,\frac\pi2)$
+\begin{equation}\label{topW}
+(\hat\nabla^k\hat W)(\hat e_x,\dots,\hat e_x;\hat e_x,\hat e_3,\hat e_x,\hat e_3)=2A^{1+k/2}\,\dd_x^{k+2}B+\Xi_k,
+\end{equation}
+and $\Xi_k$ contains only $x$, $A$, $\dd_x^iB$ with $i\le k+1$ and $\dd_x^iP$ with $i\le k$.
+
+\emph{Set-up.} Let $k\ge8$, $\sigma=k+1$, and let $U^*$ be the solution of Proposition~\ref{Pblue} for a number $K$ and a large $m$. Choose a point $\varphi_*\in J$ and times $t_0\in[0,2\pi]$, $t_1\in[t_*-2\pi,t_*]$ at which the ray from $\varphi_*$ is at $\frac\pi4$ modulo $\pi$. Since $\dd_\varphi\alpha=O(\eps^2)$, the map $\Psi_{t_1}\circ\Psi_{t_0}^{-1}$ has a derivative of at most $2/K$ near $\frac\pi4$. We use Proposition~\ref{Ppack} on $[t_0,t_1]$, with $K/2$ in place of $K$, with an interval $J'$ around $\frac\pi4$ so small that it and its image at the time $t_1$ lie in $(\frac\pi8,\frac{3\pi}8)$, and with the data $U^*(t_0)+\chi r_M(t_0)$, where $\chi=1$ for $x\in[\frac\pi8,\frac{3\pi}8]$ and $\chi=0$ outside $\mathsf R=[\frac\pi{16},\frac{7\pi}{16}]$. Constants $C_k,c_k>0$ below depend only on $k$ (and on $m$).
+
+\emph{The time $t_0$.} On $\mathsf R$ the Gagliardo--Nirenberg inequalities for products of derivatives of $B'$ and $P$ of total order at most $j+1$, and the smallness of $B'$, $P$ in the sup norm, give
+\begin{align*}
+\norm{\hat\nabla^j\hat W}_{L^2(\mathsf R)}&\le C\bigl(\norm B_{H^{k+2}(\mathsf R)}+\norm P_{H^{k+1}(\mathsf R)}+\sup|1-A|\bigr)\\
+&\le C_k\bigl(\norm{U^M(t_0)}_{\cX_\sigma}+\eps\bigr)\le C_k(\eta+\eps)+o(1)\qquad(j\le k).
+\end{align*}
+Outside $\mathsf R$ we have $F=F^*$, $G=G^*$ at $t_0$. Near the centre $A$ is the same as for $U^*$, because $(1-A)/h=\int_0^x2\mu e^{\delta(x)-\delta(x')}(B'^2+P^2+\cV)dx'$ depends only on the data inside; so $\hat\nabla^j\hat W$ is the same as for $U^*$. Near infinity $\delta$ is the same, and $(1-A)/h$ differs from its value for $U^*$ by $e^{\delta}$ times a number that tends to zero for $M\to\infty$. There $\hat g$ and its time derivatives are smooth functions of the point up to $x=\frac\pi2$ that depend smoothly on this number, so $\hat\nabla^j\hat W$ tends to its value for $U^*$, uniformly. Finally $|\hat\nabla^j\hat W|\le C_k\eps$ for $U^*$, because in smooth coordinates $\hat g$ and its derivatives up to the order $k+2$ differ from those of anti-de Sitter space by at most $C\norm{U^*}_{\cX_m}$ if $m$ is large. Together $\mathcal W_k(t_0)\le C_k(\eta+\eps)+o(1)$.
+
+\emph{The time $t_1$.} By Proposition~\ref{Ppack}(ii) $U^M-U^*\to0$ in $\cX_k$, since $k<\sigma$. So in \eqref{topW} $\Xi_k$ tends in $L^2(\mathsf R)$ to its value for $U^*$, and $A$ tends to $A^*$ uniformly. (In a product of derivatives in $\Xi_k$ at most one factor $\dd_x^iB$ or $\dd_x^{i-1}P$ has $i=k+1$, because the weight is at most $k+1$ and $k\ge8$; the other factors converge uniformly.) So
+\[ \mathcal W_k(t_1)\ge c_k\norm{\dd_x^{k+2}(B^M-B^*)}_{L^2(\mathsf R)}-C_k\eps-o(1)\ge c_k\norm{\La^{\sigma+1}\bigl(\chi(F^M-F^*)\bigr)}-C_k\eps-o(1) . \]
+Here we used $B=\mathsf wF$, $\sigma+1=k+2$ and again the convergence of lower norms. Let $\Pi_>$ be the projection to the modes with $\om_n>\frac14K\om_M$. The last norm is at least $(\frac14K\om_M)^\sigma\norm{\Pi_>\La(\chi(F^M-F^*))}$. We have $F^M-F^*=f_M+y_F$, where $\norm{y_F}_{H^1}=o(M^{-\sigma})$, and at the time $t_1$ $\chi f_M=f_M+O(M^{-\sigma-1})$ in $H^1$ by Lemma~\ref{Lprin}(b), because $\chi(\sin^2\varphi)=1$ on the support of $w(t_1)$. Further
+\[ \norm{\Pi_>\La f_M}^2=\mathsf c_M^2\sum2\om_n(\re w_n)^2=\mathsf c_M^2\Bigl(\sum\om_n|w_n|^2+\re\sum\om_nw_n^2\Bigr)\qquad(\om_n>\tfrac14K\om_M). \]
+By \eqref{high} the first sum is at least $\frac14K\om_M(1-o(1))$. In the second one we may sum over all $n\in\Z$, up to an error $O(M^{-R})$, and $\sum_{n\in\Z}\om_nw_n^2=\frac1\pi\int_0^\pi(-iw_\varphi)(\varphi)\,w(-\varphi)\,d\varphi=0$, because the support of $w(t_1)$ is in $(\frac\pi8,\frac{3\pi}8)$ and does not meet its mirror image. With $\mathsf c_M^2=\half\eta^2\om_M^{-2\sigma-1}$ we get
+\[ \mathcal W_k(t_1)\ge c_k\,(K/4)^{k+3/2}\,\eta-C_k\eps-o(1) . \]
+
+\emph{End.} Given $\nu$, let $\eta=\nu/(4C_k)$, then $K$ so large that $c_k(K/4)^{k+3/2}\eta\ge2/\nu$, then $\eps$ small, then $M$ large. The bounds for $|1-A|$ and $|\delta|$ follow as in the proof of Theorem~\ref{T4}. Finally $|\hat W|\le C\norm{U^M}_{\cX_8}$ on every slice: in the frame components of $\hat W$ the only singular factors are powers of $s^{-1}$ at the centre. They multiply $B$, $B'$, $P$, $1-A$ and $A'$, and $B=s^2c^4F$, $P=s^2c^4G$, $1-A=O(s^4)$. So everything is bounded by the norms of $F$ in $C^2$ and of $G$ in $C^1$, and $H^9\subset C^2$, $H^8\subset C^1$ on $S^{13}$. A translation in $t$ gives the statement on $[0,t_1-t_0]$. \qed
+\section{Numerical illustrations}\label{sec:num}
+The computations of this section are in floating point and are not used in the proofs. They concern Theorem~\ref{T2} and the locked rays, not Theorem~\ref{T4}.
+
+\emph{Theorem \ref{T2}.} The equations \eqref{f1}, \eqref{f2} were integrated without averaging in the basis $e_0,\dots,e_{21}$, from the data $\eps\,U_1(0,0)$ with $a_0=1$, $a_1=0.3$, $a_3=0.1\,i$, up to $T/\eps^2$ with $T=0.0503$. Let $\mathsf D(\eps)$ be the largest distance to $\eps\,U_1(t,\eps^2t)$ in the norm of $\cX_2$ at twenty times. In the control all coefficients $G$ were divided by two.
+\begin{center}\small
+\begin{tabular}{rrcccc}
+\hline
+$\eps$ & $T/\eps^2$ & $\mathsf D/(\eps\norm{U_1(0,0)}_{\cX_2})$ & $\mathsf D(2\eps)/\mathsf D(\eps)$ & control: $\mathsf D/(\eps\norm{U_1(0,0)}_{\cX_2})$ & control: quotient\\
+\hline
+$0.02$ & $126$ & $0.0913$ & & $1.10$ & \\
+$0.01$ & $503$ & $0.0499$ & $3.66$ & $1.13$ & $1.95$\\
+$0.005$ & $2011$ & $0.0261$ & $3.82$ & $1.15$ & $1.98$\\
+\hline
+\end{tabular}
+\end{center}
+An error of order $\eps^2$ gives the quotient $4$ in the limit, wrong coefficients give $2$.
+
+\emph{The locked rays.} The resonant system with the modes $0,\dots,24$ was integrated from $\sA+\epsilon b(0)$, without the term of second order, together with $36$ rays. The table compares the smallest value of $\log\dd_\theta X_t$ among them with the prediction $-2|c|L$, $L=\epsilon t$, $c=2.09215$, of Lemma~\ref{Llock}.
+\begin{center}\small
+\begin{tabular}{rcccc}
+\hline
+$\epsilon$ & $L=1$ & predicted & $L=2$ & predicted\\
+\hline
+$0.01$ & $-3.638$ & $-4.184$ & $-6.467$ & $-8.369$\\
+$0.005$ & $-4.095$ & $-4.184$ & $-8.088$ & $-8.369$\\
+$0.0025$ & $-4.161$ & $-4.184$ & $-8.310$ & $-8.369$\\
+\hline
+\end{tabular}
+\end{center}
+For $\epsilon=0.0025$ and $L=2$ the light rays, and with them a short wave, are compressed by a factor of about $4000$. The moduli $|c_n|$ deviate from $|\sA_n+\epsilon b_n|$ by less than $40\,\epsilon^2$ up to $t=800$, in agreement with Lemma~\ref{Llong}. For larger $\epsilon$ the terms of order $\epsilon^2$ detune the resonance.
+
+\section{Programs and status}\label{sec:prog}
+The programs are public:\\ \url{https://github.com/arhancanli/quantavane-ads5-instability-high-norms}, folder \texttt{programs}.\\ Each ends with the line \texttt{RESULT ALL CHECKS PASSED} if all its checks hold.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \texttt{certificate.py} with \texttt{coefficients\_a.py}: the certificate of Section~\ref{sec:cert}.
+\item \texttt{independent\_check.py} with \texttt{coefficients\_b.py}: the second program of Section~\ref{sec:c5}; it also tests Proposition~\ref{Pppp} and \eqref{ab} in exact fractions for all mode numbers up to $6$, and Lemma~\ref{Lasy} for six pairs $(j,k)$.
+\item \texttt{vanishing\_coefficients.py}: a third test, with the standard library only, of the metric part of Proposition~\ref{Pppp} from the equations \eqref{E}, for the types $(+++)$ and $(+--)$, and of \eqref{bz} and the linearised \eqref{f3}, with three controls that must give non-zero numbers. The other parts vanish by their degree.
+\item \texttt{approximation\_test.py}, \texttt{locked\_ray.py}: the tables of Section~\ref{sec:num}.
+\end{itemize}
+
+\smallskip\noindent\textbf{Status.} This is a preprint. It has not been peer reviewed. AI tools were used for assistance in all parts of this work: the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BBGLL} V.~Balasubramanian, A.~Buchel, S.~R.~Green, L.~Lehner, S.~L.~Liebling, Holographic thermalization, stability of anti--de Sitter space, and the Fermi--Pasta--Ulam paradox, Phys.\ Rev.\ Lett.\ 113 (2014) 071601, arXiv:1403.6471.
+\bibitem{BGL} D.~Bambusi, M.~Guardia, B.~Langella, Growth of Sobolev norm for NLS with a multiplicative potential, arXiv:2612.26677.
+\bibitem{BLS} M.~Berti, B.~Langella, D.~Silimbani, Time periodic solutions of completely resonant Klein--Gordon equations on $\mathbb S^3$, arXiv:2308.05678.
+\bibitem{BCEI} A.~Biasi, B.~Cownden, O.~Evnin, A.~Iturbe Jabaloyes, Coherent energy cascades in nonlinear disordered Hamiltonians, arXiv:2609.36009.
+\bibitem{BG} A.~Biasi, P.~G\'erard, Energy cascades and condensation via coherent dynamics in Hamiltonian systems, Commun.\ Math.\ Phys.\ 406 (2025) 264, arXiv:2412.03663.
+\bibitem{BCS} P.~Bizo\'n, T.~Chmaj, B.~G.~Schmidt, Critical behavior in vacuum gravitational collapse in 4+1 dimensions, Phys.\ Rev.\ Lett.\ 95 (2005) 071102, arXiv:gr-qc/0506074.
+\bibitem{BMR} P.~Bizo\'n, M.~Maliborski, A.~Rostworowski, Resonant dynamics and the instability of anti--de Sitter spacetime, Phys.\ Rev.\ Lett.\ 115 (2015) 081103, arXiv:1506.03519.
+\bibitem{BR} P.~Bizo\'n, A.~Rostworowski, On weakly turbulent instability of anti-de Sitter space, Phys.\ Rev.\ Lett.\ 107 (2011) 031102, arXiv:1104.3702.
+\bibitem{BR5} P.~Bizo\'n, A.~Rostworowski, Gravitational turbulent instability of AdS$_5$, Acta Phys.\ Polon.\ B 48 (2017) 1375, arXiv:1710.03438.
+\bibitem{CS2} A.~Chatzikaleas, J.~Smulevici, Nonlinear periodic waves on the Einstein cylinder, Anal.\ PDE 17 (2024) 2311--2378, arXiv:2201.05447.
+\bibitem{CS1} A.~Chatzikaleas, J.~Smulevici, Time periodic solutions and Nekhoroshev stability to non-linear massive Klein--Gordon equations in anti-de Sitter, arXiv:2304.12784.
+\bibitem{CS3} A.~Chatzikaleas, J.~Smulevici, On the Fourier analysis of the Einstein--Klein--Gordon system: limiting behaviour of the Fourier coefficients, arXiv:2611.30759.
+\bibitem{Ch} T.~Chen, Non-resonance of even-order sources and minimal-twist resonant chain for graviton modes in global AdS$_4$, entry for the problem PC-1685, Physics Commons, 29 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/12722}.
+\bibitem{CKSTT} J.~Colliander, M.~Keel, G.~Staffilani, H.~Takaoka, T.~Tao, Transfer of energy to high frequencies in the cubic defocusing nonlinear Schr\"odinger equation, Invent.\ Math.\ 181 (2010) 39--113, arXiv:0808.1742.
+\bibitem{CEV1} B.~Craps, O.~Evnin, J.~Vanhoof, Renormalization group, secular term resummation and AdS (in)stability, JHEP 10 (2014) 048, arXiv:1407.6273.
+\bibitem{CEV2} B.~Craps, O.~Evnin, J.~Vanhoof, Renormalization, averaging, conservation laws and AdS (in)stability, JHEP 01 (2015) 108, arXiv:1412.3249.
+\bibitem{DeSh} W.~Deng, K.~Shao, Acoustic focusing and endpoint norm inflation for the three-dimensional irrotational isentropic Euler equations, arXiv:2612.26881.
+\bibitem{DH} M.~Dafermos, G.~Holzegel, Dynamic instability of solitons in 4+1-dimensional gravity with negative cosmological constant, preprint, 2006 (cited from \cite{KM}, which quotes the conjecture).
+\bibitem{DHS} \'O.~J.~C.~Dias, G.~T.~Horowitz, J.~E.~Santos, Gravitational turbulent instability of anti-de Sitter space, Class.\ Quantum Grav.\ 29 (2012) 194002, arXiv:1109.1825.
+\bibitem{DS} \'O.~J.~C.~Dias, J.~E.~Santos, AdS nonlinear instability: moving beyond spherical symmetry, Class.\ Quantum Grav.\ 33 (2016) 23LT01, arXiv:1602.03890.
+\bibitem{DY} F.~V.~Dimitrakopoulos, I.-S.~Yang, Conditionally extended validity of perturbation theory: persistence of AdS stability islands, Phys.\ Rev.\ D 92 (2015) 083013, arXiv:1507.02684.
+\bibitem{Do} D.~Dold, Global dynamics of asymptotically locally AdS spacetimes with negative mass, Class.\ Quantum Grav.\ 35 (2018) 095012, arXiv:1711.06700.
+\bibitem{EZ} H.~Ehlich, K.~Zeller, Schwankung von Polynomen zwischen Gitterpunkten, Math.\ Z.\ 86 (1964) 41--44.
+\bibitem{EK} A.~Enciso, N.~Kamran, Lorentzian Einstein metrics with prescribed conformal infinity, J.\ Differential Geom.\ 112 (2019) 505--554, arXiv:1412.4376.
+\bibitem{Ev} O.~Evnin, Resonant Hamiltonian systems and weakly nonlinear dynamics in AdS spacetimes, Class.\ Quantum Grav.\ 38 (2021) 203001, arXiv:2104.09797.
+\bibitem{EKr} O.~Evnin, C.~Krishnan, A hidden symmetry of AdS resonances, Phys.\ Rev.\ D 91 (2015) 126010, arXiv:1502.03749.
+\bibitem{EN} O.~Evnin, R.~Nivesvivat, AdS perturbations, isometries, selection rules and the Higgs oscillator, JHEP 01 (2016) 151, arXiv:1512.00349.
+\bibitem{FM} F.~Ficek, M.~Maliborski, New time-periodic solutions to the cubic conformal wave equation on $\mathbb S^3$: I.\ Spherical symmetry, arXiv:2610.32600.
+\bibitem{FF} G.~Fodor, P.~Forg\'acs, Anti--de Sitter geon families, arXiv:1708.09228.
+\bibitem{Fr} H.~Friedrich, Einstein equations and conformal structure: existence of anti-de Sitter-type space-times, J.\ Geom.\ Phys.\ 17 (1995) 125--184.
+\bibitem{HKR} D.~Hunik-Kostyra, A.~Rostworowski, AdS instability: resonant system for gravitational perturbations of AdS$_5$ in the cohomogeneity-two biaxial Bianchi IX ansatz, JHEP 06 (2020) 002, arXiv:2002.08393.
+\bibitem{IM} T.~Ishii, K.~Murata, Black resonators and geons in AdS$_5$, arXiv:1810.11089.
+\bibitem{Jo} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
+\bibitem{KM} C.~Kehle, G.~Moschidis, Weakly turbulent dynamics on Schwarzschild--AdS black hole spacetimes, arXiv:2604.12118.
+\bibitem{KuM} J.~Kurzweil, M.~Maliborski, Resonant dynamics and the instability of the box Minkowski model, Phys.\ Rev.\ D 106 (2022) 124020, arXiv:2209.05608.
+\bibitem{LMMT} B.~Langella, A.~Maspero, F.~Murgante, S.~Terracina, Transfer of energy for pure-gravity water waves with constant vorticity, arXiv:2604.08343.
+\bibitem{MR} M.~Maliborski, A.~Rostworowski, Time-periodic solutions in an Einstein AdS--massless-scalar-field system, Phys.\ Rev.\ Lett.\ 111 (2013) 051102, arXiv:1303.3186.
+\bibitem{Mar} E.~Marshall, Ultraviolet cascades, norm inflation, and the Rendall instability for the Einstein--Euler system with positive cosmological constant, Phys.\ Rev.\ D 114 (2026) 064033, arXiv:2607.11375.
+\bibitem{MFGF} G.~Martinon, G.~Fodor, P.~Grandcl\'ement, P.~Forg\'acs, Gravitational geons in asymptotically anti-de Sitter spacetimes, arXiv:1701.09100.
+\bibitem{MM} A.~Maspero, F.~Murgante, One dimensional energy cascades in a fractional quasilinear NLS, Arch.\ Ration.\ Mech.\ Anal.\ 250 (2026) 3.
+\bibitem{MS} D.~S.~Menon, V.~Suneeta, Nonlinear perturbations of higher dimensional anti--de Sitter spacetime, arXiv:2006.05735.
+\bibitem{Mo1} G.~Moschidis, A proof of the instability of AdS for the Einstein--null dust system with an inner mirror, Anal.\ PDE 13 (2020) 1671--1754, arXiv:1704.08681.
+\bibitem{Mo2} G.~Moschidis, A proof of the instability of AdS for the Einstein--massless Vlasov system, Invent.\ Math.\ 231 (2023) 467--672, arXiv:1812.04268.
+\bibitem{Po} O.~Pocovnicu, First and second order approximations for a nonlinear wave equation, J.\ Dynam.\ Differential Equations 25 (2013) 305--333, arXiv:1111.6060.
+\bibitem{Ro} A.~Rostworowski, Higher order perturbations of anti--de Sitter space and time-periodic solutions of vacuum Einstein equations, arXiv:1701.07804.
+\bibitem{Si} D.~Silimbani, Massive Cantor families of periodic solutions of resonant Klein--Gordon equation on $\mathbb S^3$, arXiv:2409.14845.
+\bibitem{Sz} G.~Szeg\H{o}, Orthogonal polynomials, American Mathematical Society, 1939.
+\bibitem{Ya} I.-S.~Yang, Missing top of the AdS resonance structure, Phys.\ Rev.\ D 91 (2015) 065011, arXiv:1501.00998.
+\bibitem{Yu} H.-M.~Yu, Full-mode regular evolution lower bound $T\ge c/(M(d+M))$ and $O(M^{-2})$ ground-mode stability neighborhood in spherically symmetric global AdS$_4$, entry for the problem PC-11977, Physics Commons, 30 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/14730}.
+\end{thebibliography}
+\end{document}
